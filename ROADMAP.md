@@ -91,6 +91,10 @@ All API clients below are tested against mocked APIs only.
 
 ## Next
 
+**Planned (decided 2026-11-26, in this order):**
+1. **artundweise.space: port the event fields from ACF to ACPT.** Today the events are normal posts in category `workshop` with the ACF group "Event-Felder" (`untertitel`, `datum`, `datum_bis`, `uhrzeit` free text, `kosten`). Move them to ACPT (fields with the same meta keys where possible, data kept), so the site matches schreiauf.de. Event Toolkit 2.11.1 is installed there and configured to these fields (post type `post`, venue "Art und Weise, Prälat-Esser-Straße 17, 41189 Mönchengladbach").
+2. **Events with several sessions.** The workshops there have 2–3 sessions, but only the first and last day are stored and the times are free text, so the plugin shows one all-day event over 11–14 days (calendar, schema.org). Plan: a repeater field "sessions" (date, start, end) on the event; per session one VEVENT in the .ics feed and one schema.org Event (or `subEvent`), weekly preview, "Today" and story images per session. Posts without the repeater work as before (schreiauf.de unaffected). Also: the fixed venue (`venue_name`/`venue_address`) as fallback for `LOCATION` in the .ics, which is empty today when no location field is set; price text like "45 € pro Termin" should not lose its "per session" meaning.
+
 Ideas, nothing decided yet. Same rule: nothing that costs money to run.
 - Newsletter signup form that adds contacts to Brevo or Emailit directly (double opt-in handled by the service), as shortcode and Breakdance element.
 - Instagram story for cancellations (currently: no promotion stories, notice only on Telegram, Mastodon and Bluesky).
