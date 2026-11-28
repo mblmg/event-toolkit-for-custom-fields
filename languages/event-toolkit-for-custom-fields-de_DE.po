@@ -146,7 +146,7 @@ msgstr "Suchmaschinen"
 #: includes/class-admin.php:922
 #: includes/class-admin.php:1256
 #: includes/class-admin.php:1583
-#: includes/class-admin.php:1727
+#: includes/class-admin.php:1759
 #: includes/class-share-kit.php:70
 #: includes/social/class-social.php:225
 msgid "Weekly preview"
@@ -157,7 +157,7 @@ msgid "Newsletter"
 msgstr "Newsletter"
 
 #: includes/class-admin.php:226
-#: includes/class-admin.php:1822
+#: includes/class-admin.php:1855
 msgid "Story images"
 msgstr "Story-Bilder"
 
@@ -709,7 +709,7 @@ msgstr "Adresse zum Abonnieren des Kalenders"
 #: includes/class-admin.php:998
 #: includes/class-admin.php:1393
 #: includes/class-admin.php:1588
-#: includes/class-admin.php:1847
+#: includes/class-admin.php:1880
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
@@ -748,8 +748,8 @@ msgstr "Wert"
 #: includes/class-admin.php:1094
 #: includes/class-admin.php:1247
 #: includes/class-admin.php:1628
-#: includes/class-admin.php:1867
-#: includes/class-admin.php:1875
+#: includes/class-admin.php:1900
+#: includes/class-admin.php:1908
 msgid "Preview"
 msgstr "Vorschau"
 
@@ -816,7 +816,7 @@ msgstr "Trag diese Adresse in einer RSS-Kampagne deines Newsletter-Dienstes ein 
 #: includes/class-admin.php:892
 #: includes/class-admin.php:1099
 #: includes/class-admin.php:1631
-#: includes/class-admin.php:1870
+#: includes/class-admin.php:1903
 #: includes/class-share-kit.php:74
 msgid "Right now there would be nothing in it: no events in the coming days and nothing new."
 msgstr "Im Moment stünde nichts darin: keine Termine in den nächsten Tagen und nichts Neues."
@@ -846,7 +846,7 @@ msgstr "Bot-Token"
 #: includes/class-admin.php:939
 #: includes/class-admin.php:1361
 #: includes/class-admin.php:1555
-#: includes/class-admin.php:1835
+#: includes/class-admin.php:1868
 msgid "Saved. Leave empty to keep it."
 msgstr "Gespeichert. Leer lassen, um ihn zu behalten."
 
@@ -990,9 +990,9 @@ msgstr "Diese Vorschau jetzt in den Chat posten"
 #: includes/class-admin.php:1527
 #: includes/class-admin.php:1656
 #: includes/class-admin.php:1679
-#: includes/class-admin.php:1895
-#: includes/class-admin.php:1908
-#: includes/class-admin.php:1920
+#: includes/class-admin.php:1928
+#: includes/class-admin.php:1941
+#: includes/class-admin.php:1953
 #: includes/class-donation.php:219
 #: includes/class-donation.php:234
 #: includes/class-share.php:145
@@ -1101,7 +1101,7 @@ msgstr "Damit Follower denselben Termin nicht zu oft sehen: Am Tag der Wochenüb
 
 #: includes/class-admin.php:1401
 #: includes/class-admin.php:1595
-#: includes/class-admin.php:1852
+#: includes/class-admin.php:1885
 msgid "Check connection"
 msgstr "Verbindung prüfen"
 
@@ -1120,7 +1120,7 @@ msgstr "Instagram verbinden"
 
 #: includes/class-admin.php:1425
 #: includes/class-admin.php:1612
-#: includes/class-admin.php:1881
+#: includes/class-admin.php:1914
 msgid "Recent activity"
 msgstr "Letzte Aktivitäten"
 
@@ -1166,7 +1166,7 @@ msgid "Nothing to post: no stories planned for today, or all of them are online 
 msgstr "Nichts zu posten: Für heute ist keine Story geplant, oder alle sind schon online."
 
 #: includes/class-admin.php:1557
-#: includes/class-admin.php:1837
+#: includes/class-admin.php:1870
 msgid "Delete"
 msgstr "Löschen"
 
@@ -1243,246 +1243,246 @@ msgstr "%1$s (%2$d von %3$d Zeichen)"
 msgid "nothing to post"
 msgstr "nichts zu posten"
 
-#: includes/class-admin.php:1716
+#: includes/class-admin.php:1747
 msgid "Two ways to send"
 msgstr "Zwei Wege zum Versand"
 
-#: includes/class-admin.php:1718
+#: includes/class-admin.php:1749
 msgid "RSS feed"
 msgstr "RSS-Feed"
 
-#: includes/class-admin.php:1718
+#: includes/class-admin.php:1749
 msgid "Your newsletter service fetches the weekly preview from the feed and sends it on its own schedule. Works with every service that has RSS-to-email, for example Brevo, Mailchimp or MailerLite."
 msgstr "Dein Newsletter-Dienst holt die Wochenvorschau aus dem Feed und verschickt sie nach eigenem Zeitplan. Geht mit jedem Dienst, der RSS-zu-E-Mail kann, etwa Brevo, Mailchimp oder MailerLite."
 
-#: includes/class-admin.php:1719
+#: includes/class-admin.php:1750
 msgid "Direct"
 msgstr "Direkt"
 
-#: includes/class-admin.php:1719
+#: includes/class-admin.php:1750
 msgid "The plugin creates the campaign at the time of the weekly preview and sends it through the interface of Brevo or Emailit. Needed for Emailit, which has no RSS-to-email."
 msgstr "Das Plugin legt zur Zeit der Wochenvorschau die Kampagne an und verschickt sie über die Schnittstelle von Brevo oder Emailit. Nötig für Emailit, das kein RSS-zu-E-Mail hat."
 
-#: includes/class-admin.php:1722
+#: includes/class-admin.php:1753
 msgid "Feed address"
 msgstr "Feed-Adresse"
 
 #. translators: %s: link to the page "Weekly preview"
-#: includes/class-admin.php:1726
+#: includes/class-admin.php:1758
 #, php-format
 msgid "Both ways send nothing in weeks without upcoming events. \"Only with news\" and the feed itself are set on the page %s."
 msgstr "Beide Wege verschicken nichts in Wochen ohne anstehende Termine. „Nur mit Neuem“ und den Feed selbst stellst du auf der Seite %s ein."
 
-#: includes/class-admin.php:1732
+#: includes/class-admin.php:1764
 msgid "Connect your service"
 msgstr "Deinen Dienst anbinden"
 
-#: includes/class-admin.php:1735
+#: includes/class-admin.php:1767
 msgid "Brevo with the RSS feed"
 msgstr "Brevo mit dem RSS-Feed"
 
-#: includes/class-admin.php:1737
+#: includes/class-admin.php:1769
 msgid "In Brevo, open Integrations and add \"RSS campaign\"."
 msgstr "In Brevo die Integrationen öffnen und „RSS-Kampagne“ hinzufügen."
 
-#: includes/class-admin.php:1738
+#: includes/class-admin.php:1770
 msgid "Paste the feed address and load the feed."
 msgstr "Feed-Adresse einfügen und den Feed laden."
 
-#: includes/class-admin.php:1745
+#: includes/class-admin.php:1777
 msgid "Save and activate."
 msgstr "Speichern und aktivieren."
 
-#: includes/class-admin.php:1747
+#: includes/class-admin.php:1779
 msgid "Brevo help: RSS campaign"
 msgstr "Brevo-Hilfe: RSS-Kampagne"
 
-#: includes/class-admin.php:1750
+#: includes/class-admin.php:1782
 msgid "Brevo, sent directly"
 msgstr "Brevo, direkt verschickt"
 
-#: includes/class-admin.php:1752
+#: includes/class-admin.php:1784
 msgid "In Brevo, create an API key (account menu, \"SMTP & API\", tab \"API keys\")."
 msgstr "In Brevo einen API-Schlüssel anlegen (Kontomenü, „SMTP & API“, Reiter „API-Schlüssel“)."
 
-#: includes/class-admin.php:1753
+#: includes/class-admin.php:1785
 msgid "Note the ID of the contact list (Contacts, Lists)."
 msgstr "Die ID der Kontaktliste notieren (Kontakte, Listen)."
 
-#: includes/class-admin.php:1754
+#: includes/class-admin.php:1786
 msgid "Use a sender address that is verified in Brevo (Senders, domains)."
 msgstr "Eine Absenderadresse nehmen, die in Brevo bestätigt ist (Absender, Domains)."
 
-#: includes/class-admin.php:1755
+#: includes/class-admin.php:1788
 msgid "Enter everything below, choose \"Brevo\", send a test mail and switch on sending."
 msgstr "Alles unten eintragen, „Brevo“ wählen, eine Testmail schicken und den Versand einschalten."
 
-#: includes/class-admin.php:1760
+#: includes/class-admin.php:1793
 msgid "Emailit, sent directly"
 msgstr "Emailit, direkt verschickt"
 
-#: includes/class-admin.php:1762
+#: includes/class-admin.php:1795
 msgid "In Emailit, verify your sending domain."
 msgstr "In Emailit die Absenderdomain bestätigen."
 
-#: includes/class-admin.php:1763
+#: includes/class-admin.php:1796
 msgid "Create an audience for the newsletter and note its ID (starts with <code>aud_</code>)."
 msgstr "Eine Audience für den Newsletter anlegen und ihre ID notieren (beginnt mit <code>aud_</code>)."
 
-#: includes/class-admin.php:1764
+#: includes/class-admin.php:1797
 msgid "Create an API key with full access (scope \"full\"); campaigns need it."
 msgstr "Einen API-Schlüssel mit vollem Zugriff anlegen (Scope „full“), den brauchen Kampagnen."
 
-#: includes/class-admin.php:1765
+#: includes/class-admin.php:1798
 msgid "Enter everything below, choose \"Emailit\", send a test mail and switch on sending."
 msgstr "Alles unten eintragen, „Emailit“ wählen, eine Testmail schicken und den Versand einschalten."
 
-#: includes/class-admin.php:1767
+#: includes/class-admin.php:1800
 msgid "Emailit documentation: campaigns"
 msgstr "Emailit-Dokumentation: Kampagnen"
 
-#: includes/class-admin.php:1772
+#: includes/class-admin.php:1805
 msgid "Automations, Classic automations, \"Share blog updates\"."
 msgstr "Automatisierungen, klassische Automatisierungen, „Blog-Updates teilen“."
 
-#: includes/class-admin.php:1773
+#: includes/class-admin.php:1806
 msgid "Enter the feed address and choose weekly sending on the day of the weekly preview."
 msgstr "Feed-Adresse eintragen und wöchentlichen Versand am Tag der Wochenvorschau wählen."
 
-#: includes/class-admin.php:1774
+#: includes/class-admin.php:1807
 msgid "In the content, use <code>*|RSSITEMS:|*</code> <code>*|RSSITEM:CONTENT_FULL|*</code> <code>*|END:RSSITEMS|*</code> for the whole preview."
 msgstr "Im Inhalt <code>*|RSSITEMS:|*</code> <code>*|RSSITEM:CONTENT_FULL|*</code> <code>*|END:RSSITEMS|*</code> für die ganze Vorschau verwenden."
 
-#: includes/class-admin.php:1776
+#: includes/class-admin.php:1809
 msgid "Mailchimp help: RSS merge tags"
 msgstr "Mailchimp-Hilfe: RSS-Merge-Tags"
 
-#: includes/class-admin.php:1781
+#: includes/class-admin.php:1814
 msgid "Create a campaign of the type \"RSS campaign\" (only in paid plans)."
 msgstr "Eine Kampagne vom Typ „RSS-Kampagne“ anlegen (nur in bezahlten Tarifen)."
 
-#: includes/class-admin.php:1782
+#: includes/class-admin.php:1815
 msgid "Enter the feed address, choose weekly sending and \"only new posts\"."
 msgstr "Feed-Adresse eintragen, wöchentlichen Versand und „nur neue Beiträge“ wählen."
 
-#: includes/class-admin.php:1783
+#: includes/class-admin.php:1816
 msgid "In the design, add an RSS block and choose the full content."
 msgstr "Im Design einen RSS-Block einfügen und den ganzen Inhalt wählen."
 
-#: includes/class-admin.php:1785
+#: includes/class-admin.php:1818
 msgid "MailerLite help: RSS campaign"
 msgstr "MailerLite-Hilfe: RSS-Kampagne"
 
-#: includes/class-admin.php:1788
+#: includes/class-admin.php:1821
 msgid "Other services"
 msgstr "Andere Dienste"
 
-#: includes/class-admin.php:1790
+#: includes/class-admin.php:1823
 msgid "Look for \"RSS-to-email\" or \"RSS campaign\"."
 msgstr "Nach „RSS-zu-E-Mail“ oder „RSS-Kampagne“ suchen."
 
-#: includes/class-admin.php:1791
+#: includes/class-admin.php:1824
 msgid "Send weekly, only new entries, with the full content of the entry (field content:encoded), not just the description."
 msgstr "Wöchentlich verschicken, nur neue Einträge, mit dem ganzen Inhalt des Eintrags (Feld content:encoded), nicht nur der Beschreibung."
 
-#: includes/class-admin.php:1808
+#: includes/class-admin.php:1841
 msgid "In the EU, newsletters need a double opt-in and the legal notice of the sender. Signup forms come from your newsletter service."
 msgstr "In der EU brauchen Newsletter ein Double-Opt-in und das Impressum des Absenders. Anmeldeformulare kommen von deinem Newsletter-Dienst."
 
-#: includes/class-admin.php:1829
+#: includes/class-admin.php:1862
 msgid "Send directly"
 msgstr "Direkt verschicken"
 
-#: includes/class-admin.php:1833
+#: includes/class-admin.php:1866
 msgid "Sending"
 msgstr "Versand"
 
-#: includes/class-admin.php:1833
+#: includes/class-admin.php:1866
 msgid "Send the weekly preview to the list at its time"
 msgstr "Wochenvorschau zu ihrer Zeit an die Liste schicken"
 
-#: includes/class-admin.php:1833
+#: includes/class-admin.php:1866
 msgid "Leave this off if your service already uses the RSS feed, or subscribers get two mails."
 msgstr "Lass das aus, wenn dein Dienst schon den RSS-Feed nutzt, sonst bekommen Abonnent:innen zwei Mails."
 
-#: includes/class-admin.php:1834
+#: includes/class-admin.php:1867
 msgid "Service"
 msgstr "Dienst"
 
-#: includes/class-admin.php:1834
+#: includes/class-admin.php:1867
 msgid "Choose …"
 msgstr "Auswählen …"
 
-#: includes/class-admin.php:1835
+#: includes/class-admin.php:1868
 msgid "API key"
 msgstr "API-Schlüssel"
 
-#: includes/class-admin.php:1840
+#: includes/class-admin.php:1873
 msgid "List or audience"
 msgstr "Liste oder Audience"
 
-#: includes/class-admin.php:1840
+#: includes/class-admin.php:1873
 msgid "Brevo: number of the contact list, e.g. <code>3</code>. Emailit: audience ID, e.g. <code>aud_…</code>."
 msgstr "Brevo: Nummer der Kontaktliste, z. B. <code>3</code>. Emailit: Audience-ID, z. B. <code>aud_…</code>."
 
-#: includes/class-admin.php:1841
+#: includes/class-admin.php:1874
 msgid "Sender name"
 msgstr "Absendername"
 
-#: includes/class-admin.php:1842
+#: includes/class-admin.php:1875
 msgid "Sender address"
 msgstr "Absenderadresse"
 
-#: includes/class-admin.php:1842
+#: includes/class-admin.php:1875
 msgid "Must be verified with the service."
 msgstr "Muss beim Dienst bestätigt sein."
 
-#: includes/class-admin.php:1843
+#: includes/class-admin.php:1876
 msgid "Subject"
 msgstr "Betreff"
 
-#: includes/class-admin.php:1843
+#: includes/class-admin.php:1876
 msgid "Empty = \"Weekly preview\" with the date."
 msgstr "Leer = „Wochenvorschau“ mit Datum."
 
-#: includes/class-admin.php:1823
-#: includes/class-admin.php:1844
+#: includes/class-admin.php:1856
+#: includes/class-admin.php:1877
 msgid "Footer"
 msgstr "Fußzeile"
 
-#: includes/class-admin.php:1844
+#: includes/class-admin.php:1877
 msgid "Name and postal address of the sender (legal notice). The unsubscribe link is added automatically."
 msgstr "Name und Postanschrift des Absenders (Impressum). Der Abmeldelink kommt automatisch dazu."
 
-#: includes/class-admin.php:1845
+#: includes/class-admin.php:1878
 msgid "Test address"
 msgstr "Testadresse"
 
-#: includes/class-admin.php:1852
+#: includes/class-admin.php:1885
 msgid "Send a test mail"
 msgstr "Testmail schicken"
 
-#: includes/class-admin.php:1858
+#: includes/class-admin.php:1891
 msgid "The test mail goes only to the test address, not to the list."
 msgstr "Die Testmail geht nur an die Testadresse, nicht an die Liste."
 
-#: includes/class-admin.php:1926
+#: includes/class-admin.php:1959
 msgid "Nothing to send: no events in the coming days and nothing new."
 msgstr "Nichts zu verschicken: keine Termine in den nächsten Tagen und nichts Neues."
 
 #. translators: %s: e-mail address
-#: includes/class-admin.php:1931
+#: includes/class-admin.php:1964
 #, php-format
 msgid "Test mail sent to %s."
 msgstr "Testmail an %s geschickt."
 
 #. translators: %s: name of the site or calendar
-#: includes/class-digest-feed.php:62
+#: includes/class-digest-feed.php:65
 #, php-format
 msgid "%s: weekly preview"
 msgstr "%s: Wochenvorschau"
 
-#: includes/class-digest-feed.php:65
+#: includes/class-digest-feed.php:68
 msgid "Upcoming events and new additions to the programme, once a week."
 msgstr "Anstehende Termine und Neues im Programm, einmal pro Woche."
 
@@ -1548,7 +1548,7 @@ msgstr "Verschoben"
 msgid "Copy text and link"
 msgstr "Text und Link kopieren"
 
-#: includes/class-admin.php:1812
+#: includes/class-admin.php:1845
 #: includes/class-front.php:64
 #: includes/class-share-kit.php:173
 msgid "Copied"
@@ -1827,67 +1827,67 @@ msgstr "Instagram hat die Story nicht angelegt."
 msgid "Instagram could not process the image (%s)."
 msgstr "Instagram konnte das Bild nicht verarbeiten (%s)."
 
-#: includes/newsletter/class-newsletter.php:166
+#: includes/newsletter/class-newsletter.php:197
 msgid "Nothing sent: no events in the coming days, or nothing new."
 msgstr "Nichts verschickt: keine Termine in den nächsten Tagen oder nichts Neues."
 
 #. translators: 1: service name, 2: error message
-#: includes/newsletter/class-newsletter.php:175
+#: includes/newsletter/class-newsletter.php:206
 #, php-format
 msgid "%1$s – not sent: %2$s"
 msgstr "%1$s: nicht verschickt (%2$s)"
 
 #. translators: 1: service name, 2: subject
-#: includes/newsletter/class-newsletter.php:179
+#: includes/newsletter/class-newsletter.php:210
 #, php-format
 msgid "%1$s – sent: %2$s"
 msgstr "%1$s: verschickt (%2$s)"
 
 #. translators: link text in the newsletter footer
 #: includes/newsletter/class-brevo-template.php:182
-#: includes/newsletter/class-newsletter.php:353
+#: includes/newsletter/class-newsletter.php:384
 msgid "Unsubscribe"
 msgstr "Abmelden"
 
 #. translators: %s: unsubscribe link
-#: includes/newsletter/class-newsletter.php:401
+#: includes/newsletter/class-newsletter.php:432
 #, php-format
 msgid "Unsubscribe: %s"
 msgstr "Abmelden: %s"
 
 #. translators: 1: HTTP status code, 2: error message
-#: includes/newsletter/class-newsletter.php:423
+#: includes/newsletter/class-newsletter.php:454
 #: includes/social/class-social.php:395
 #, php-format
 msgid "HTTP %1$d %2$s"
 msgstr "HTTP %1$d %2$s"
 
-#: includes/newsletter/class-newsletter.php:452
+#: includes/newsletter/class-newsletter.php:483
 msgid "Brevo did not create the campaign."
 msgstr "Brevo hat die Kampagne nicht angelegt."
 
-#: includes/newsletter/class-newsletter.php:474
+#: includes/newsletter/class-newsletter.php:505
 msgid "Emailit did not create the campaign."
 msgstr "Emailit hat die Kampagne nicht angelegt."
 
 #. translators: %s: name of the audience
-#: includes/newsletter/class-newsletter.php:500
+#: includes/newsletter/class-newsletter.php:531
 #, php-format
 msgid "Emailit: audience \"%s\" found."
 msgstr "Emailit: Audience „%s“ gefunden."
 
 #. translators: 1: list name, 2: number of subscribers
-#: includes/newsletter/class-newsletter.php:507
+#: includes/newsletter/class-newsletter.php:538
 #, php-format
 msgid "Brevo: list \"%1$s\" with %2$d contacts found."
 msgstr "Brevo: Liste „%1$s“ mit %2$d Kontakten gefunden."
 
-#: includes/newsletter/class-newsletter.php:519
+#: includes/newsletter/class-newsletter.php:550
 msgid "Enter a valid test address first."
 msgstr "Trag zuerst eine gültige Testadresse ein."
 
 #. translators: %s: subject
-#: includes/newsletter/class-newsletter.php:525
+#: includes/newsletter/class-newsletter.php:556
 #, php-format
 msgid "[Test] %s"
 msgstr "[Test] %s"
@@ -2371,33 +2371,33 @@ msgstr "Farben und Schriften kommen von den %s. Der Newsletter-Feed bringt sie m
 msgid "story images"
 msgstr "Story-Bildern"
 
-#: includes/class-admin.php:1739
+#: includes/class-admin.php:1771
 msgid "Design: open the RSS default template, switch to the developer mode, select all, paste the template from the box \"Brevo template\" below and save. It has the colours and fonts of the website and shows the whole preview."
 msgstr "Design: Öffne das RSS-Standard-Template, wechsle in den Entwicklermodus, markiere alles, füge die Vorlage aus dem Kasten „Brevo-Vorlage“ unten ein und speichere. Sie hat die Farben und Schriften der Website und zeigt die ganze Vorschau."
 
-#: includes/class-admin.php:1740
+#: includes/class-admin.php:1772
 msgid "Or by hand: in the repeated block, replace the description with <code>{{ item.CONTENT_ENCODED | safe }}</code>. Without it, the mail only shows the title and the list of event names, not the whole preview."
 msgstr "Oder von Hand: Ersetze im wiederholten Block die Beschreibung durch <code>{{ item.CONTENT_ENCODED | safe }}</code>. Ohne das zeigt die Mail nur den Titel und die Liste der Terminnamen, nicht die ganze Vorschau."
 
-#: includes/class-admin.php:1813
-#: includes/class-admin.php:1815
+#: includes/class-admin.php:1846
+#: includes/class-admin.php:1848
 msgid "Brevo template"
 msgstr "Brevo-Vorlage"
 
-#: includes/class-admin.php:1814
+#: includes/class-admin.php:1847
 msgid "The design for the RSS campaign in Brevo, in the colours and fonts of the website: logo or name, the whole weekly preview, a button to the programme, and the footer with legal notice and unsubscribe link. Paste it in the developer mode of the Brevo editor."
 msgstr "Das Design für die RSS-Kampagne in Brevo, in den Farben und Schriften der Website: Logo oder Name, die ganze Wochenvorschau, ein Button zum Programm und die Fußzeile mit Impressum und Abmeldelink. Füge sie im Entwicklermodus des Brevo-Editors ein."
 
-#: includes/class-admin.php:1816
+#: includes/class-admin.php:1849
 msgid "Copy template"
 msgstr "Vorlage kopieren"
 
-#: includes/class-admin.php:1817
+#: includes/class-admin.php:1850
 msgid "Download as file"
 msgstr "Als Datei herunterladen"
 
 #. translators: 1: link to the page "Story images", 2: field "Footer"
-#: includes/class-admin.php:1821
+#: includes/class-admin.php:1854
 #, php-format
 msgid "Colours and fonts are set on the page %1$s, the legal notice in the field %2$s below. Copy the template again after changing them. Subject, sender and list are set in the campaign, not here."
 msgstr "Farben und Schriften stellst du auf der Seite %1$s ein, das Impressum im Feld %2$s weiter unten. Kopiere die Vorlage nach Änderungen neu. Betreff, Absender und Liste legst du in der Kampagne fest, nicht hier."
@@ -2410,18 +2410,78 @@ msgstr "Zum Programm"
 msgid "View in browser"
 msgstr "Im Browser ansehen"
 
-#: includes/class-admin.php:1741
+#: includes/class-admin.php:1773
 msgid "The preview of the editor shows placeholders like <code>{{ item.TITLE }}</code> unfilled. Brevo fills them only when it creates a campaign from the feed."
 msgstr "Die Vorschau im Editor zeigt Platzhalter wie <code>{{ item.TITLE }}</code> unausgefüllt. Brevo füllt sie erst, wenn es aus dem Feed eine Kampagne erstellt."
 
-#: includes/class-admin.php:1742
+#: includes/class-admin.php:1774
 msgid "Choose the contact list and sender. Subject: <code>{item.TITLE}</code> – with single braces – gives the title of the issue, e.g. \"Weekly preview, November 23\". Filters like <code>time_parse</code> do not work in the subject."
 msgstr "Kontaktliste und Absender wählen. Betreff: <code>{item.TITLE}</code> – mit einfachen Klammern – ergibt den Titel der Ausgabe, z. B. „Wochenvorschau vom 23. November“. Filter wie <code>time_parse</code> funktionieren im Betreff nicht."
 
-#: includes/class-admin.php:1743
+#: includes/class-admin.php:1775
 msgid "Schedule: weekly, on the day of the weekly preview, at least one hour after its time. Brevo creates no campaign when the feed has nothing new, so the first mail usually comes with the next issue."
 msgstr "Zeitplan: wöchentlich, am Tag der Wochenvorschau, mindestens eine Stunde nach ihrer Uhrzeit. Brevo legt keine Kampagne an, wenn im Feed nichts Neues steht – die erste Mail kommt deshalb meist mit der nächsten Ausgabe."
 
-#: includes/class-admin.php:1744
+#: includes/class-admin.php:1776
 msgid "To check the first mails, choose manual sending: Brevo then creates each campaign as a draft that you look at and send yourself."
 msgstr "Um die ersten Mails zu prüfen, wähle den manuellen Versand: Brevo legt jede Kampagne dann als Entwurf an, den du ansiehst und selbst verschickst."
+
+#. translators: %s: date of the current issue
+#: includes/class-admin.php:1711
+#, php-format
+msgid "Right now the feed contains the issue of %s."
+msgstr "Im Moment enthält der Feed die Ausgabe vom %s."
+
+#: includes/class-admin.php:1712
+msgid "Right now the feed is empty: nothing to send this week."
+msgstr "Im Moment ist der Feed leer: Diese Woche gibt es nichts zu verschicken."
+
+#: includes/class-admin.php:1713
+msgid "Recent fetches of the feed"
+msgstr "Letzte Abrufe des Feeds"
+
+#: includes/class-admin.php:1715
+msgid "Nobody has fetched the feed yet. If an RSS campaign is set up, it is not active, or it has a different address."
+msgstr "Bisher hat niemand den Feed abgerufen. Wenn eine RSS-Kampagne eingerichtet ist, ist sie nicht aktiv oder hat eine andere Adresse."
+
+#. translators: %s: date of the issue
+#: includes/class-admin.php:1722
+#, php-format
+msgid "got the issue of %s"
+msgstr "hat die Ausgabe vom %s abgeholt"
+
+#: includes/class-admin.php:1723
+msgid "got an empty feed"
+msgstr "hat einen leeren Feed abgeholt"
+
+#: includes/class-admin.php:1726
+msgid "Your own visits in the browser are listed too. Each user agent at most every 10 minutes."
+msgstr "Deine eigenen Aufrufe im Browser stehen auch hier. Jeder Abrufer höchstens alle 10 Minuten."
+
+#: includes/class-admin.php:1739
+msgid "The saved API key does not work:"
+msgstr "Der gespeicherte API-Schlüssel funktioniert nicht:"
+
+#: includes/class-admin.php:1739
+msgid "Delete it below, or enter the right key."
+msgstr "Lösche ihn unten oder trag den richtigen Schlüssel ein."
+
+#: includes/class-admin.php:1787
+msgid "If the check answers \"unrecognised IP address\": in Brevo, allow the address of your web server under Security, \"Authorised IPs\", or switch the IP blocking off there."
+msgstr "Wenn die Prüfung „unrecognised IP address“ meldet: Erlaube in Brevo unter Sicherheit, „Autorisierte IPs“ die Adresse deines Webservers oder schalte die IP-Sperre dort aus."
+
+#: includes/class-digest-feed.php:141
+msgid "unknown"
+msgstr "unbekannt"
+
+#: includes/newsletter/class-newsletter.php:75
+msgid "The key was not saved."
+msgstr "Der Schlüssel wurde nicht gespeichert."
+
+#: includes/newsletter/class-newsletter.php:94
+msgid "This is a Brevo SMTP key. Sending needs an API key: in Brevo, \"SMTP & API\", tab \"API keys\" (starts with xkeysib-)."
+msgstr "Das ist ein SMTP-Schlüssel von Brevo. Zum Versand braucht es einen API-Schlüssel: in Brevo unter „SMTP & API“, Reiter „API-Schlüssel“ (beginnt mit xkeysib-)."
+
+#: includes/newsletter/class-newsletter.php:96
+msgid "This is no Brevo API key (they start with xkeysib-). Perhaps the browser filled in a saved password."
+msgstr "Das ist kein API-Schlüssel von Brevo (die beginnen mit xkeysib-). Vermutlich hat der Browser ein gespeichertes Passwort eingetragen."

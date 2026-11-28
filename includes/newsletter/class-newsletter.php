@@ -70,9 +70,40 @@ class ETCF_Newsletter
         if (!empty($input['delete_api_key'])) {
             $out['api_key'] = '';
         } elseif ($key !== '') {
-            $out['api_key'] = sanitize_text_field($key);
+            $problem = $out['provider'] === 'emailit' ? '' : self::brevo_key_problem($key);
+            if ($problem !== '') {
+                add_settings_error(self::OPTION, 'etcf_nl_key', $problem . ' ' . __('The key was not saved.', 'event-toolkit-for-custom-fields'));
+            } else {
+                $out['api_key'] = sanitize_text_field($key);
+            }
         }
         return $out;
+    }
+
+    /**
+     * Why a value is no Brevo API key, or '' when it looks like one. Brevo API keys start with
+     * "xkeysib-"; SMTP keys ("xsmtpsib-") only work for SMTP. A short value without prefix is
+     * usually a password the browser filled in.
+     */
+    public static function brevo_key_problem(string $key): string
+    {
+        if (strpos($key, 'xkeysib-') === 0) {
+            return '';
+        }
+        if (strpos($key, 'xsmtpsib-') === 0) {
+            return __('This is a Brevo SMTP key. Sending needs an API key: in Brevo, "SMTP & API", tab "API keys" (starts with xkeysib-).', 'event-toolkit-for-custom-fields');
+        }
+        return __('This is no Brevo API key (they start with xkeysib-). Perhaps the browser filled in a saved password.', 'event-toolkit-for-custom-fields');
+    }
+
+    /** Problem of the saved key, '' if fine or not checkable (Emailit, none saved). */
+    public static function saved_key_problem(): string
+    {
+        $key = (string) self::get('api_key');
+        if ($key === '' || self::get('provider') === 'emailit') {
+            return '';
+        }
+        return self::brevo_key_problem($key);
     }
 
     public static function is_ready(): bool

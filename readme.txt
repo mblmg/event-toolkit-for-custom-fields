@@ -5,7 +5,7 @@ Tags: events, calendar, newsletter, instagram, telegram
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.11.1
+Stable tag: 2.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -250,6 +250,12 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 **PayPal (donations).** The admin pages contain a donation link to PayPal (paypal.com), provided by PayPal (Europe) S.à r.l. et Cie, S.C.A. It only opens when an administrator clicks it; the plugin sends no data to PayPal and PayPal does not report back to your site. [User Agreement](https://www.paypal.com/legalhub/paypal/useragreement-full), [Privacy Statement](https://www.paypal.com/myaccount/privacy/privacyhub)
 
 == Changelog ==
+
+= 2.12.0 =
+* Newsletter: the page shows who fetched the newsletter feed lately (service, time, issue or empty feed), so you see whether the RSS campaign of your service reads it at all.
+* Newsletter: a Brevo API key is checked when saved. Passwords filled in by the browser and SMTP keys are refused with an explanation; an unusable saved key is shown as a warning.
+* Secret fields (API key, tokens) no longer get saved passwords filled in by the browser.
+* Guide "Brevo, sent directly": hint on Brevo's IP blocking ("Authorised IPs").
 
 = 2.11.1 =
 * Story images: the shadow of the polaroids is smooth, without visible steps on light backgrounds.

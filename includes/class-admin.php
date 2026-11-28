@@ -935,7 +935,7 @@ class ETCF_Admin
                 <tr>
                     <th scope="row"><label for="etcf-tg-token"><?php esc_html_e('Bot token', 'event-toolkit-for-custom-fields'); ?></label></th>
                     <td>
-                        <input type="password" class="regular-text" id="etcf-tg-token" name="<?php echo esc_attr($field('token')); ?>" value="" autocomplete="off"
+                        <input type="password" class="regular-text" id="etcf-tg-token" name="<?php echo esc_attr($field('token')); ?>" value="" autocomplete="new-password" data-1p-ignore data-lpignore="true" data-bwignore spellcheck="false"
                                placeholder="<?php echo $s['token'] !== '' ? esc_attr__('Saved. Leave empty to keep it.', 'event-toolkit-for-custom-fields') : '123456789:AA…'; ?>">
                         <?php if ($s['token'] !== '') : ?>
                             <label style="margin-left:1em"><input type="checkbox" name="<?php echo esc_attr($field('delete_token')); ?>" value="1"> <?php esc_html_e('Delete token', 'event-toolkit-for-custom-fields'); ?></label>
@@ -1357,7 +1357,7 @@ class ETCF_Admin
                 <tr>
                     <th scope="row"><label for="etcf-ig-token"><?php esc_html_e('Access token', 'event-toolkit-for-custom-fields'); ?></label></th>
                     <td>
-                        <input type="password" class="regular-text" id="etcf-ig-token" name="<?php echo esc_attr($field('token')); ?>" value="" autocomplete="off"
+                        <input type="password" class="regular-text" id="etcf-ig-token" name="<?php echo esc_attr($field('token')); ?>" value="" autocomplete="new-password" data-1p-ignore data-lpignore="true" data-bwignore spellcheck="false"
                                placeholder="<?php echo $s['token'] !== '' ? esc_attr__('Saved. Leave empty to keep it.', 'event-toolkit-for-custom-fields') : 'EAA…'; ?>">
                         <?php if ($s['token'] !== '') : ?>
                             <label style="margin-left:1em"><input type="checkbox" name="<?php echo esc_attr($field('delete_token')); ?>" value="1"> <?php esc_html_e('Delete token', 'event-toolkit-for-custom-fields'); ?></label>
@@ -1552,7 +1552,7 @@ class ETCF_Admin
         };
         self::render_transient_notice('etcf_so');
         $secret = function (string $key, string $delete, string $placeholder) use ($s, $field) {
-            echo '<input type="password" class="regular-text" id="etcf-so-' . esc_attr($key) . '" name="' . esc_attr($field($key)) . '" value="" autocomplete="off" placeholder="' . esc_attr($s[$key] !== '' ? __('Saved. Leave empty to keep it.', 'event-toolkit-for-custom-fields') : $placeholder) . '">';
+            echo '<input type="password" class="regular-text" id="etcf-so-' . esc_attr($key) . '" name="' . esc_attr($field($key)) . '" value="" autocomplete="new-password" data-1p-ignore data-lpignore="true" data-bwignore spellcheck="false" placeholder="' . esc_attr($s[$key] !== '' ? __('Saved. Leave empty to keep it.', 'event-toolkit-for-custom-fields') : $placeholder) . '">';
             if ($s[$key] !== '') {
                 echo ' <label><input type="checkbox" name="' . esc_attr($field($delete)) . '" value="1"> ' . esc_html__('Delete', 'event-toolkit-for-custom-fields') . '</label>';
             }
@@ -1699,6 +1699,33 @@ class ETCF_Admin
     }
     /* ------------------------------------------------------------------ Newsletter */
 
+    /** Who fetched the newsletter feed lately: shows whether the RSS campaign reads it at all. */
+    private static function render_feed_hits(): void
+    {
+        $hits   = ETCF_Digest_Feed::hits();
+        $format = get_option('date_format') . ' ' . get_option('time_format');
+        $issue  = ETCF_Digest::current_issue();
+        $item   = ETCF_Digest_Feed::has_item($issue, ETCF_Digest::select($issue));
+        echo '<p class="etcf-panel-note">' . esc_html($item
+            /* translators: %s: date of the current issue */
+            ? sprintf(__('Right now the feed contains the issue of %s.', 'event-toolkit-for-custom-fields'), wp_date(get_option('date_format'), $issue->getTimestamp()))
+            : __('Right now the feed is empty: nothing to send this week.', 'event-toolkit-for-custom-fields')) . '</p>';
+        echo '<details class="etcf-guide"' . ($hits ? '' : ' open') . '><summary>' . esc_html__('Recent fetches of the feed', 'event-toolkit-for-custom-fields') . '</summary>';
+        if (!$hits) {
+            echo '<p>' . esc_html__('Nobody has fetched the feed yet. If an RSS campaign is set up, it is not active, or it has a different address.', 'event-toolkit-for-custom-fields') . '</p></details>';
+            return;
+        }
+        echo '<ul class="etcf-log">';
+        foreach (array_slice($hits, 0, 10) as $hit) {
+            $line = ETCF_Digest_Feed::agent_name((string) $hit[1]) . ' – ' . (!empty($hit[3])
+                /* translators: %s: date of the issue */
+                ? sprintf(__('got the issue of %s', 'event-toolkit-for-custom-fields'), wp_date(get_option('date_format'), strtotime((string) $hit[2])))
+                : __('got an empty feed', 'event-toolkit-for-custom-fields'));
+            echo '<li><time>' . esc_html(wp_date($format, (int) $hit[0])) . '</time> <span title="' . esc_attr((string) $hit[1]) . '">' . esc_html($line) . '</span></li>';
+        }
+        echo '</ul><p class="description">' . esc_html__('Your own visits in the browser are listed too. Each user agent at most every 10 minutes.', 'event-toolkit-for-custom-fields') . '</p></details>';
+    }
+
     private static function render_newsletter(): void
     {
         $s     = ETCF_Newsletter::all();
@@ -1707,6 +1734,10 @@ class ETCF_Admin
             return $name . '[' . $key . ']';
         };
         self::render_transient_notice('etcf_nl');
+        $key_problem = ETCF_Newsletter::saved_key_problem();
+        if ($key_problem !== '') {
+            echo '<div class="notice notice-warning inline"><p>' . esc_html__('The saved API key does not work:', 'event-toolkit-for-custom-fields') . ' ' . esc_html($key_problem) . ' ' . esc_html__('Delete it below, or enter the right key.', 'event-toolkit-for-custom-fields') . '</p></div>';
+        }
         $code = ['code' => []];
         $link = ['a' => ['href' => [], 'target' => [], 'rel' => []], 'code' => []];
 
@@ -1720,6 +1751,7 @@ class ETCF_Admin
         echo '</dl>';
         if (ETCF_Settings::get('digest_feed_enabled')) {
             echo '<p><label for="etcf-nl-feed">' . esc_html__('Feed address', 'event-toolkit-for-custom-fields') . '</label><input id="etcf-nl-feed" type="text" class="large-text code" readonly data-etcf-select value="' . esc_attr(ETCF_Digest_Feed::url()) . '"></p>';
+            self::render_feed_hits();
         }
         echo '<p class="etcf-panel-note">' . wp_kses(sprintf(
             /* translators: %s: link to the page "Weekly preview" */
@@ -1752,6 +1784,7 @@ class ETCF_Admin
                     __('In Brevo, create an API key (account menu, "SMTP & API", tab "API keys").', 'event-toolkit-for-custom-fields'),
                     __('Note the ID of the contact list (Contacts, Lists).', 'event-toolkit-for-custom-fields'),
                     __('Use a sender address that is verified in Brevo (Senders, domains).', 'event-toolkit-for-custom-fields'),
+                    __('If the check answers "unrecognised IP address": in Brevo, allow the address of your web server under Security, "Authorised IPs", or switch the IP blocking off there.', 'event-toolkit-for-custom-fields'),
                     __('Enter everything below, choose "Brevo", send a test mail and switch on sending.', 'event-toolkit-for-custom-fields'),
                 ],
                 '',
@@ -1832,7 +1865,7 @@ class ETCF_Admin
         echo '<section class="etcf-panel"><table class="form-table" role="presentation">';
         echo '<tr><th scope="row">' . esc_html__('Sending', 'event-toolkit-for-custom-fields') . '</th><td><label><input type="checkbox" name="' . esc_attr($field('enabled')) . '" value="1" ' . checked(!empty($s['enabled']), true, false) . '> ' . esc_html__('Send the weekly preview to the list at its time', 'event-toolkit-for-custom-fields') . '</label><p class="description">' . esc_html__('Leave this off if your service already uses the RSS feed, or subscribers get two mails.', 'event-toolkit-for-custom-fields') . '</p></td></tr>';
         echo '<tr><th scope="row"><label for="etcf-nl-provider">' . esc_html__('Service', 'event-toolkit-for-custom-fields') . '</label></th><td><select id="etcf-nl-provider" name="' . esc_attr($field('provider')) . '"><option value="">' . esc_html__('Choose …', 'event-toolkit-for-custom-fields') . '</option><option value="brevo" ' . selected($s['provider'], 'brevo', false) . '>Brevo</option><option value="emailit" ' . selected($s['provider'], 'emailit', false) . '>Emailit</option></select></td></tr>';
-        echo '<tr><th scope="row"><label for="etcf-nl-key">' . esc_html__('API key', 'event-toolkit-for-custom-fields') . '</label></th><td><input type="password" class="regular-text" id="etcf-nl-key" name="' . esc_attr($field('api_key')) . '" value="" autocomplete="off" placeholder="' . esc_attr($s['api_key'] !== '' ? __('Saved. Leave empty to keep it.', 'event-toolkit-for-custom-fields') : '') . '">';
+        echo '<tr><th scope="row"><label for="etcf-nl-key">' . esc_html__('API key', 'event-toolkit-for-custom-fields') . '</label></th><td><input type="password" class="regular-text" id="etcf-nl-key" name="' . esc_attr($field('api_key')) . '" value="" autocomplete="new-password" data-1p-ignore data-lpignore="true" data-bwignore spellcheck="false" placeholder="' . esc_attr($s['api_key'] !== '' ? __('Saved. Leave empty to keep it.', 'event-toolkit-for-custom-fields') : '') . '">';
         if ($s['api_key'] !== '') {
             echo ' <label><input type="checkbox" name="' . esc_attr($field('delete_api_key')) . '" value="1"> ' . esc_html__('Delete', 'event-toolkit-for-custom-fields') . '</label>';
         }

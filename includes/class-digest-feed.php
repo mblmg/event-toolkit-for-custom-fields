@@ -16,6 +16,8 @@ defined('ABSPATH') || exit;
 
 class ETCF_Digest_Feed
 {
+    const HITS = 'etcf_feed_hits';
+
     public static function url(): string
     {
         $base = ETCF_Settings::get('base_path');
@@ -39,6 +41,7 @@ class ETCF_Digest_Feed
 
         $issue     = ETCF_Digest::current_issue();
         $selection = ETCF_Digest::select($issue);
+        self::record_hit($issue, self::has_item($issue, $selection));
 
         status_header(200);
         header('Content-Type: application/rss+xml; charset=utf-8');
@@ -67,11 +70,7 @@ class ETCF_Digest_Feed
         $xml[] = '<lastBuildDate>' . esc_xml($issue->format(DATE_RSS)) . '</lastBuildDate>';
         $xml[] = '<ttl>360</ttl>';
 
-        $send = !ETCF_Digest::is_empty($selection);
-        if ($send && ETCF_Settings::get('digest_feed_only_new')) {
-            $send = ETCF_Digest::has_new($selection, $issue);
-        }
-        if ($send) {
+        if (self::has_item($issue, $selection)) {
             $lead  = ETCF_Digest::lead_event($selection);
             $image = $lead ? get_the_post_thumbnail_url($lead->id, 'large') : '';
             $names = array_map([ETCF_Digest::class, 'title'], array_merge($selection['week'], $selection['new']));
@@ -92,6 +91,54 @@ class ETCF_Digest_Feed
         $xml[] = '</channel>';
         $xml[] = '</rss>';
         return implode("\n", $xml) . "\n";
+    }
+
+    /** Whether the feed carries the issue as item (not empty, and new when "only with news" is on). */
+    public static function has_item(DateTimeImmutable $issue, array $selection): bool
+    {
+        $send = !ETCF_Digest::is_empty($selection);
+        if ($send && ETCF_Settings::get('digest_feed_only_new')) {
+            $send = ETCF_Digest::has_new($selection, $issue);
+        }
+        return $send;
+    }
+
+    /**
+     * Notes who fetched the feed (user agent, time, issue, item or empty), so the page "Newsletter"
+     * shows whether the newsletter service reads it at all. Same user agent at most every
+     * 10 minutes, last 20 fetches. No IP addresses.
+     */
+    private static function record_hit(DateTimeImmutable $issue, bool $item): void
+    {
+        $agent = isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '';
+        $agent = function_exists('mb_substr') ? mb_substr($agent, 0, 160) : substr($agent, 0, 160);
+        $hits  = self::hits();
+        foreach ($hits as $hit) {
+            if ($hit[1] === $agent && time() - (int) $hit[0] < 10 * MINUTE_IN_SECONDS) {
+                return;
+            }
+        }
+        array_unshift($hits, [time(), $agent, $issue->format('Y-m-d'), $item]);
+        update_option(self::HITS, array_slice($hits, 0, 20), false);
+    }
+
+    /** @return array<int, array{0:int,1:string,2:string,3:bool}> newest first */
+    public static function hits(): array
+    {
+        $hits = get_option(self::HITS, []);
+        return is_array($hits) ? array_values(array_filter($hits, 'is_array')) : [];
+    }
+
+    /** Readable name of the fetching service, from its user agent. */
+    public static function agent_name(string $agent): string
+    {
+        $known = ['brevo' => 'Brevo', 'sendinblue' => 'Brevo', 'mailchimp' => 'Mailchimp', 'mailerlite' => 'MailerLite', 'cleverreach' => 'CleverReach', 'rapidmail' => 'rapidmail', 'feedburner' => 'FeedBurner'];
+        foreach ($known as $needle => $name) {
+            if (stripos($agent, $needle) !== false) {
+                return $name;
+            }
+        }
+        return $agent !== '' ? $agent : __('unknown', 'event-toolkit-for-custom-fields');
     }
 
     private static function cdata(string $html): string

@@ -13,6 +13,10 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 ## Shipped
 
+**2.12.0**
+- Newsletter diagnosis (schreiauf.de 2026-11-28: "Brevo sends nothing"): the API key field held a 16-character site password filled in by the browser (Brevo answered 401 "Key not found"), direct sending was off. Secret fields now use `autocomplete="new-password"` plus password-manager ignore attributes; a Brevo key must start with `xkeysib-` (SMTP keys `xsmtpsib-` and anything else are refused when saved, a bad saved key shows a warning).
+- Feed fetch log (`etcf_feed_hits`, last 20, same user agent at most every 10 min, no IPs): page "Newsletter" shows who fetched the feed, when, and whether it held the issue or was empty, plus the current feed state. Answers "does Brevo read the feed at all?".
+
 **2.10.2**
 - Brevo (help center, RSS default template article): placeholders `{{ item.KEY }}` only inside a repeat block, `content:encoded` → `CONTENT_ENCODED`, `| safe` for HTML; campaign name/subject take `{feed.KEY}` / `{item.KEY}` with single braces, no `time_parse`. The editor preview does not fill RSS placeholders (seen by the user 2026-11-19: the template is accepted, design right, placeholders raw). Guide extended, template subject `{item.TITLE}`.
 
@@ -85,6 +89,7 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 All API clients below are tested against mocked APIs only.
 - **Brevo template (YAML)**: accepted without `user-hash` and design right (user, 2026-11-19). Still open: repeat block filled in a real RSS campaign, `| safe` renders the HTML, Google font loaded.
+- **Brevo RSS campaign on schreiauf.de**: check the feed fetch log after Monday 30 Nov 10:00 to see whether and when Brevo reads the feed (user agent of Brevo's fetcher still unknown, then add it to `agent_name()` if not recognised).
 - **Brevo and Emailit direct sending** with real accounts: campaign creation, recipients, sending, test mail; Emailit response shape (`id` vs. `data.id`).
 - **Mastodon and Bluesky** with real accounts: media upload, image descriptions, Bluesky facets and aspect ratio.
 - **Instagram with a real account.** The API client is tested against a mocked API only. Needs a business account and a Meta app (development mode) with a long-lived token. Check: container creation with `media_type=STORIES`, status polling, publishing, token refresh after 7 days, behaviour when Instagram cannot fetch the image.
