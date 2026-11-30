@@ -690,7 +690,8 @@ class ETCF_Sharepic
 
     /**
      * Largest size between $max_px and $min_px at which the text fits in $max_lines lines
-     * (and no single word is wider than the line). At the minimum size the text is shortened.
+     * (and no single word is wider than the line). A word that is too wide may go down to
+     * 80 % of the minimum, then it is hyphenated; only if the lines are still too many the text is shortened.
      *
      * @return array{0: float, 1: string[]}
      */
@@ -709,13 +710,100 @@ class ETCF_Sharepic
                 return [$px, $lines];
             }
         }
-        $lines = array_slice(self::wrap($font, $min_px, $text, $width, $track), 0, $max_lines);
-        $last  = $lines[$max_lines - 1] ?? '';
+        // A single word wider than the line (a long German compound) may go a little smaller
+        // than the minimum; if it still does not fit, it is broken with a hyphen.
+        // Only if the lines are still too many, the text is cut off.
+        $lines = self::wrap($font, $min_px, $text, $width, $track);
+        if (count($lines) <= $max_lines) {
+            for ($px = $min_px - 2; $px >= $min_px * 0.8; $px -= 2) {
+                $fits = true;
+                foreach ($lines as $line) {
+                    if (self::width($font, $px, $line, $track) > $width) {
+                        $fits = false;
+                        break;
+                    }
+                }
+                if ($fits) {
+                    return [$px, $lines];
+                }
+            }
+        }
+        $broken = self::wrap($font, $min_px, self::hyphenate($font, $min_px, $text, $width, $track), $width, $track);
+        if (count($broken) <= $max_lines) {
+            return [$min_px, $broken];
+        }
+        $lines = array_slice($broken, 0, $max_lines);
+        $last  = (string) end($lines);
         while ($last !== '' && self::width($font, $min_px, $last . '…', $track) > $width) {
             $last = mb_substr($last, 0, -1);
         }
         $lines[count($lines) - 1] = rtrim($last) . '…';
         return [$min_px, $lines];
+    }
+
+    /**
+     * Breaks every word that is wider than the line into parts that fit, each but the last
+     * ending in a hyphen. The parts are separated by spaces, so that wrap() puts them on lines.
+     */
+    private static function hyphenate(string $font, float $px, string $text, int $width, float $track = 0.0): string
+    {
+        $words = [];
+        foreach (preg_split('/\s+/u', trim($text)) as $word) {
+            while (self::width($font, $px, $word, $track) > $width) {
+                $chars = self::chars($word);
+                $cut   = count($chars) - 3; // At least three letters move on.
+                while ($cut > 2 && self::width($font, $px, implode('', array_slice($chars, 0, $cut)) . '-', $track) > $width) {
+                    $cut--;
+                }
+                if ($cut <= 2) {
+                    break;
+                }
+                // Rather before "sch" after a consonant (mostly a new part of a compound:
+                // Ratten-schweinefest), else at a syllable.
+                $at = 0;
+                for ($i = $cut; $i > 2 && !$at; $i--) {
+                    if (mb_strtolower(implode('', array_slice($chars, $i, 3))) === 'sch' && !self::is_vowel($chars[$i - 1]) && preg_match('/\p{L}/u', $chars[$i - 1])) {
+                        $at = $i;
+                    }
+                }
+                for ($i = $cut; $i > 2 && !$at; $i--) {
+                    if (self::syllable_break($chars, $i)) {
+                        $at = $i;
+                    }
+                }
+                $cut = $at ?: $cut;
+                $words[] = implode('', array_slice($chars, 0, $cut)) . '-';
+                $word    = implode('', array_slice($chars, $cut));
+            }
+            $words[] = $word;
+        }
+        return implode(' ', $words);
+    }
+
+    private static function is_vowel(string $c): bool
+    {
+        return $c !== '' && mb_stripos('aeiouyäöü', $c) !== false;
+    }
+
+    /**
+     * Rough German syllable rule: a break before $chars[$i] is fine if it is a consonant followed
+     * by a vowel and it does not split ch, ck or sch ("Rat-ten-schwei-ne-fest").
+     */
+    private static function syllable_break(array $chars, int $i): bool
+    {
+        $vowel = [self::class, 'is_vowel'];
+        $lower = function (int $k) use ($chars): string {
+            return mb_strtolower($chars[$k] ?? '');
+        };
+        if (!isset($chars[$i + 1]) || $vowel($chars[$i]) || !$vowel($chars[$i + 1]) || !preg_match('/\p{L}/u', $chars[$i])) {
+            return false;
+        }
+        $c = $lower($i);
+        $b = $lower($i - 1);
+        if (($c === 'h' || $c === 'k') && $b === 'c') {
+            return false;
+        }
+        return !($c === 'c' && $b === 's' && $lower($i + 1) === 'h');
     }
 
     /** Largest size between $max_px and $min_px at which the text fits on one line; 0 if none. */

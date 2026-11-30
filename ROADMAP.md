@@ -13,6 +13,9 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 ## Shipped
 
+**2.12.1**
+- Story list frames (schreiauf.de 2026-11-30, "Neu im Programm" with "Rattenschweinefest"): `ETCF_Sharepic::fit()` took the last line to shorten from index `$max_lines - 1` instead of the actual last line, so a one-line title that did not fit became just "…". Now: a too-wide word may shrink to 80 % of the minimum, then it is hyphenated (before "sch" after a consonant, else before consonant+vowel, never inside ch/ck/sch); only then shortened.
+
 **2.12.0**
 - Newsletter diagnosis (schreiauf.de 2026-11-28: "Brevo sends nothing"): the API key field held a 16-character site password filled in by the browser (Brevo answered 401 "Key not found"), direct sending was off. Secret fields now use `autocomplete="new-password"` plus password-manager ignore attributes; a Brevo key must start with `xkeysib-` (SMTP keys `xsmtpsib-` and anything else are refused when saved, a bad saved key shows a warning).
 - Feed fetch log (`etcf_feed_hits`, last 20, same user agent at most every 10 min, no IPs): page "Newsletter" shows who fetched the feed, when, and whether it held the issue or was empty, plus the current feed state. Answers "does Brevo read the feed at all?".
