@@ -113,7 +113,7 @@ class ETCF_Instagram_Scheduler
         $items  = [];
         $titles = [];
         foreach ($events as $e) {
-            $titles[$e->id] = ETCF_Digest::title($e);
+            $titles[$e->ref] = ETCF_Digest::title($e);
         }
         foreach (ETCF_Sharepic::day_frames($events, $variant) as $i => $spec) {
             $label = $spec['type'] === 'event'

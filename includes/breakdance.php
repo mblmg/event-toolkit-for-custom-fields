@@ -22,5 +22,9 @@ class ETCF_Breakdance
         foreach (ETCF_Links::types() as $type => $label) {
             \Breakdance\DynamicData\registerField(new ETCF_Breakdance_Field($type, $label));
         }
+        require_once __DIR__ . '/breakdance-dates-field.php';
+        foreach (['next', 'list'] as $mode) {
+            \Breakdance\DynamicData\registerField(new ETCF_Breakdance_Dates_Field($mode));
+        }
     }
 }

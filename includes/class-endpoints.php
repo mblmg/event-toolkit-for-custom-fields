@@ -69,7 +69,9 @@ class ETCF_Endpoints
         }
 
         if ($event_id) {
-            $event = ETCF_Event::from_post($event_id);
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public calendar file, read only.
+            $date  = isset($_GET['date']) ? preg_replace('/\\D/', '', (string) wp_unslash($_GET['date'])) : '';
+            $event = strlen($date) === 12 ? ETCF_Event::from_ref($event_id . '-' . $date) : ETCF_Event::from_post($event_id);
             if (!$event) {
                 status_header(404);
                 nocache_headers();
@@ -115,6 +117,10 @@ class ETCF_Endpoints
             ->modify('-' . (int) ETCF_Settings::get('feed_past_days') . ' days')
             ->format('Y-m-d');
 
+        if (ETCF_Settings::key_list('occurrences_key')) {
+            return self::$cache[$key] = self::feed_events_with_dates($date_key, $since);
+        }
+
         $query = new WP_Query(apply_filters('etcf_feed_query_args', [
             'post_type'      => ETCF_Settings::get('post_type'),
             'post_status'    => 'publish',
@@ -139,6 +145,50 @@ class ETCF_Endpoints
             }
         }
         self::$cache[$key] = $events;
+        return $events;
+    }
+
+    /**
+     * Feed events when a dates field (repeater) is set: posts with a date of their own or with
+     * rows in the dates field, every date as an event, sorted by start.
+     *
+     * @return ETCF_Event[]
+     */
+    private static function feed_events_with_dates(string $date_key, string $since): array
+    {
+        $query = new WP_Query(apply_filters('etcf_feed_query_args', [
+            'post_type'      => ETCF_Settings::get('post_type'),
+            'post_status'    => 'publish',
+            'posts_per_page' => 300,
+            'no_found_rows'  => true,
+            'orderby'        => 'ID',
+            'order'          => 'DESC',
+            'meta_query'     => [ // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- upcoming events and posts with several dates, limited to 300.
+                'relation' => 'OR',
+                [
+                    'key'     => $date_key,
+                    'value'   => $since,
+                    'compare' => '>=',
+                    'type'    => 'DATE',
+                ],
+                [
+                    'key'     => ETCF_Settings::key_list('occurrences_key')[0],
+                    'compare' => 'EXISTS',
+                ],
+            ],
+        ]));
+
+        $events = [];
+        foreach ($query->posts as $post) {
+            foreach (ETCF_Event::all_from_post($post) as $event) {
+                if ($event->start->format('Y-m-d') >= $since) {
+                    $events[] = $event;
+                }
+            }
+        }
+        usort($events, function (ETCF_Event $a, ETCF_Event $b) {
+            return $a->start <=> $b->start;
+        });
         return $events;
     }
 }

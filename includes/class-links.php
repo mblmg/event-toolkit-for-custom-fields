@@ -52,7 +52,7 @@ class ETCF_Links
 
         switch ($type) {
             case 'ics':
-                return self::event_ics_url($event->id);
+                return self::event_ics_url($event->id, $event);
             case 'google':
                 return self::google($event);
             case 'outlook':
@@ -86,12 +86,18 @@ class ETCF_Links
         return add_query_arg('etcf_feed', '1', home_url('/'));
     }
 
-    public static function event_ics_url(int $post_id): string
+    /** Calendar file of an event; for one date of a post with several dates, of that date. */
+    public static function event_ics_url(int $post_id, ?ETCF_Event $event = null): string
     {
         if (get_option('permalink_structure')) {
-            return home_url('/' . ETCF_Settings::get('base_path') . '/event-' . $post_id . '.ics');
+            $url = home_url('/' . ETCF_Settings::get('base_path') . '/event-' . $post_id . '.ics');
+        } else {
+            $url = add_query_arg('etcf_event', $post_id, home_url('/'));
         }
-        return add_query_arg('etcf_event', $post_id, home_url('/'));
+        if ($event && $event->occurrences > 1) {
+            $url = add_query_arg('date', $event->start->format('YmdHi'), $url);
+        }
+        return $url;
     }
 
     private static function google(ETCF_Event $event): string

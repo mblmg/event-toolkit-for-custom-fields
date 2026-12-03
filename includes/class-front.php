@@ -55,7 +55,7 @@ class ETCF_Front
 
         $files = '';
         if ($atts['image'] !== 'no' && ETCF_Sharepic::available()) {
-            $files = ETCF_Share::public_image_url(['type' => 'event', 'variant' => 'date', 'id' => $event->id]);
+            $files = ETCF_Share::public_image_url(['type' => 'event', 'variant' => 'date', 'id' => $event->ref]);
         }
         $text = ETCF_Share::event_text($event, 'date', true);
 

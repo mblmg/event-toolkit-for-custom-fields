@@ -5,7 +5,7 @@ Tags: events, calendar, newsletter, instagram, telegram
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.12.1
+Stable tag: 2.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -75,6 +75,7 @@ Once a week, a preview of what is coming up: the events of the next days, plus t
 **Page builders**
 
 * All calendar links as dynamic data in Breakdance (category "Add to Calendar") and as a shortcode for any other theme or builder
+* Several dates per event from a repeater field (ACPT, ACF Pro): each date counts on its own, and `[etcf_dates]` shows the upcoming dates on the event page
 
 **AI agents**
 
@@ -168,6 +169,10 @@ WhatsApp has no interface for channels, and its business API charges per message
 
 Create a page, protect it with a password (Visibility: Password protected) and add the shortcode `[etcf_share_page]`. Give the link and the password to your members. The page is not cached and not shown to search engines. With Breakdance, use the element "Shortcode". The buttons take the classes of your theme with `button_class="…"` and `button_class_secondary="…"`.
 
+= How do I show the dates of a workshop with several dates? =
+
+Add a repeater field to your events (ACPT or ACF Pro) with sub fields named like your date, start and end fields, and enter its name under Events → "Dates field for several dates". On the event page, `[etcf_dates]` lists the dates that are not over, `[etcf_dates show="next"]` shows only the next one, `show="all"` includes past dates, `limit="3"` shortens the list. In Breakdance, the same is in the dynamic data category "Event dates".
+
 = How do I add a share button to event pages? =
 
 Add `[etcf_share_button]` to the event template (in Breakdance with the element "Shortcode"). Attributes: `label` (default "Share"), `copy_label` (default "Copy text and link"), `class` for your theme's button class, `image="no"` to share the text only, and `id` for a specific event. After the event the button disappears.
@@ -250,6 +255,10 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 **PayPal (donations).** The admin pages contain a donation link to PayPal (paypal.com), provided by PayPal (Europe) S.à r.l. et Cie, S.C.A. It only opens when an administrator clicks it; the plugin sends no data to PayPal and PayPal does not report back to your site. [User Agreement](https://www.paypal.com/legalhub/paypal/useragreement-full), [Privacy Statement](https://www.paypal.com/myaccount/privacy/privacyhub)
 
 == Changelog ==
+
+= 2.13.0 =
+* Several dates per event: a workshop offered on three days can be one post with a repeater field (ACPT or ACF Pro) holding the dates. Set it under "Dates field for several dates". Every date is an event of its own in the calendar feed, the weekly preview, story images and search engine markup; calendar links and the share button point to the next date. Without this setting nothing changes.
+* New shortcode `[etcf_dates]` and Breakdance dynamic data (category "Event dates"): the next date as text, or the list of upcoming dates.
 
 = 2.12.1 =
 * Story images: an event title that was a single long word ("Rattenschweinefest") came out as just "…" in lists like "New in the programme". Long words now shrink a little or are hyphenated, and are only shortened if there is no other way.

@@ -28,13 +28,41 @@ class ETCF_Schema
         if (!$event) {
             return;
         }
-        $data = self::build($event);
+        if ($event->occurrences > 1) {
+            $data = self::build_dates($post);
+        } else {
+            $data = self::build($event);
+        }
         if (!$data) {
             return;
         }
         echo "\n" . '<script type="application/ld+json">'
             . wp_json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG)
             . '</script>' . "\n";
+    }
+
+    /**
+     * A post with several dates: one schema.org Event per date that is not over (at most 20),
+     * or the last date once all are over. Search engines list every date on its own.
+     */
+    public static function build_dates($post): array
+    {
+        $now   = new DateTimeImmutable('now', wp_timezone());
+        $all   = ETCF_Event::all_from_post($post);
+        $dates = array_values(array_filter($all, function (ETCF_Event $e) use ($now) {
+            return $e->end > $now;
+        }));
+        if (!$dates && $all) {
+            $dates = [end($all)];
+        }
+        $data = [];
+        foreach (array_slice($dates, 0, 20) as $event) {
+            $item = self::build($event);
+            if ($item) {
+                $data[] = $item;
+            }
+        }
+        return $data;
     }
 
     /**

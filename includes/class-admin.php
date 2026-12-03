@@ -255,7 +255,7 @@ class ETCF_Admin
     {
         return [
             'events'   => [
-                [__('Where the events are', 'event-toolkit-for-custom-fields'), '', ['post_type', 'date_key', 'end_date_key']],
+                [__('Where the events are', 'event-toolkit-for-custom-fields'), '', ['post_type', 'date_key', 'end_date_key', 'occurrences_key']],
                 [__('Times', 'event-toolkit-for-custom-fields'), '', ['start_keys', 'doors_key', 'end_time_key', 'default_duration']],
                 [__('Place and details', 'event-toolkit-for-custom-fields'), '', ['location_keys', 'description_key', 'ticket_url_key', 'price_key']],
                 [__('Cancelled and postponed', 'event-toolkit-for-custom-fields'), __('Search engines and subscribed calendars show the cancellation, the weekly preview and the share texts mark the event, and stories stop advertising it. Telegram, Mastodon and Bluesky get one short notice.', 'event-toolkit-for-custom-fields'), ['status_key', 'status_cancelled', 'status_postponed']],
@@ -287,6 +287,7 @@ class ETCF_Admin
             'post_type'        => [__('Post type', 'event-toolkit-for-custom-fields'), __('Slug of the post type that holds the events, e.g. <code>event</code>.', 'event-toolkit-for-custom-fields'), 'text'],
             'date_key'         => [__('Date field', 'event-toolkit-for-custom-fields'), __('Field name (meta key) of the date. Required.', 'event-toolkit-for-custom-fields'), 'text'],
             'end_date_key'     => [__('End date field (optional)', 'event-toolkit-for-custom-fields'), __('Only needed for events spanning several days.', 'event-toolkit-for-custom-fields'), 'text'],
+            'occurrences_key'  => [__('Dates field for several dates (optional)', 'event-toolkit-for-custom-fields'), __('A repeater field (ACPT, ACF Pro) for events with several dates, e.g. a workshop offered on three days. Each row is a date of its own in calendars, feeds and previews. Inside the rows, the date, time and end fields are read by the field names set above. Posts without rows keep using the fields above.', 'event-toolkit-for-custom-fields'), 'text'],
             'start_keys'       => [__('Start time fields', 'event-toolkit-for-custom-fields'), __('One or more fields, separated by commas. The first field with a value is used. If none has a value, the event is added as an all-day event.', 'event-toolkit-for-custom-fields'), 'text'],
             'end_time_key'     => [__('End time field (optional)', 'event-toolkit-for-custom-fields'), __('If the end time is earlier than the start time, the event ends on the next day.', 'event-toolkit-for-custom-fields'), 'text'],
             'doors_key'        => [__('Doors time field (optional)', 'event-toolkit-for-custom-fields'), $doors_help, 'text'],
@@ -805,7 +806,7 @@ class ETCF_Admin
             echo '<li><strong>' . esc_html(ETCF_Digest::title($e)) . '</strong>'
                 . '<span>' . esc_html($when) . '</span>'
                 . ($e->location !== '' ? '<span>' . esc_html($e->location) . '</span>' : '')
-                . '<a href="' . esc_url(ETCF_Links::event_ics_url($e->id)) . '">' . esc_html__('Calendar file (.ics)', 'event-toolkit-for-custom-fields') . '</a></li>';
+                . '<a href="' . esc_url(ETCF_Links::event_ics_url($e->id, $e)) . '">' . esc_html__('Calendar file (.ics)', 'event-toolkit-for-custom-fields') . '</a></li>';
         }
         echo '</ul>';
     }
@@ -1224,11 +1225,11 @@ class ETCF_Admin
             }
         }
         $ids = array_map(function (ETCF_Event $e) {
-            return $e->id;
+            return $e->ref;
         }, array_slice($events, 0, ETCF_Sharepic::ROWS));
         return [
-            'tomorrow' => ['type' => 'event', 'variant' => 'tomorrow', 'id' => $single->id],
-            'today'    => ['type' => 'event', 'variant' => 'today', 'id' => $single->id],
+            'tomorrow' => ['type' => 'event', 'variant' => 'tomorrow', 'id' => $single->ref],
+            'today'    => ['type' => 'event', 'variant' => 'today', 'id' => $single->ref],
             'week'     => ['type' => 'list', 'variant' => 'week', 'ids' => $ids, 'page' => 1, 'pages' => 1],
         ];
     }

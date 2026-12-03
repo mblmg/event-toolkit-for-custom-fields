@@ -2486,3 +2486,34 @@ msgstr ""
 #: includes/telegram/class-telegram.php:81
 msgid "No chat ID saved."
 msgstr ""
+
+#: includes/class-admin.php
+msgid "Dates field for several dates (optional)"
+msgstr ""
+
+#: includes/class-admin.php
+msgid "A repeater field (ACPT, ACF Pro) for events with several dates, e.g. a workshop offered on three days. Each row is a date of its own in calendars, feeds and previews. Inside the rows, the date, time and end fields are read by the field names set above. Posts without rows keep using the fields above."
+msgstr ""
+
+#. translators: date in the list of dates, see https://www.php.net/manual/datetime.format.php
+#: includes/class-dates.php
+msgid "l, F j, Y"
+msgstr ""
+
+#. translators: 1: date, 2: start time, 3: end time
+#: includes/class-dates.php
+#, php-format
+msgid "%1$s, %2$s – %3$s"
+msgstr ""
+
+#: includes/breakdance-dates-field.php
+msgid "Next date"
+msgstr ""
+
+#: includes/breakdance-dates-field.php
+msgid "Upcoming dates (list)"
+msgstr ""
+
+#: includes/breakdance-dates-field.php
+msgid "Event dates"
+msgstr ""

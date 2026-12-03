@@ -209,6 +209,7 @@ class ETCF_Share
         }
         // Only published events, even with a valid signature.
         foreach ($spec['type'] === 'event' ? [$spec['id']] : $spec['ids'] as $id) {
+            $id = ETCF_Event::ref_post_id($id);
             if (get_post_status($id) !== 'publish' || post_password_required($id)) {
                 status_header(404);
                 exit;

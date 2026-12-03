@@ -2485,3 +2485,34 @@ msgstr "Das ist ein SMTP-Schlüssel von Brevo. Zum Versand braucht es einen API-
 #: includes/newsletter/class-newsletter.php:96
 msgid "This is no Brevo API key (they start with xkeysib-). Perhaps the browser filled in a saved password."
 msgstr "Das ist kein API-Schlüssel von Brevo (die beginnen mit xkeysib-). Vermutlich hat der Browser ein gespeichertes Passwort eingetragen."
+
+#: includes/class-admin.php
+msgid "Dates field for several dates (optional)"
+msgstr "Terminfeld für mehrere Termine (optional)"
+
+#: includes/class-admin.php
+msgid "A repeater field (ACPT, ACF Pro) for events with several dates, e.g. a workshop offered on three days. Each row is a date of its own in calendars, feeds and previews. Inside the rows, the date, time and end fields are read by the field names set above. Posts without rows keep using the fields above."
+msgstr "Ein Wiederholfeld (ACPT, ACF Pro) für Veranstaltungen mit mehreren Terminen, z. B. einen Workshop, der an drei Tagen stattfindet. Jede Zeile ist in Kalendern, Feeds und Vorschauen ein eigener Termin. In den Zeilen werden Datum, Uhrzeit und Ende unter den oben eingetragenen Feldnamen gelesen. Beiträge ohne Zeilen nutzen weiter die Felder oben."
+
+#. translators: date in the list of dates, see https://www.php.net/manual/datetime.format.php
+#: includes/class-dates.php
+msgid "l, F j, Y"
+msgstr "l, j. F Y"
+
+#. translators: 1: date, 2: start time, 3: end time
+#: includes/class-dates.php
+#, php-format
+msgid "%1$s, %2$s – %3$s"
+msgstr "%1$s, %2$s – %3$s Uhr"
+
+#: includes/breakdance-dates-field.php
+msgid "Next date"
+msgstr "Nächster Termin"
+
+#: includes/breakdance-dates-field.php
+msgid "Upcoming dates (list)"
+msgstr "Kommende Termine (Liste)"
+
+#: includes/breakdance-dates-field.php
+msgid "Event dates"
+msgstr "Termine"

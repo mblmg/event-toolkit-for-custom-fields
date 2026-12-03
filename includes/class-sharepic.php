@@ -80,7 +80,7 @@ class ETCF_Sharepic
         $frames = [];
         foreach (['week', 'new'] as $part) {
             $ids    = array_map(function (ETCF_Event $e) {
-                return $e->id;
+                return $e->ref;
             }, $selection[$part]);
             $chunks = array_chunk($ids, self::ROWS);
             foreach ($chunks as $i => $chunk) {
@@ -104,7 +104,7 @@ class ETCF_Sharepic
         }
         if (count($events) > self::MAX_SINGLE) {
             $ids    = array_map(function (ETCF_Event $e) {
-                return $e->id;
+                return $e->ref;
             }, $events);
             $chunks = array_chunk($ids, self::ROWS);
             $frames = [];
@@ -114,7 +114,7 @@ class ETCF_Sharepic
             return $frames;
         }
         return array_map(function (ETCF_Event $e) use ($variant) {
-            return ['type' => 'event', 'variant' => $variant, 'id' => $e->id];
+            return ['type' => 'event', 'variant' => $variant, 'id' => $e->ref];
         }, $events);
     }
 
@@ -125,14 +125,29 @@ class ETCF_Sharepic
             return null;
         }
         if ($spec['type'] === 'event' && in_array($spec['variant'], ['today', 'tomorrow', 'date'], true) && !empty($spec['id'])) {
-            return ['type' => 'event', 'variant' => $spec['variant'], 'id' => absint($spec['id'])];
+            $id = self::clean_ref($spec['id']);
+            return $id ? ['type' => 'event', 'variant' => $spec['variant'], 'id' => $id] : null;
         }
         if ($spec['type'] === 'list' && in_array($spec['variant'], ['week', 'new', 'today', 'tomorrow'], true) && !empty($spec['ids']) && is_array($spec['ids'])) {
-            $ids   = array_slice(array_values(array_filter(array_map('absint', $spec['ids']))), 0, self::ROWS);
+            $ids   = array_slice(array_values(array_filter(array_map([self::class, 'clean_ref'], $spec['ids']))), 0, self::ROWS);
             $pages = max(1, absint($spec['pages'] ?? 1));
             return $ids ? ['type' => 'list', 'variant' => $spec['variant'], 'ids' => $ids, 'page' => min($pages, max(1, absint($spec['page'] ?? 1))), 'pages' => $pages] : null;
         }
         return null;
+    }
+
+    /**
+     * Event key from untrusted input: a post ID (int, as before 2.13) or "ID-YmdHi" for one
+     * date of a post with several dates. 0 if it is not valid.
+     *
+     * @return int|string
+     */
+    public static function clean_ref($ref)
+    {
+        if (is_string($ref) && preg_match('/^[1-9]\d*-\d{12}$/', $ref)) {
+            return $ref;
+        }
+        return absint($ref);
     }
 
     /* ------------------------------------------------------------ files */
@@ -183,7 +198,7 @@ class ETCF_Sharepic
         $ids    = $spec['type'] === 'event' ? [$spec['id']] : $spec['ids'];
         $events = [];
         foreach ($ids as $id) {
-            $event = ETCF_Event::from_post($id);
+            $event = ETCF_Event::from_ref($id);
             if ($event) {
                 $events[] = $event;
             }

@@ -54,8 +54,9 @@ class ETCF_Digest
         $new_since = $issue->modify('-7 days')->getTimestamp();
         $new_until = $issue->getTimestamp();
 
-        $week = [];
-        $new  = [];
+        $week     = [];
+        $new      = [];
+        $new_seen = [];
         foreach (ETCF_Endpoints::feed_events() as $event) {
             if ($event->end <= $from) {
                 continue; // Over.
@@ -66,8 +67,10 @@ class ETCF_Digest
             }
             if (ETCF_Settings::get('digest_include_new')) {
                 $published = (int) get_post_time('U', true, $event->id);
-                if ($published > $new_since && $published <= $new_until) {
-                    $new[] = $event;
+                // A new post with several dates is announced once, with its first date.
+                if ($published > $new_since && $published <= $new_until && !isset($new_seen[$event->id])) {
+                    $new[]                = $event;
+                    $new_seen[$event->id] = true;
                 }
             }
         }

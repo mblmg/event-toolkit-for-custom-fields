@@ -8,10 +8,18 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 ## Status
 
-- Current version: **2.10.2** (on GitHub `main`; not yet submitted to WordPress.org).
+- Current version: **2.13.0** (on GitHub; not yet submitted to WordPress.org).
 - Releases: see [README.md](README.md#releasing). Deployment to WordPress.org runs from the Release workflow once the plugin is approved.
 
 ## Shipped
+
+**2.13.0**
+- Several dates per post (artundweise.space 2026-12-03: one post per workshop, three dates each). New setting `occurrences_key` ("Dates field for several dates"), empty by default. Rows are read from ACPT repeaters (`[sub => [i => ['value' => …]]]`, checked with a saved field), ACF Pro repeaters (count + `{field}_{i}_{sub}`) and plain lists of rows. Inside a row the sub fields are looked up by the names of `date_key`, `end_date_key`, `start_keys`, `end_time_key`, `doors_key`; every other field (place, price, status, description) comes from the post.
+- `ETCF_Event::all_from_post()` returns every date; `from_post()` returns the next date that is not over (or the last one), so links, share button, QR, status notices and abilities need no change. Each date has `ref` "ID-YmdHi" and UID `etcf-ID-YmdHi@host`; posts with one date keep `ref` = ID (int) and UID `etcf-ID@host`, so story image specs, file names and calendars stay exactly as before.
+- Feed: with the setting, posts with a date of their own OR rows in the dates field, expanded and sorted by start (`feed_events_with_dates()`); without it the old query runs unchanged. Single .ics of one date: `event-ID.ics?date=YmdHi`. Schema: one Event per upcoming date (max 20). Weekly preview: a new post with several dates appears once under "new".
+- `[etcf_dates]` and Breakdance dynamic data "Event dates" (next date, list of upcoming dates).
+- Decision: no own date box in the editor. The plugin stays a reader of custom fields; the repeater comes from ACPT/ACF Pro.
+- Checked against schreiauf.de before release (22 events with a date, feed with 10 events, weekly preview): calendar files, Google/Outlook links, .ics links, schema and digest identical to 2.12.1 apart from version and time stamp.
 
 **2.12.1**
 - Story list frames (schreiauf.de 2026-11-30, "Neu im Programm" with "Rattenschweinefest"): `ETCF_Sharepic::fit()` took the last line to shorten from index `$max_lines - 1` instead of the actual last line, so a one-line title that did not fit became just "…". Now: a too-wide word may shrink to 80 % of the minimum, then it is hyphenated (before "sch" after a consonant, else before consonant+vowel, never inside ch/ck/sch); only then shortened.
