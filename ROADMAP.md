@@ -9,6 +9,7 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 ## Status
 
 - Current version: **2.13.0** (on GitHub; not yet submitted to WordPress.org).
+- Development happens on `main`: one fully featured plugin, no long-lived feature branches or separate editions (decision 2026-12-03).
 - Releases: see [README.md](README.md#releasing). Deployment to WordPress.org runs from the Release workflow once the plugin is approved.
 
 ## Shipped
