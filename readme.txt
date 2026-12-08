@@ -5,7 +5,7 @@ Tags: events, calendar, newsletter, instagram, telegram
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.13.0
+Stable tag: 2.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -255,6 +255,9 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 **PayPal (donations).** The admin pages contain a donation link to PayPal (paypal.com), provided by PayPal (Europe) S.à r.l. et Cie, S.C.A. It only opens when an administrator clicks it; the plugin sends no data to PayPal and PayPal does not report back to your site. [User Agreement](https://www.paypal.com/legalhub/paypal/useragreement-full), [Privacy Statement](https://www.paypal.com/myaccount/privacy/privacyhub)
 
 == Changelog ==
+
+= 2.13.1 =
+* Newsletter: in the weekly preview (feed, Brevo, own mail) image and title of an event sit close together and there is a clear gap before the next event, so you see at once which title belongs to which image (same fix as 2.12.2).
 
 = 2.13.0 =
 * Several dates per event: a workshop offered on three days can be one post with a repeater field (ACPT or ACF Pro) holding the dates. Set it under "Dates field for several dates". Every date is an event of its own in the calendar feed, the weekly preview, story images and search engine markup; calendar links and the share button point to the next date. Without this setting nothing changes.

@@ -8,11 +8,14 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 ## Status
 
-- Current version: **2.13.0** (on GitHub; not yet submitted to WordPress.org).
+- Current version: **2.13.1** (on GitHub; not yet submitted to WordPress.org).
 - Development happens on `main`: one fully featured plugin, no long-lived feature branches or separate editions (decision 2026-12-03).
 - Releases: see [README.md](README.md#releasing). Deployment to WordPress.org runs from the Release workflow once the plugin is approved.
 
 ## Shipped
+
+**2.13.1**
+- 2.13.0 plus the newsletter spacing of 2.12.2. (2.12.2 was tagged from 2.12.1 because 2.13.0 had not been noticed as released; schreiauf.de went from 2.12.1 straight to 2.13.1.)
 
 **2.13.0**
 - Several dates per post (artundweise.space 2026-12-03: one post per workshop, three dates each). New setting `occurrences_key` ("Dates field for several dates"), empty by default. Rows are read from ACPT repeaters (`[sub => [i => ['value' => …]]]`, checked with a saved field), ACF Pro repeaters (count + `{field}_{i}_{sub}`) and plain lists of rows. Inside a row the sub fields are looked up by the names of `date_key`, `end_date_key`, `start_keys`, `end_time_key`, `doors_key`; every other field (place, price, status, description) comes from the post.
