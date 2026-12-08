@@ -203,11 +203,13 @@ class ETCF_Digest
                 $image = get_the_post_thumbnail_url($event->id, 'large');
                 $item  = '';
                 if ($image) {
-                    $item .= '<p><a href="' . esc_url($event->url) . '"><img src="' . esc_url($image) . '" alt="" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0"></a></p>';
+                    // Close to its title, so image and title read as one event.
+                    $item .= '<p style="margin:0 0 12px"><a href="' . esc_url($event->url) . '"><img src="' . esc_url($image) . '" alt="" width="600" style="display:block;width:100%;max-width:600px;height:auto;border:0"></a></p>';
                 }
                 $details = array_filter([self::date($event), self::time($event), self::venue($event)]);
-                $item   .= '<h3 style="margin-bottom:4px"><a href="' . esc_url($event->url) . '">' . esc_html(self::title($event)) . '</a></h3>';
-                $item   .= '<p style="margin-top:0">' . esc_html(implode(', ', $details)) . '</p>';
+                $item   .= '<h3 style="margin:0 0 4px"><a href="' . esc_url($event->url) . '">' . esc_html(self::title($event)) . '</a></h3>';
+                // Clear gap to the next event (about 2.5 times the gap inside an event).
+                $item   .= '<p style="margin:0 0 40px">' . esc_html(implode(', ', $details)) . '</p>';
                 $out[]   = $item;
             }
         }

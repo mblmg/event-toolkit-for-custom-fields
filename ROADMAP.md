@@ -22,6 +22,9 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 - Decision: no own date box in the editor. The plugin stays a reader of custom fields; the repeater comes from ACPT/ACF Pro.
 - Checked against schreiauf.de before release (22 events with a date, feed with 10 events, weekly preview): calendar files, Google/Outlook links, .ics links, schema and digest identical to 2.12.1 apart from version and time stamp.
 
+**2.12.2**
+- Newsletter spacing (schreiauf.de Brevo RSS campaign, 2026-12-07): image→title and date→next image were both 16 px, so titles could not be told apart. `ETCF_Digest::email_html()` now sets full margins inline: image paragraph `0 0 12px`, h3 `0 0 4px`, date line `0 0 40px`; `ETCF_Newsletter::content()` prepends its base rule, the event's own margin comes after and wins.
+
 **2.12.1**
 - Story list frames (schreiauf.de 2026-11-30, "Neu im Programm" with "Rattenschweinefest"): `ETCF_Sharepic::fit()` took the last line to shorten from index `$max_lines - 1` instead of the actual last line, so a one-line title that did not fit became just "…". Now: a too-wide word may shrink to 80 % of the minimum, then it is hyphenated (before "sch" after a consonant, else before consonant+vowel, never inside ch/ck/sch); only then shortened.
 

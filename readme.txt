@@ -260,6 +260,9 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 * Several dates per event: a workshop offered on three days can be one post with a repeater field (ACPT or ACF Pro) holding the dates. Set it under "Dates field for several dates". Every date is an event of its own in the calendar feed, the weekly preview, story images and search engine markup; calendar links and the share button point to the next date. Without this setting nothing changes.
 * New shortcode `[etcf_dates]` and Breakdance dynamic data (category "Event dates"): the next date as text, or the list of upcoming dates.
 
+= 2.12.2 =
+* Newsletter: in the weekly preview (feed, Brevo, own mail) image and title of an event sit close together and there is a clear gap before the next event, so you see at once which title belongs to which image.
+
 = 2.12.1 =
 * Story images: an event title that was a single long word ("Rattenschweinefest") came out as just "…" in lists like "New in the programme". Long words now shrink a little or are hyphenated, and are only shortened if there is no other way.
 
