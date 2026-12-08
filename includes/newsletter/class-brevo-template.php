@@ -269,7 +269,7 @@ class ETCF_Brevo_Template
      *
      * @return array{url: string, width: int, height: int}|null
      */
-    private static function logo(): ?array
+    public static function logo(): ?array
     {
         $id = (int) get_theme_mod('custom_logo') ?: (int) get_option('site_icon');
         $id = (int) apply_filters('etcf_newsletter_logo', $id);

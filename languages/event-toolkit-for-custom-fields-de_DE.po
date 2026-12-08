@@ -23,11 +23,11 @@ msgid "Add to Calendar"
 msgstr "Zum Kalender hinzufügen"
 
 #: includes/class-abilities.php:29
-#: includes/class-admin.php:112
-#: includes/class-admin.php:113
-#: includes/class-admin.php:121
-#: includes/class-admin.php:355
+#: includes/class-admin.php:114
+#: includes/class-admin.php:115
+#: includes/class-admin.php:123
 #: includes/class-admin.php:358
+#: includes/class-admin.php:361
 msgid "Event Toolkit"
 msgstr "Event Toolkit"
 
@@ -59,1419 +59,1421 @@ msgstr "Wochenvorschau abrufen"
 msgid "Returns the weekly preview: the events of the coming days and the events newly added to the programme, as structured data, as Telegram text and as e-mail HTML. \"now\" shows it as if it went out now, \"current\" is the latest issue, \"next\" the upcoming one."
 msgstr "Liefert die Wochenvorschau: die Termine der nächsten Tage und die neu ins Programm gekommenen Termine, als strukturierte Daten, als Telegram-Text und als E-Mail-HTML. \"now\" zeigt sie so, als würde sie jetzt verschickt, \"current\" ist die letzte Ausgabe, \"next\" die kommende."
 
-#: includes/class-abilities.php:121
+#: includes/class-abilities.php:151
 msgid "Post the weekly preview to Telegram"
 msgstr "Wochenvorschau in Telegram posten"
 
-#: includes/class-abilities.php:122
+#: includes/class-abilities.php:152
 msgid "Posts the weekly preview, as it would look now, to the configured Telegram chat. Visible to all members of that chat. Does not change the weekly schedule. Ask the person before using it."
 msgstr "Postet die Wochenvorschau, wie sie jetzt aussähe, in den eingestellten Telegram-Chat. Sichtbar für alle Mitglieder dieses Chats. Der wöchentliche Zeitplan bleibt unverändert. Frag vorher die Person, die dich beauftragt hat."
 
-#: includes/class-abilities.php:183
+#: includes/class-abilities.php:213
 msgid "No published event found with this ID or URL."
 msgstr "Kein veröffentlichter Termin mit dieser ID oder URL gefunden."
 
-#: includes/class-abilities.php:230
+#: includes/class-abilities.php:267
 msgid "Telegram is not set up: enter bot token and chat ID on the page \"Telegram\"."
 msgstr "Telegram ist nicht eingerichtet: Bot-Token und Chat-ID auf der Seite „Telegram“ eintragen."
 
-#: includes/class-abilities.php:236
-#: includes/class-admin.php:1013
+#: includes/class-abilities.php:273
+#: includes/class-admin.php:1016
 msgid "Nothing to post: no events in the coming days and nothing new."
 msgstr "Nichts zu posten: keine Termine in den nächsten Tagen und nichts Neues."
 
-#: includes/class-admin.php:104
+#: includes/class-admin.php:106
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/class-admin.php:125
+#: includes/class-admin.php:127
 msgid "Share events"
 msgstr "Termine teilen"
 
-#: includes/class-admin.php:126
-#: includes/class-admin.php:1180
+#: includes/class-admin.php:128
+#: includes/class-admin.php:1183
 #: includes/class-front.php:45
 msgid "Share"
 msgstr "Teilen"
 
-#: includes/class-admin.php:161
+#: includes/class-admin.php:163
 #: includes/class-share-kit.php:43
 msgid "Share today"
 msgstr "Heute teilen"
 
-#: includes/class-admin.php:173
+#: includes/class-admin.php:175
 #: includes/class-share-kit.php:45
-#: includes/class-sharepic.php:801
+#: includes/class-sharepic.php:904
 #: includes/social/class-social.php:291
 #: includes/telegram/class-telegram.php:239
 msgid "Today"
 msgstr "Heute"
 
-#: includes/class-admin.php:173
+#: includes/class-admin.php:175
 #: includes/class-share-kit.php:46
-#: includes/class-sharepic.php:801
+#: includes/class-sharepic.php:904
 msgid "Tomorrow"
 msgstr "Morgen"
 
-#: includes/class-admin.php:188
+#: includes/class-admin.php:190
 msgid "No events today or tomorrow. The weekly preview can be shared any time."
 msgstr "Heute und morgen keine Termine. Die Wochenvorschau kannst du jederzeit teilen."
 
-#: includes/class-admin.php:190
+#: includes/class-admin.php:192
 msgid "Open texts and images"
 msgstr "Texte und Bilder öffnen"
 
-#: includes/class-admin.php:220
+#: includes/class-admin.php:222
 msgid "Overview"
 msgstr "Übersicht"
 
-#: includes/class-admin.php:221
-#: includes/class-admin.php:373
+#: includes/class-admin.php:223
+#: includes/class-admin.php:376
 msgid "Events"
 msgstr "Termine"
 
-#: includes/class-admin.php:222
-#: includes/class-admin.php:580
+#: includes/class-admin.php:224
+#: includes/class-admin.php:583
 msgid "Calendar"
 msgstr "Kalender"
 
-#: includes/class-admin.php:223
-#: includes/class-admin.php:581
+#: includes/class-admin.php:225
+#: includes/class-admin.php:584
 msgid "Search engines"
 msgstr "Suchmaschinen"
 
-#: includes/class-admin.php:224
-#: includes/class-admin.php:511
-#: includes/class-admin.php:582
-#: includes/class-admin.php:922
-#: includes/class-admin.php:1256
-#: includes/class-admin.php:1583
-#: includes/class-admin.php:1759
+#: includes/class-admin.php:226
+#: includes/class-admin.php:514
+#: includes/class-admin.php:585
+#: includes/class-admin.php:925
+#: includes/class-admin.php:1259
+#: includes/class-admin.php:1586
+#: includes/class-admin.php:1762
 #: includes/class-share-kit.php:70
 #: includes/social/class-social.php:225
 msgid "Weekly preview"
 msgstr "Wochenvorschau"
 
-#: includes/class-admin.php:225
+#: includes/class-admin.php:227
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: includes/class-admin.php:226
-#: includes/class-admin.php:1855
+#: includes/class-admin.php:228
+#: includes/class-admin.php:1858
 msgid "Story images"
 msgstr "Story-Bilder"
 
-#: includes/class-admin.php:238
+#: includes/class-admin.php:240
 msgid "What goes out in the coming days, and which channels are switched on."
 msgstr "Was in den nächsten Tagen rausgeht und welche Kanäle eingeschaltet sind."
 
-#: includes/class-admin.php:239
+#: includes/class-admin.php:241
 msgid "Where your events keep date, time and place. Everything else is built from these fields."
 msgstr "Wo deine Termine Datum, Uhrzeit und Ort speichern. Alles andere baut auf diesen Feldern auf."
 
-#: includes/class-admin.php:240
+#: includes/class-admin.php:242
 msgid "Calendar files for single events and a calendar people can subscribe to."
 msgstr "Kalenderdateien für einzelne Termine und ein Kalender zum Abonnieren."
 
-#: includes/class-admin.php:241
+#: includes/class-admin.php:243
 msgid "Event markup on every event page, so search engines can list date and place."
 msgstr "Auszeichnung auf jeder Terminseite, damit Suchmaschinen Datum und Ort anzeigen können."
 
-#: includes/class-admin.php:242
+#: includes/class-admin.php:244
 msgid "Once a week: the events of the coming days and what is new in the programme. Telegram, newsletter and Instagram use this schedule."
 msgstr "Einmal pro Woche: die Termine der nächsten Tage und was neu im Programm ist. Telegram, Newsletter und Instagram richten sich nach diesem Zeitplan."
 
-#: includes/class-admin.php:243
+#: includes/class-admin.php:245
 msgid "Texts and story images for channels you post to by hand, like WhatsApp and Signal."
 msgstr "Texte und Story-Bilder für Kanäle, in denen du von Hand postest, etwa WhatsApp und Signal."
 
-#: includes/class-admin.php:244
+#: includes/class-admin.php:246
 msgid "Look of the story images, and a reminder mail when the weekly preview is ready to share."
 msgstr "Aussehen der Story-Bilder und eine Erinnerungsmail, wenn die Wochenvorschau zum Teilen bereitliegt."
 
-#: includes/class-admin.php:245
+#: includes/class-admin.php:247
 msgid "The weekly preview as e-mail: through the RSS feed of your newsletter service, or sent directly by Brevo or Emailit."
 msgstr "Die Wochenvorschau als E-Mail: über den RSS-Feed deines Newsletter-Dienstes oder direkt verschickt über Brevo oder Emailit."
 
-#: includes/class-admin.php:246
+#: includes/class-admin.php:248
 msgid "A bot posts the weekly preview to your group, topic or channel."
 msgstr "Ein Bot postet die Wochenvorschau in deine Gruppe, dein Thema oder deinen Kanal."
 
-#: includes/class-admin.php:247
+#: includes/class-admin.php:249
 msgid "Stories through the official Instagram API, free of charge: the week, the day before and the day itself."
 msgstr "Storys über die offizielle Instagram-Schnittstelle, kostenlos: die Woche, der Vortag und der Tag selbst."
 
-#: includes/class-admin.php:248
+#: includes/class-admin.php:250
 msgid "The weekly preview on Mastodon and Bluesky, through their free, official interfaces."
 msgstr "Die Wochenvorschau auf Mastodon und Bluesky, über deren kostenlose, offizielle Schnittstellen."
 
-#: includes/class-admin.php:258
+#: includes/class-admin.php:260
 msgid "Where the events are"
 msgstr "Wo die Termine stehen"
 
-#: includes/class-admin.php:259
+#: includes/class-admin.php:261
 msgid "Times"
 msgstr "Uhrzeiten"
 
-#: includes/class-admin.php:260
+#: includes/class-admin.php:262
 msgid "Place and details"
 msgstr "Ort und Details"
 
-#: includes/class-admin.php:261
+#: includes/class-admin.php:263
 msgid "Cancelled and postponed"
 msgstr "Abgesagt und verschoben"
 
-#: includes/class-admin.php:261
+#: includes/class-admin.php:263
 msgid "Search engines and subscribed calendars show the cancellation, the weekly preview and the share texts mark the event, and stories stop advertising it. Telegram, Mastodon and Bluesky get one short notice."
 msgstr "Suchmaschinen und abonnierte Kalender zeigen die Absage, Wochenvorschau und Teilen-Texte kennzeichnen den Termin, und Storys werben nicht mehr dafür. Telegram, Mastodon und Bluesky bekommen einmal eine kurze Meldung."
 
-#: includes/class-admin.php:264
+#: includes/class-admin.php:266
 msgid "Addresses and subscription"
 msgstr "Adressen und Abo"
 
-#: includes/class-admin.php:267
+#: includes/class-admin.php:269
 msgid "Markup"
 msgstr "Auszeichnung"
 
-#: includes/class-admin.php:268
+#: includes/class-admin.php:270
 msgid "Default venue and organizer"
 msgstr "Standard-Ort und Veranstalter"
 
-#: includes/class-admin.php:268
+#: includes/class-admin.php:270
 msgid "Used for events without own location fields."
 msgstr "Gilt für Termine ohne eigene Ortsangaben."
 
-#: includes/class-admin.php:271
+#: includes/class-admin.php:273
 msgid "Schedule and content"
 msgstr "Zeitplan und Inhalt"
 
-#: includes/class-admin.php:272
-#: includes/class-admin.php:322
-#: includes/class-admin.php:518
-#: includes/class-admin.php:583
-#: includes/class-admin.php:882
+#: includes/class-admin.php:274
+#: includes/class-admin.php:325
+#: includes/class-admin.php:521
+#: includes/class-admin.php:586
+#: includes/class-admin.php:885
 msgid "Newsletter feed"
 msgstr "Newsletter-Feed"
 
-#: includes/class-admin.php:277
-#: includes/class-admin.php:340
+#: includes/class-admin.php:279
+#: includes/class-admin.php:343
 msgid "Reminder mail"
 msgstr "Erinnerungsmail"
 
-#: includes/class-admin.php:285
+#: includes/class-admin.php:287
 msgid "If this field is also one of the start time fields, calendars still start at the doors time, but search engines and the weekly preview show the start of the programme and the doors time separately."
 msgstr "Ist dieses Feld auch eines der Startzeit-Felder, beginnt der Termin im Kalender weiterhin mit dem Einlass. Suchmaschinen und die Wochenvorschau zeigen dagegen Einlass und Programmbeginn getrennt."
 
-#: includes/class-admin.php:287
+#: includes/class-admin.php:289
 msgid "Post type"
 msgstr "Beitragstyp"
 
-#: includes/class-admin.php:287
+#: includes/class-admin.php:289
 msgid "Slug of the post type that holds the events, e.g. <code>event</code>."
 msgstr "Slug des Beitragstyps, der die Termine enthält, z. B. <code>event</code>."
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:290
 msgid "Date field"
 msgstr "Datumsfeld"
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:290
 msgid "Field name (meta key) of the date. Required."
 msgstr "Feldname (Meta-Key) des Datums. Pflichtfeld."
 
-#: includes/class-admin.php:289
+#: includes/class-admin.php:291
 msgid "End date field (optional)"
 msgstr "Enddatum-Feld (optional)"
 
-#: includes/class-admin.php:289
+#: includes/class-admin.php:291
 msgid "Only needed for events spanning several days."
 msgstr "Nur für mehrtägige Termine nötig."
 
-#: includes/class-admin.php:290
+#: includes/class-admin.php:293
 msgid "Start time fields"
 msgstr "Startzeit-Felder"
 
-#: includes/class-admin.php:290
+#: includes/class-admin.php:293
 msgid "One or more fields, separated by commas. The first field with a value is used. If none has a value, the event is added as an all-day event."
 msgstr "Ein oder mehrere Felder, durch Komma getrennt. Das erste befüllte Feld wird verwendet. Ist keins befüllt, wird der Termin ganztägig eingetragen."
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:294
 msgid "End time field (optional)"
 msgstr "Endzeit-Feld (optional)"
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:294
 msgid "If the end time is earlier than the start time, the event ends on the next day."
 msgstr "Liegt die Endzeit vor der Startzeit, endet der Termin am Folgetag."
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:295
 msgid "Doors time field (optional)"
 msgstr "Feld für den Einlass (optional)"
 
-#: includes/class-admin.php:293
+#: includes/class-admin.php:296
 msgid "Default duration in minutes"
 msgstr "Standard-Dauer in Minuten"
 
-#: includes/class-admin.php:293
+#: includes/class-admin.php:296
 msgid "Used when no end time is set."
 msgstr "Gilt, wenn keine Endzeit gepflegt ist."
 
-#: includes/class-admin.php:294
+#: includes/class-admin.php:297
 msgid "Location fields (optional)"
 msgstr "Ort-Felder (optional)"
 
-#: includes/class-admin.php:294
+#: includes/class-admin.php:297
 msgid "One or more fields, separated by commas. The first is read as venue name, the others as address."
 msgstr "Ein oder mehrere Felder, durch Kommas getrennt. Das erste gilt als Name des Veranstaltungsorts, die weiteren als Adresse."
 
-#: includes/class-admin.php:295
+#: includes/class-admin.php:298
 msgid "Description field (optional)"
 msgstr "Beschreibungs-Feld (optional)"
 
-#: includes/class-admin.php:295
+#: includes/class-admin.php:298
 msgid "Field for the description. Empty = the post excerpt, or the beginning of the post content if there is no excerpt. In calendars, the link to the post is always added."
 msgstr "Feld für die Beschreibung. Leer = der Textauszug des Beitrags oder, wenn es keinen gibt, der Anfang des Beitragstexts. Im Kalender wird immer der Link zum Beitrag angehängt."
 
-#: includes/class-admin.php:296
+#: includes/class-admin.php:299
 msgid "Ticket link field (optional)"
 msgstr "Feld für den Ticketlink (optional)"
 
-#: includes/class-admin.php:296
+#: includes/class-admin.php:299
 msgid "Field with a link to buy tickets or register."
 msgstr "Feld mit einem Link zum Ticketkauf oder zur Anmeldung."
 
-#: includes/class-admin.php:297
+#: includes/class-admin.php:300
 msgid "Price field (optional)"
 msgstr "Preisfeld (optional)"
 
-#: includes/class-admin.php:297
+#: includes/class-admin.php:300
 msgid "Field with the price, e.g. <code>12</code>, <code>12,50 €</code> or <code>free</code>."
 msgstr "Feld mit dem Preis, z. B. <code>12</code>, <code>12,50 €</code> oder <code>frei</code>."
 
-#: includes/class-admin.php:298
+#: includes/class-admin.php:301
 msgid "Status field (optional)"
 msgstr "Statusfeld (optional)"
 
-#: includes/class-admin.php:298
+#: includes/class-admin.php:301
 msgid "Field that marks an event as cancelled or postponed, e.g. a select or a checkbox."
 msgstr "Feld, das einen Termin als abgesagt oder verschoben markiert, etwa eine Auswahl oder ein Häkchen."
 
-#: includes/class-admin.php:299
+#: includes/class-admin.php:302
 msgid "Values for \"cancelled\""
 msgstr "Werte für „abgesagt“"
 
-#: includes/class-admin.php:299
+#: includes/class-admin.php:302
 msgid "Separated by commas, upper and lower case do not matter. A checkbox saves <code>1</code>."
 msgstr "Durch Komma getrennt, Groß- und Kleinschreibung egal. Ein Häkchen-Feld speichert <code>1</code>."
 
-#: includes/class-admin.php:300
+#: includes/class-admin.php:303
 msgid "Values for \"postponed\""
 msgstr "Werte für „verschoben“"
 
-#: includes/class-admin.php:302
+#: includes/class-admin.php:305
 msgid "Base path"
 msgstr "Basis-Adresse"
 
-#: includes/class-admin.php:302
+#: includes/class-admin.php:305
 msgid "Results in the addresses /<em>base</em>/event-123.ics and /<em>base</em>/<em>feed</em>.ics."
 msgstr "Ergibt die Adressen /<em>basis</em>/event-123.ics und /<em>basis</em>/<em>feed</em>.ics."
 
-#: includes/class-admin.php:303
-#: includes/class-admin.php:323
+#: includes/class-admin.php:306
+#: includes/class-admin.php:326
 msgid "Feed file name"
 msgstr "Dateiname des Abos"
 
-#: includes/class-admin.php:303
+#: includes/class-admin.php:306
 msgid "Without .ics."
 msgstr "Ohne .ics."
 
-#: includes/class-admin.php:304
+#: includes/class-admin.php:307
 msgid "Subscription calendar name"
 msgstr "Name des Abo-Kalenders"
 
-#: includes/class-admin.php:304
+#: includes/class-admin.php:307
 msgid "The name subscribers see in their calendar app."
 msgstr "So heißt der Kalender in der Kalender-App der Abonnent:innen."
 
-#: includes/class-admin.php:305
+#: includes/class-admin.php:308
 msgid "Past days in the feed"
 msgstr "Vergangene Tage im Abo"
 
-#: includes/class-admin.php:305
+#: includes/class-admin.php:308
 msgid "How long past events stay visible in the subscription."
 msgstr "So lange bleiben vergangene Termine im Abo sichtbar."
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:310
 msgid "Structured data"
 msgstr "Strukturierte Daten"
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:310
 msgid "Adds schema.org event markup (JSON-LD) to each event page, so search engines like Google can show the event with date and place in their event listings. Turn it off if another plugin already does this."
 msgstr "Ergänzt jede Terminseite um eine schema.org-Auszeichnung (JSON-LD). So können Suchmaschinen wie Google den Termin mit Datum und Ort in ihren Veranstaltungslisten zeigen. Schalte die Option aus, wenn ein anderes Plugin das schon übernimmt."
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:310
 msgid "Output structured data on event pages"
 msgstr "Strukturierte Daten auf Terminseiten ausgeben"
 
-#: includes/class-admin.php:308
+#: includes/class-admin.php:311
 msgid "Currency"
 msgstr "Währung"
 
-#: includes/class-admin.php:308
+#: includes/class-admin.php:311
 msgid "Three-letter code, e.g. <code>EUR</code>."
 msgstr "Dreistelliger Code, z. B. <code>EUR</code>."
 
-#: includes/class-admin.php:309
+#: includes/class-admin.php:312
 msgid "Country"
 msgstr "Land"
 
-#: includes/class-admin.php:309
+#: includes/class-admin.php:312
 msgid "Two-letter code of the venue country, e.g. <code>DE</code>."
 msgstr "Zweistelliger Code des Landes, in dem der Veranstaltungsort liegt, z. B. <code>DE</code>."
 
-#: includes/class-admin.php:310
+#: includes/class-admin.php:313
 msgid "Default venue name"
 msgstr "Standard-Veranstaltungsort"
 
-#: includes/class-admin.php:310
+#: includes/class-admin.php:313
 msgid "Used when an event has no location fields filled. Not repeated in the weekly preview."
 msgstr "Wird verwendet, wenn bei einem Termin kein Ortsfeld ausgefüllt ist. In der Wochenvorschau wird er nicht wiederholt."
 
-#: includes/class-admin.php:311
+#: includes/class-admin.php:314
 msgid "Default venue address"
 msgstr "Standard-Adresse"
 
-#: includes/class-admin.php:311
+#: includes/class-admin.php:314
 msgid "Format: <code>Street 1, 12345 City</code>."
 msgstr "Format: <code>Straße 1, 12345 Stadt</code>."
 
-#: includes/class-admin.php:312
+#: includes/class-admin.php:315
 msgid "Organizer"
 msgstr "Veranstalter"
 
-#: includes/class-admin.php:312
+#: includes/class-admin.php:315
 msgid "Name of the organizer. Empty = no organizer."
 msgstr "Name des Veranstalters. Leer = keine Angabe."
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:316
 msgid "Organizer website"
 msgstr "Website des Veranstalters"
 
-#: includes/class-admin.php:315
+#: includes/class-admin.php:318
 msgid "Day and time"
 msgstr "Tag und Uhrzeit"
 
-#: includes/class-admin.php:315
+#: includes/class-admin.php:318
 msgid "When a new issue starts. Telegram posts at this time; the newsletter feed switches to the new issue."
 msgstr "Wann eine neue Ausgabe beginnt. Telegram postet zu diesem Zeitpunkt, der Newsletter-Feed wechselt dann zur neuen Ausgabe."
 
-#: includes/class-admin.php:316
+#: includes/class-admin.php:319
 msgid "Days ahead"
 msgstr "Tage im Voraus"
 
-#: includes/class-admin.php:316
+#: includes/class-admin.php:319
 msgid "Events starting within this many days are listed in the first part."
 msgstr "Termine, die innerhalb dieser Anzahl von Tagen beginnen, stehen im ersten Teil."
 
-#: includes/class-admin.php:317
+#: includes/class-admin.php:320
 msgid "New events"
 msgstr "Neue Termine"
 
-#: includes/class-admin.php:317
+#: includes/class-admin.php:320
 msgid "Also list events published during the week before the issue"
 msgstr "Auch Termine aufführen, die in der Woche vor der Ausgabe veröffentlicht wurden"
 
-#: includes/class-admin.php:318
+#: includes/class-admin.php:321
 msgid "Intro (optional)"
 msgstr "Einleitung (optional)"
 
-#: includes/class-admin.php:319
+#: includes/class-admin.php:322
 msgid "Heading for the coming days"
 msgstr "Überschrift für die nächsten Tage"
 
-#: includes/class-admin.php:319
-#: includes/class-digest.php:110
+#: includes/class-admin.php:322
+#: includes/class-digest.php:113
 msgid "This week"
 msgstr "Diese Woche"
 
-#: includes/class-admin.php:320
+#: includes/class-admin.php:323
 msgid "Heading for new events"
 msgstr "Überschrift für neue Termine"
 
-#: includes/class-admin.php:320
-#: includes/class-digest.php:115
+#: includes/class-admin.php:323
+#: includes/class-digest.php:118
 msgid "New in the programme"
 msgstr "Neu im Programm"
 
-#: includes/class-admin.php:321
+#: includes/class-admin.php:324
 msgid "Programme page"
 msgstr "Programmseite"
 
-#: includes/class-admin.php:321
+#: includes/class-admin.php:324
 msgid "Linked at the end of every issue."
 msgstr "Wird am Ende jeder Ausgabe verlinkt."
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:325
 msgid "Provide the weekly preview as RSS feed for newsletter services"
 msgstr "Wochenvorschau als RSS-Feed für Newsletter-Dienste bereitstellen"
 
-#: includes/class-admin.php:323
+#: includes/class-admin.php:326
 msgid "Without .xml."
 msgstr "Ohne .xml."
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:327
 msgid "Only with news"
 msgstr "Nur mit Neuem"
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:327
 msgid "Weeks in which no event was added stay empty in the feed, so no newsletter goes out. Fewer mails, and each one has something new."
 msgstr "Wochen, in denen kein Termin dazugekommen ist, bleiben im Feed leer, und es geht kein Newsletter raus. So kommen weniger Mails, und jede bringt etwas Neues."
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:327
 msgid "Send the newsletter only when an event was added during the past week"
 msgstr "Newsletter nur verschicken, wenn in der letzten Woche ein Termin dazugekommen ist"
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:329
 msgid "Background"
 msgstr "Hintergrund"
 
-#: includes/class-admin.php:84
-#: includes/class-admin.php:331
+#: includes/class-admin.php:86
+#: includes/class-admin.php:334
 msgid "Text"
 msgstr "Schrift"
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:335
 msgid "Accent"
 msgstr "Akzent"
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:335
 msgid "Only used for the web address at the bottom."
 msgstr "Nur für die Webadresse unten."
 
-#: includes/class-admin.php:333
+#: includes/class-admin.php:336
 msgid "Bottom line"
 msgstr "Zeile unten"
 
-#: includes/class-admin.php:333
+#: includes/class-admin.php:336
 msgid "Usually your web address. Empty = the address of the programme page."
 msgstr "Meist deine Webadresse. Leer = die Adresse der Programmseite."
 
-#: includes/class-admin.php:276
-#: includes/class-admin.php:334
+#: includes/class-admin.php:278
+#: includes/class-admin.php:337
 msgid "Fonts"
 msgstr "Schriften"
 
-#: includes/class-admin.php:335
+#: includes/class-admin.php:338
 msgid "Font for headings"
 msgstr "Schrift für Überschriften"
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:339
 msgid "Weight of headings"
 msgstr "Stärke der Überschriften"
 
-#: includes/class-admin.php:339
+#: includes/class-admin.php:342
 msgid "Font for text"
 msgstr "Schrift für Text"
 
-#: includes/class-admin.php:339
+#: includes/class-admin.php:342
 msgid "Empty = the font detected on the website. If the theme does not ship the font as .ttf or .otf file, it is downloaded once from Google Fonts. Fonts that are not available there are replaced by a neutral standard font."
 msgstr "Leer = die auf der Website erkannte Schrift. Liefert das Theme sie nicht als .ttf- oder .otf-Datei mit, wird sie einmal von Google Fonts geladen. Schriften, die es dort nicht gibt, werden durch eine neutrale Standardschrift ersetzt."
 
-#: includes/class-admin.php:340
+#: includes/class-admin.php:343
 msgid "At the time of the weekly preview, a mail with the text to share and a link to this page."
 msgstr "Zum Zeitpunkt der Wochenvorschau eine Mail mit dem Text zum Teilen und einem Link auf diese Seite."
 
-#: includes/class-admin.php:340
+#: includes/class-admin.php:343
 msgid "Send a reminder to share the weekly preview"
 msgstr "Ans Teilen der Wochenvorschau erinnern"
 
-#: includes/class-admin.php:341
+#: includes/class-admin.php:344
 msgid "Reminder to"
 msgstr "Erinnerung an"
 
 #. translators: %s: link to the page "Events"
-#: includes/class-admin.php:372
+#: includes/class-admin.php:375
 #, php-format
 msgid "First tell the plugin where your events are: post type and date field on the page %s."
 msgstr "Sag dem Plugin zuerst, wo deine Termine stehen: Beitragstyp und Datumsfeld auf der Seite %s."
 
-#: includes/class-admin.php:436
+#: includes/class-admin.php:439
 msgid "Start with your events"
 msgstr "Fang mit deinen Terminen an"
 
-#: includes/class-admin.php:437
+#: includes/class-admin.php:440
 msgid "Tell the plugin which post type holds your events and which field has the date. Everything else (calendar, search engines, Telegram, Instagram, newsletter) builds on that."
 msgstr "Gib an, in welchem Beitragstyp deine Termine liegen und in welchem Feld das Datum steht. Kalender, Suchmaschinen, Telegram, Instagram und Newsletter bauen darauf auf."
 
-#: includes/class-admin.php:438
+#: includes/class-admin.php:441
 msgid "Set up events"
 msgstr "Termine einrichten"
 
-#: includes/class-admin.php:446
+#: includes/class-admin.php:449
 msgid "The next 7 days"
 msgstr "Die nächsten 7 Tage"
 
-#: includes/class-admin.php:480
+#: includes/class-admin.php:483
 msgid "No events, nothing goes out."
 msgstr "Keine Termine, nichts geht raus."
 
-#: includes/class-admin.php:511
+#: includes/class-admin.php:514
 msgid "Weekly preview (skipped: nothing in it)"
 msgstr "Wochenvorschau (fällt aus, weil nichts drin ist)"
 
-#: includes/class-admin.php:526
+#: includes/class-admin.php:529
 msgid "Mail"
 msgstr "Mail"
 
-#: includes/class-admin.php:526
-#: includes/class-admin.php:598
+#: includes/class-admin.php:529
+#: includes/class-admin.php:601
 msgid "Reminder to share"
 msgstr "Erinnerung zum Teilen"
 
-#: includes/class-admin.php:533
+#: includes/class-admin.php:536
 msgid "\"Today\" message, silent"
 msgstr "„Heute“-Hinweis, lautlos"
 
-#: includes/class-admin.php:540
+#: includes/class-admin.php:543
 #: includes/social/class-social.php:247
 msgid "\"Today\" post"
 msgstr "„Heute“-Beitrag"
 
 #. translators: 1: weekday, 2: time
-#: includes/class-admin.php:570
+#: includes/class-admin.php:573
 #, php-format
 msgid "every %1$s at %2$s"
 msgstr "jeden %1$s um %2$s Uhr"
 
-#: includes/class-admin.php:574
+#: includes/class-admin.php:577
 msgid "off"
 msgstr "aus"
 
-#: includes/class-admin.php:575
+#: includes/class-admin.php:578
 msgid "not set up yet"
 msgstr "noch nicht eingerichtet"
 
-#: includes/class-admin.php:580
+#: includes/class-admin.php:583
 msgid "calendar files for every event and a subscription"
 msgstr "Kalenderdatei für jeden Termin und ein Abo"
 
-#: includes/class-admin.php:581
+#: includes/class-admin.php:584
 msgid "event markup on every event page"
 msgstr "Auszeichnung auf jeder Terminseite"
 
-#: includes/class-admin.php:583
+#: includes/class-admin.php:586
 msgid "only in weeks with new events"
 msgstr "nur in Wochen mit neuen Terminen"
 
-#: includes/class-admin.php:583
+#: includes/class-admin.php:586
 msgid "every week"
 msgstr "jede Woche"
 
-#: includes/class-admin.php:584
+#: includes/class-admin.php:587
 msgid "plus \"Today\" on event days"
 msgstr "dazu „Heute“ an Veranstaltungstagen"
 
 #. translators: 1: Instagram username, 2: time
-#: includes/class-admin.php:587
+#: includes/class-admin.php:590
 #, php-format
 msgid "@%1$s, daily at %2$s"
 msgstr "@%1$s, täglich um %2$s Uhr"
 
-#: includes/class-admin.php:591
+#: includes/class-admin.php:594
 msgid "Newsletter, sent directly"
 msgstr "Newsletter, direkt verschickt"
 
 #. translators: %s: service name
-#: includes/class-admin.php:593
+#: includes/class-admin.php:596
 #, php-format
 msgid "through %s, at the time of the weekly preview"
 msgstr "über %s, zur Zeit der Wochenvorschau"
 
-#: includes/class-admin.php:600
+#: includes/class-admin.php:603
 msgid "On"
 msgstr "An"
 
-#: includes/class-admin.php:600
+#: includes/class-admin.php:603
 msgid "Off"
 msgstr "Aus"
 
-#: includes/class-admin.php:600
+#: includes/class-admin.php:603
 msgid "To do"
 msgstr "Offen"
 
-#: includes/class-admin.php:602
+#: includes/class-admin.php:605
 msgid "Channels"
 msgstr "Kanäle"
 
-#: includes/class-admin.php:609
+#: includes/class-admin.php:612
 msgid "Calendar subscription address"
 msgstr "Adresse zum Abonnieren des Kalenders"
 
-#: includes/class-admin.php:678
-#: includes/class-admin.php:998
-#: includes/class-admin.php:1393
-#: includes/class-admin.php:1588
-#: includes/class-admin.php:1880
+#: includes/class-admin.php:681
+#: includes/class-admin.php:1001
+#: includes/class-admin.php:1396
+#: includes/class-admin.php:1591
+#: includes/class-admin.php:1884
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
 #. translators: %s: font names
-#: includes/class-admin.php:723
+#: includes/class-admin.php:726
 #, php-format
 msgid "Detected on the website: %s."
 msgstr "Auf der Webseite erkannt: %s."
 
-#: includes/class-admin.php:724
+#: includes/class-admin.php:727
 msgid "No fonts detected on the website. Enter them below, or a neutral standard font is used."
 msgstr "Auf der Website wurden keine Schriften erkannt. Trage sie unten ein, sonst wird eine neutrale Standardschrift verwendet."
 
-#: includes/class-admin.php:768
+#: includes/class-admin.php:771
 msgid "Available fields"
 msgstr "Verfügbare Felder"
 
 #. translators: %s: title of a sample post
-#: includes/class-admin.php:770
+#: includes/class-admin.php:773
 #, php-format
 msgid "Field names and values of the sample post \"%s\":"
 msgstr "Feldnamen und Werte am Beispiel von „%s“:"
 
-#: includes/class-admin.php:771
+#: includes/class-admin.php:774
 msgid "Field name"
 msgstr "Feldname"
 
-#: includes/class-admin.php:771
+#: includes/class-admin.php:774
 msgid "Value"
 msgstr "Wert"
 
-#: includes/class-admin.php:789
-#: includes/class-admin.php:845
-#: includes/class-admin.php:889
-#: includes/class-admin.php:896
-#: includes/class-admin.php:1094
-#: includes/class-admin.php:1247
-#: includes/class-admin.php:1628
-#: includes/class-admin.php:1900
-#: includes/class-admin.php:1908
+#: includes/class-admin.php:792
+#: includes/class-admin.php:848
+#: includes/class-admin.php:892
+#: includes/class-admin.php:899
+#: includes/class-admin.php:1097
+#: includes/class-admin.php:1250
+#: includes/class-admin.php:1631
+#: includes/class-admin.php:1906
+#: includes/class-admin.php:1914
 msgid "Preview"
 msgstr "Vorschau"
 
-#: includes/class-admin.php:791
+#: includes/class-admin.php:794
 msgid "No events found in the feed period. Are the post type and the date field correct?"
 msgstr "Im Abo-Zeitraum wurden keine Termine gefunden. Stimmen Beitragstyp und Datumsfeld?"
 
-#: includes/class-admin.php:796
+#: includes/class-admin.php:799
 msgid "How the plugin reads the next events. If something is off, check the field names."
 msgstr "So liest das Plugin die nächsten Termine. Stimmt etwas nicht, prüf die Feldnamen."
 
-#: includes/class-admin.php:800
+#: includes/class-admin.php:803
 msgid "(all day)"
 msgstr "(ganztägig)"
 
-#: includes/class-admin.php:808
+#: includes/class-admin.php:811
 msgid "Calendar file (.ics)"
 msgstr "Kalenderdatei (.ics)"
 
-#: includes/class-admin.php:816
+#: includes/class-admin.php:819
 msgid "Subscription address"
 msgstr "Abo-Adresse"
 
-#: includes/class-admin.php:819
+#: includes/class-admin.php:822
 msgid "Usage"
 msgstr "Verwendung"
 
-#: includes/class-admin.php:820
+#: includes/class-admin.php:823
 msgid "In the link field of a button or text link, choose the dynamic data category \"Add to Calendar\"."
 msgstr "Im Link-Feld eines Buttons oder Text-Links in den dynamischen Daten die Kategorie „Zum Kalender hinzufügen“ wählen."
 
-#: includes/class-admin.php:821
+#: includes/class-admin.php:824
 msgid "Shortcode:"
 msgstr "Shortcode:"
 
-#: includes/class-admin.php:821
+#: includes/class-admin.php:824
 msgid "Without \"text\" only the URL is returned."
 msgstr "Ohne „text“ wird nur die Adresse ausgegeben."
 
-#: includes/class-admin.php:822
+#: includes/class-admin.php:825
 msgid "Link"
 msgstr "Link"
 
 #. translators: %s: event title
-#: includes/class-admin.php:847
+#: includes/class-admin.php:850
 #, php-format
 msgid "This is what search engines read on the page of \"%s\":"
 msgstr "Das lesen Suchmaschinen auf der Seite von „%s“:"
 
-#: includes/class-admin.php:852
+#: includes/class-admin.php:855
 msgid "Check this page with Google's Rich Results Test"
 msgstr "Diese Seite mit Googles Test für Rich-Suchergebnisse prüfen"
 
 #. translators: %s: date and time of the next issue
-#: includes/class-admin.php:865
+#: includes/class-admin.php:868
 #, php-format
 msgid "This is what the weekly preview would look like if it went out now. Next issue: %s."
 msgstr "So sähe die Wochenvorschau aus, wenn sie jetzt verschickt würde. Nächste Ausgabe: %s."
 
-#: includes/class-admin.php:884
+#: includes/class-admin.php:887
 msgid "Enter this address in an RSS campaign of your newsletter service (e.g. Brevo, CleverReach or Mailchimp). The feed contains one entry per issue with the whole preview, so the service sends one mail per week. In weeks with no upcoming and no new events, the feed stays empty and no mail is sent."
 msgstr "Trag diese Adresse in einer RSS-Kampagne deines Newsletter-Dienstes ein (z. B. Brevo, CleverReach oder Mailchimp). Der Feed enthält pro Ausgabe einen Eintrag mit der ganzen Vorschau, der Dienst verschickt also eine Mail pro Woche. In Wochen ohne anstehende und ohne neue Termine bleibt der Feed leer, und es geht keine Mail raus."
 
-#: includes/class-admin.php:892
-#: includes/class-admin.php:1099
-#: includes/class-admin.php:1631
-#: includes/class-admin.php:1903
+#: includes/class-admin.php:895
+#: includes/class-admin.php:1102
+#: includes/class-admin.php:1634
+#: includes/class-admin.php:1909
 #: includes/class-share-kit.php:74
 msgid "Right now there would be nothing in it: no events in the coming days and nothing new."
 msgstr "Im Moment stünde nichts darin: keine Termine in den nächsten Tagen und nichts Neues."
 
 #. translators: %s: link to the page "Weekly preview"
-#: includes/class-admin.php:921
+#: includes/class-admin.php:924
 #, php-format
 msgid "Schedule and content of the posts come from the page %s."
 msgstr "Zeitplan und Inhalt der Beiträge kommen von der Seite %s."
 
-#: includes/class-admin.php:929
+#: includes/class-admin.php:932
 msgid "Bot and posts"
 msgstr "Bot und Beiträge"
 
-#: includes/class-admin.php:932
+#: includes/class-admin.php:935
 msgid "Weekly digest"
 msgstr "Wochenvorschau"
 
-#: includes/class-admin.php:933
+#: includes/class-admin.php:936
 msgid "Post automatically every week"
 msgstr "Jede Woche automatisch posten"
 
-#: includes/class-admin.php:936
+#: includes/class-admin.php:939
 msgid "Bot token"
 msgstr "Bot-Token"
 
-#: includes/class-admin.php:939
-#: includes/class-admin.php:1361
-#: includes/class-admin.php:1555
-#: includes/class-admin.php:1868
+#: includes/class-admin.php:942
+#: includes/class-admin.php:1364
+#: includes/class-admin.php:1558
+#: includes/class-admin.php:1871
 msgid "Saved. Leave empty to keep it."
 msgstr "Gespeichert. Leer lassen, um ihn zu behalten."
 
-#: includes/class-admin.php:941
-#: includes/class-admin.php:1363
+#: includes/class-admin.php:944
+#: includes/class-admin.php:1366
 msgid "Delete token"
 msgstr "Token löschen"
 
-#: includes/class-admin.php:943
+#: includes/class-admin.php:946
 msgid "Create a bot with <code>@BotFather</code> in Telegram (command <code>/newbot</code>) and paste the token it gives you. Keep the token secret."
 msgstr "Lege in Telegram mit <code>@BotFather</code> einen Bot an (Befehl <code>/newbot</code>) und füge den Token ein, den du bekommst. Halte den Token geheim."
 
-#: includes/class-admin.php:947
-#: includes/class-admin.php:1078
+#: includes/class-admin.php:950
+#: includes/class-admin.php:1081
 msgid "Chat ID"
 msgstr "Chat-ID"
 
-#: includes/class-admin.php:954
+#: includes/class-admin.php:957
 msgid "Topic ID (optional)"
 msgstr "Themen-ID (optional)"
 
-#: includes/class-admin.php:957
+#: includes/class-admin.php:960
 msgid "For groups with topics: the topic the digest goes to. Empty = the general chat."
 msgstr "Für Gruppen mit Themen: das Thema, in das die Vorschau gepostet wird. Leer = allgemeiner Chat."
 
-#: includes/class-admin.php:970
+#: includes/class-admin.php:973
 msgid "Link preview"
 msgstr "Link-Vorschau"
 
-#: includes/class-admin.php:973
+#: includes/class-admin.php:976
 msgid "Above the text"
 msgstr "Über dem Text"
 
-#: includes/class-admin.php:974
+#: includes/class-admin.php:977
 msgid "Below the text"
 msgstr "Unter dem Text"
 
-#: includes/class-admin.php:975
+#: includes/class-admin.php:978
 msgid "No preview"
 msgstr "Keine Vorschau"
 
-#: includes/class-admin.php:977
+#: includes/class-admin.php:980
 msgid "Shows the preview of the next event page with its image, as when you post a link yourself. Image, title and description come from the page (e.g. set by your SEO plugin)."
 msgstr "Zeigt die Vorschau der Seite des nächsten Termins mit Bild, wie wenn du selbst einen Link postest. Bild, Titel und Beschreibung kommen von der Seite (z. B. aus deinem SEO-Plugin)."
 
-#: includes/class-admin.php:981
-#: includes/class-admin.php:1585
+#: includes/class-admin.php:984
+#: includes/class-admin.php:1588
 msgid "Cancellations"
 msgstr "Absagen"
 
-#: includes/class-admin.php:983
-#: includes/class-admin.php:1585
+#: includes/class-admin.php:986
+#: includes/class-admin.php:1588
 msgid "Post a short notice when an upcoming event is cancelled or postponed"
 msgstr "Kurze Meldung posten, wenn ein anstehender Termin abgesagt oder verschoben wird"
 
-#: includes/class-admin.php:984
+#: includes/class-admin.php:987
 msgid "Needs the status field on the page \"Events\". Goes out once, about a minute after saving."
 msgstr "Braucht das Statusfeld auf der Seite „Termine“. Geht einmal raus, etwa eine Minute nach dem Speichern."
 
-#: includes/class-admin.php:988
-#: includes/class-admin.php:1584
+#: includes/class-admin.php:991
+#: includes/class-admin.php:1587
 msgid "On event days"
 msgstr "An Veranstaltungstagen"
 
-#: includes/class-admin.php:990
-#: includes/class-admin.php:1584
+#: includes/class-admin.php:993
+#: includes/class-admin.php:1587
 msgid "Short \"Today\" post at"
 msgstr "Kurzer „Heute“-Post um"
 
-#: includes/class-admin.php:1012
+#: includes/class-admin.php:1015
 msgid "The preview was posted to the chat."
 msgstr "Die Vorschau wurde in den Chat gepostet."
 
-#: includes/class-admin.php:1031
+#: includes/class-admin.php:1034
 msgid "Next digest"
 msgstr "Nächste Vorschau"
 
-#: includes/class-admin.php:1031
+#: includes/class-admin.php:1034
 msgid "not scheduled (turn on the weekly digest and enter token and chat ID)"
 msgstr "nicht geplant (Wochenvorschau einschalten und Token und Chat-ID eintragen)"
 
-#: includes/class-admin.php:1032
+#: includes/class-admin.php:1035
 msgid "Last posted"
 msgstr "Zuletzt gepostet"
 
-#: includes/class-admin.php:1035
+#: includes/class-admin.php:1038
 msgid "Last run"
 msgstr "Letzter Lauf"
 
-#: includes/class-admin.php:1042
-#: includes/class-admin.php:1056
+#: includes/class-admin.php:1045
+#: includes/class-admin.php:1059
 msgid "Find chats"
 msgstr "Chats finden"
 
-#: includes/class-admin.php:1044
+#: includes/class-admin.php:1047
 msgid "Add the bot to your group (or as administrator to your channel) and allow it to post messages."
 msgstr "Füge den Bot zu deiner Gruppe hinzu (oder als Administrator zu deinem Kanal) und erlaube ihm, Nachrichten zu senden."
 
-#: includes/class-admin.php:1045
+#: includes/class-admin.php:1048
 msgid "In a group with topics: open the topic and send <code>/start@YourBotName</code> there. In a channel: post any message. The bot does not answer; it only reads the chat ID."
 msgstr "In einer Gruppe mit Themen: Öffne das Thema und schick dort <code>/start@DeinBotName</code>. In einem Kanal: Poste irgendeine Nachricht. Der Bot antwortet nicht, er liest nur die Chat-ID aus."
 
-#: includes/class-admin.php:1046
+#: includes/class-admin.php:1049
 msgid "Click the button. The chats and topics the bot has seen in the last 24 hours appear below."
 msgstr "Klick auf den Button. Darunter erscheinen die Chats und Themen, die der Bot in den letzten 24 Stunden gesehen hat."
 
-#: includes/class-admin.php:1050
+#: includes/class-admin.php:1053
 msgid "Save the bot token first."
 msgstr "Speichere zuerst den Bot-Token."
 
 #. translators: %s: bot username
-#: includes/class-admin.php:1072
+#: includes/class-admin.php:1075
 #, php-format
 msgid "Bot: @%s"
 msgstr "Bot: @%s"
 
-#: includes/class-admin.php:1075
+#: includes/class-admin.php:1078
 msgid "The bot has not seen any chat yet. Follow the steps above and try again."
 msgstr "Der Bot hat noch keinen Chat gesehen. Folge den Schritten oben und versuch es noch einmal."
 
-#: includes/class-admin.php:1078
+#: includes/class-admin.php:1081
 msgid "Chat"
 msgstr "Chat"
 
-#: includes/class-admin.php:1078
+#: includes/class-admin.php:1081
 msgid "Type"
 msgstr "Typ"
 
-#: includes/class-admin.php:1078
+#: includes/class-admin.php:1081
 msgid "Topics (ID: name)"
 msgstr "Themen (ID: Name)"
 
-#: includes/class-admin.php:1127
+#: includes/class-admin.php:1130
 msgid "Post this preview to the chat now"
 msgstr "Diese Vorschau jetzt in den Chat posten"
 
-#: includes/class-admin.php:1136
-#: includes/class-admin.php:1155
-#: includes/class-admin.php:1274
-#: includes/class-admin.php:1502
-#: includes/class-admin.php:1527
-#: includes/class-admin.php:1656
-#: includes/class-admin.php:1679
-#: includes/class-admin.php:1928
-#: includes/class-admin.php:1941
-#: includes/class-admin.php:1953
+#: includes/class-admin.php:1139
+#: includes/class-admin.php:1158
+#: includes/class-admin.php:1277
+#: includes/class-admin.php:1505
+#: includes/class-admin.php:1530
+#: includes/class-admin.php:1659
+#: includes/class-admin.php:1682
+#: includes/class-admin.php:1982
+#: includes/class-admin.php:1997
+#: includes/class-admin.php:2016
+#: includes/class-admin.php:2029
+#: includes/class-admin.php:2041
 #: includes/class-donation.php:219
 #: includes/class-donation.php:234
 #: includes/class-share.php:145
 msgid "Not allowed."
 msgstr "Nicht erlaubt."
 
-#: includes/class-admin.php:1181
+#: includes/class-admin.php:1184
 msgid "Ready-made texts and story images for WhatsApp, Signal, Instagram and everywhere else you post by hand."
 msgstr "Fertige Texte und Story-Bilder für WhatsApp, Signal, Instagram und überall, wo du von Hand postest."
 
-#: includes/class-admin.php:1183
+#: includes/class-admin.php:1186
 msgid "Change the look of the images"
 msgstr "Aussehen der Bilder ändern"
 
-#: includes/class-admin.php:1187
+#: includes/class-admin.php:1190
 msgid "The plugin does not know yet where your events are. An administrator sets this up under Event Toolkit → Events."
 msgstr "Das Plugin weiß noch nicht, wo eure Termine stehen. Das richtet ein Admin unter Event Toolkit → Termine ein."
 
-#: includes/class-admin.php:1264
+#: includes/class-admin.php:1267
 msgid "All images on the share page"
 msgstr "Alle Bilder auf der Seite „Teilen“"
 
-#: includes/class-admin.php:1320
+#: includes/class-admin.php:1323
 msgid "Stories posted through the API cannot contain link stickers. The images show your web address instead."
 msgstr "Storys über die Schnittstelle können keine Link-Sticker enthalten. Die Bilder zeigen stattdessen deine Webadresse."
 
-#: includes/class-admin.php:1329
+#: includes/class-admin.php:1332
 msgid "Account"
 msgstr "Konto"
 
-#: includes/class-admin.php:1329
+#: includes/class-admin.php:1332
 msgid "not connected"
 msgstr "nicht verbunden"
 
-#: includes/class-admin.php:1330
+#: includes/class-admin.php:1333
 msgid "Next stories"
 msgstr "Nächste Storys"
 
-#: includes/class-admin.php:1330
+#: includes/class-admin.php:1333
 msgid "not scheduled (turn on automatic stories and save an access token)"
 msgstr "nicht geplant (automatische Storys einschalten und Zugangstoken speichern)"
 
-#: includes/class-admin.php:1333
-#: includes/class-admin.php:1358
-#: includes/class-admin.php:1568
+#: includes/class-admin.php:1336
+#: includes/class-admin.php:1361
+#: includes/class-admin.php:1571
 msgid "Access token"
 msgstr "Zugangstoken"
 
 #. translators: %s: date
-#: includes/class-admin.php:1335
+#: includes/class-admin.php:1338
 #, php-format
 msgid "valid until about %s, renewed automatically every week"
 msgstr "gültig bis etwa %s, wird jede Woche automatisch verlängert"
 
-#: includes/class-admin.php:1340
+#: includes/class-admin.php:1343
 msgid "Note"
 msgstr "Hinweis"
 
-#: includes/class-admin.php:1340
+#: includes/class-admin.php:1343
 msgid "Instagram allows stories through the API only for business accounts. Switch the account type in the Instagram app (free of charge)."
 msgstr "Instagram erlaubt Storys über die Schnittstelle nur für Unternehmenskonten. Stell den Kontotyp in der Instagram-App um (kostenlos)."
 
-#: includes/class-admin.php:1351
+#: includes/class-admin.php:1354
 msgid "Connection and schedule"
 msgstr "Verbindung und Zeitplan"
 
-#: includes/class-admin.php:1354
+#: includes/class-admin.php:1357
 msgid "Automatic stories"
 msgstr "Automatische Storys"
 
-#: includes/class-admin.php:1355
+#: includes/class-admin.php:1358
 msgid "Post stories automatically"
 msgstr "Storys automatisch posten"
 
-#: includes/class-admin.php:1365
+#: includes/class-admin.php:1368
 msgid "See \"Connect Instagram\" below. Keep the token secret."
 msgstr "Siehe „Instagram verbinden“ unten. Halte den Token geheim."
 
-#: includes/class-admin.php:1376
+#: includes/class-admin.php:1379
 msgid "Time of day"
 msgstr "Uhrzeit"
 
-#: includes/class-admin.php:1379
+#: includes/class-admin.php:1382
 msgid "All stories of a day go out at this time. Stories stay visible for 24 hours, so the story of the day before ends when the one of the day begins."
 msgstr "Alle Storys eines Tages gehen zu dieser Uhrzeit raus. Storys bleiben 24 Stunden sichtbar. Die Story vom Vortag verschwindet also, wenn die vom Tag selbst erscheint."
 
-#: includes/class-admin.php:1383
+#: includes/class-admin.php:1386
 msgid "Stories"
 msgstr "Storys"
 
-#: includes/class-admin.php:1385
+#: includes/class-admin.php:1388
 msgid "Weekly overview, on the day of the weekly preview"
 msgstr "Wochenübersicht am Tag der Wochenvorschau"
 
-#: includes/class-admin.php:1386
+#: includes/class-admin.php:1389
 msgid "Every event the day before"
 msgstr "Jeden Termin am Vortag"
 
-#: includes/class-admin.php:1387
+#: includes/class-admin.php:1390
 msgid "Every event on the day"
 msgstr "Jeden Termin am Tag selbst"
 
-#: includes/class-admin.php:1388
+#: includes/class-admin.php:1391
 msgid "So that followers do not see the same event too often: on the day of the weekly overview there is no extra story for the next day, and more than three events on one day share one story."
 msgstr "Damit Follower denselben Termin nicht zu oft sehen: Am Tag der Wochenübersicht gibt es keine eigene Story für den nächsten Tag, und mehr als drei Termine an einem Tag teilen sich eine Story."
 
-#: includes/class-admin.php:1401
-#: includes/class-admin.php:1595
-#: includes/class-admin.php:1885
+#: includes/class-admin.php:1404
+#: includes/class-admin.php:1598
+#: includes/class-admin.php:1889
 msgid "Check connection"
 msgstr "Verbindung prüfen"
 
-#: includes/class-admin.php:1407
+#: includes/class-admin.php:1410
 msgid "Post today's stories now"
 msgstr "Heutige Storys jetzt posten"
 
-#: includes/class-admin.php:1412
+#: includes/class-admin.php:1415
 msgid "Posts the stories planned for today that are not online yet. Stories already posted are not posted twice."
 msgstr "Postet die für heute geplanten Storys, die noch nicht online sind. Was schon online ist, kommt nicht doppelt."
 
-#: includes/class-admin.php:1415
-#: includes/class-admin.php:1438
+#: includes/class-admin.php:1418
+#: includes/class-admin.php:1441
 msgid "Connect Instagram"
 msgstr "Instagram verbinden"
 
-#: includes/class-admin.php:1425
-#: includes/class-admin.php:1612
-#: includes/class-admin.php:1914
+#: includes/class-admin.php:1428
+#: includes/class-admin.php:1615
+#: includes/class-admin.php:1920
 msgid "Recent activity"
 msgstr "Letzte Aktivitäten"
 
-#: includes/class-admin.php:1447
+#: includes/class-admin.php:1450
 msgid "Instagram downloads the story images from your site, so the uploads folder must be publicly reachable (no maintenance mode or password protection)."
 msgstr "Instagram lädt die Story-Bilder von deiner Seite. Der Uploads-Ordner muss deshalb öffentlich erreichbar sein (kein Wartungsmodus, kein Passwortschutz)."
 
-#: includes/class-admin.php:1456
+#: includes/class-admin.php:1459
 msgid "Plan for the next 7 days"
 msgstr "Plan für die nächsten 7 Tage"
 
-#: includes/class-admin.php:1458
+#: includes/class-admin.php:1461
 msgid "This is what would go out once the stories are switched on."
 msgstr "Das ginge raus, sobald die Storys eingeschaltet sind."
 
-#: includes/class-admin.php:1480
+#: includes/class-admin.php:1483
 msgid "No stories in the next 7 days."
 msgstr "In den nächsten 7 Tagen sind keine Storys geplant."
 
-#: includes/class-admin.php:1494
-#: includes/class-admin.php:1693
+#: includes/class-admin.php:1497
+#: includes/class-admin.php:1696
 msgid "posted"
 msgstr "gepostet"
 
 #. translators: 1: Instagram username, 2: number of posts in the last 24 hours
-#: includes/class-admin.php:1514
+#: includes/class-admin.php:1517
 #, php-format
 msgid "Connected with @%1$s. Posts through the API in the last 24 hours: %2$s."
 msgstr "Verbunden mit @%1$s. Posts über die Schnittstelle in den letzten 24 Stunden: %2$s."
 
-#: includes/class-admin.php:1533
+#: includes/class-admin.php:1536
 msgid "Error"
 msgstr "Fehler"
 
 #. translators: %d: number of stories
-#: includes/class-admin.php:1536
+#: includes/class-admin.php:1539
 #, php-format
 msgid "Stories posted: %d"
 msgstr "Storys gepostet: %d"
 
-#: includes/class-admin.php:1538
+#: includes/class-admin.php:1541
 msgid "Nothing to post: no stories planned for today, or all of them are online already."
 msgstr "Nichts zu posten: Für heute ist keine Story geplant, oder alle sind schon online."
 
-#: includes/class-admin.php:1557
-#: includes/class-admin.php:1870
+#: includes/class-admin.php:1560
+#: includes/class-admin.php:1873
 msgid "Delete"
 msgstr "Löschen"
 
-#: includes/class-admin.php:1566
-#: includes/class-admin.php:1574
+#: includes/class-admin.php:1569
+#: includes/class-admin.php:1577
 msgid "Post"
 msgstr "Posten"
 
-#: includes/class-admin.php:1566
+#: includes/class-admin.php:1569
 msgid "Post to Mastodon"
 msgstr "Auf Mastodon posten"
 
-#: includes/class-admin.php:1567
-#: includes/class-admin.php:1579
+#: includes/class-admin.php:1570
+#: includes/class-admin.php:1582
 msgid "Server"
 msgstr "Server"
 
-#: includes/class-admin.php:1570
+#: includes/class-admin.php:1573
 msgid "In Mastodon: Preferences → Development → New application. Allow \"write:statuses\" and \"write:media\", save, and copy \"Your access token\"."
 msgstr "In Mastodon: Einstellungen → Entwicklung → Neue Anwendung. „write:statuses“ und „write:media“ erlauben, speichern und „Dein Zugangs-Token“ kopieren."
 
-#: includes/class-admin.php:1574
+#: includes/class-admin.php:1577
 msgid "Post to Bluesky"
 msgstr "Auf Bluesky posten"
 
-#: includes/class-admin.php:1575
+#: includes/class-admin.php:1578
 msgid "Handle"
 msgstr "Handle"
 
-#: includes/class-admin.php:1576
+#: includes/class-admin.php:1579
 msgid "App password"
 msgstr "App-Passwort"
 
-#: includes/class-admin.php:1578
+#: includes/class-admin.php:1581
 msgid "In Bluesky: Settings → Privacy and security → App passwords → Add. Not your normal password."
 msgstr "In Bluesky: Einstellungen → Privatsphäre und Sicherheit → App-Passwörter → Hinzufügen. Nicht dein normales Passwort."
 
-#: includes/class-admin.php:1579
+#: includes/class-admin.php:1582
 msgid "Only change this if your account is on its own server."
 msgstr "Nur ändern, wenn dein Konto auf einem eigenen Server liegt."
 
-#: includes/class-admin.php:1582
+#: includes/class-admin.php:1585
 msgid "What is posted"
 msgstr "Was gepostet wird"
 
-#: includes/class-admin.php:1583
+#: includes/class-admin.php:1586
 msgid "At the time of the weekly preview"
 msgstr "Zur Zeit der Wochenvorschau"
 
-#: includes/class-admin.php:1584
+#: includes/class-admin.php:1587
 msgid "Not on the day of the weekly preview, which already lists the events."
 msgstr "Nicht am Tag der Wochenvorschau, die die Termine schon nennt."
 
-#: includes/class-admin.php:82
-#: includes/class-admin.php:1586
+#: includes/class-admin.php:84
+#: includes/class-admin.php:1589
 msgid "Images"
 msgstr "Bilder"
 
-#: includes/class-admin.php:1586
+#: includes/class-admin.php:1589
 msgid "Attach the story images (up to four, with the text as image description)"
 msgstr "Story-Bilder anhängen (bis zu vier, mit dem Text als Bildbeschreibung)"
 
-#: includes/class-admin.php:1600
+#: includes/class-admin.php:1603
 msgid "Post the weekly preview now"
 msgstr "Wochenvorschau jetzt posten"
 
 #. translators: 1: network name, 2: length of the text, 3: maximum length
-#: includes/class-admin.php:1637
+#: includes/class-admin.php:1640
 #, php-format
 msgid "%1$s (%2$d of %3$d characters)"
 msgstr "%1$s (%2$d von %3$d Zeichen)"
 
-#: includes/class-admin.php:1688
+#: includes/class-admin.php:1691
 msgid "nothing to post"
 msgstr "nichts zu posten"
 
-#: includes/class-admin.php:1747
+#: includes/class-admin.php:1750
 msgid "Two ways to send"
 msgstr "Zwei Wege zum Versand"
 
-#: includes/class-admin.php:1749
+#: includes/class-admin.php:1752
 msgid "RSS feed"
 msgstr "RSS-Feed"
 
-#: includes/class-admin.php:1749
+#: includes/class-admin.php:1752
 msgid "Your newsletter service fetches the weekly preview from the feed and sends it on its own schedule. Works with every service that has RSS-to-email, for example Brevo, Mailchimp or MailerLite."
 msgstr "Dein Newsletter-Dienst holt die Wochenvorschau aus dem Feed und verschickt sie nach eigenem Zeitplan. Geht mit jedem Dienst, der RSS-zu-E-Mail kann, etwa Brevo, Mailchimp oder MailerLite."
 
-#: includes/class-admin.php:1750
+#: includes/class-admin.php:1753
 msgid "Direct"
 msgstr "Direkt"
 
-#: includes/class-admin.php:1750
+#: includes/class-admin.php:1753
 msgid "The plugin creates the campaign at the time of the weekly preview and sends it through the interface of Brevo or Emailit. Needed for Emailit, which has no RSS-to-email."
 msgstr "Das Plugin legt zur Zeit der Wochenvorschau die Kampagne an und verschickt sie über die Schnittstelle von Brevo oder Emailit. Nötig für Emailit, das kein RSS-zu-E-Mail hat."
 
-#: includes/class-admin.php:1753
+#: includes/class-admin.php:1756
 msgid "Feed address"
 msgstr "Feed-Adresse"
 
 #. translators: %s: link to the page "Weekly preview"
-#: includes/class-admin.php:1758
+#: includes/class-admin.php:1761
 #, php-format
 msgid "Both ways send nothing in weeks without upcoming events. \"Only with news\" and the feed itself are set on the page %s."
 msgstr "Beide Wege verschicken nichts in Wochen ohne anstehende Termine. „Nur mit Neuem“ und den Feed selbst stellst du auf der Seite %s ein."
 
-#: includes/class-admin.php:1764
+#: includes/class-admin.php:1767
 msgid "Connect your service"
 msgstr "Deinen Dienst anbinden"
 
-#: includes/class-admin.php:1767
+#: includes/class-admin.php:1770
 msgid "Brevo with the RSS feed"
 msgstr "Brevo mit dem RSS-Feed"
 
-#: includes/class-admin.php:1769
+#: includes/class-admin.php:1772
 msgid "In Brevo, open Integrations and add \"RSS campaign\"."
 msgstr "In Brevo die Integrationen öffnen und „RSS-Kampagne“ hinzufügen."
 
-#: includes/class-admin.php:1770
+#: includes/class-admin.php:1773
 msgid "Paste the feed address and load the feed."
 msgstr "Feed-Adresse einfügen und den Feed laden."
 
-#: includes/class-admin.php:1777
+#: includes/class-admin.php:1780
 msgid "Save and activate."
 msgstr "Speichern und aktivieren."
 
-#: includes/class-admin.php:1779
+#: includes/class-admin.php:1782
 msgid "Brevo help: RSS campaign"
 msgstr "Brevo-Hilfe: RSS-Kampagne"
 
-#: includes/class-admin.php:1782
+#: includes/class-admin.php:1785
 msgid "Brevo, sent directly"
 msgstr "Brevo, direkt verschickt"
 
-#: includes/class-admin.php:1784
+#: includes/class-admin.php:1787
 msgid "In Brevo, create an API key (account menu, \"SMTP & API\", tab \"API keys\")."
 msgstr "In Brevo einen API-Schlüssel anlegen (Kontomenü, „SMTP & API“, Reiter „API-Schlüssel“)."
 
-#: includes/class-admin.php:1785
+#: includes/class-admin.php:1788
 msgid "Note the ID of the contact list (Contacts, Lists)."
 msgstr "Die ID der Kontaktliste notieren (Kontakte, Listen)."
 
-#: includes/class-admin.php:1786
+#: includes/class-admin.php:1789
 msgid "Use a sender address that is verified in Brevo (Senders, domains)."
 msgstr "Eine Absenderadresse nehmen, die in Brevo bestätigt ist (Absender, Domains)."
 
-#: includes/class-admin.php:1788
+#: includes/class-admin.php:1791
 msgid "Enter everything below, choose \"Brevo\", send a test mail and switch on sending."
 msgstr "Alles unten eintragen, „Brevo“ wählen, eine Testmail schicken und den Versand einschalten."
 
-#: includes/class-admin.php:1793
+#: includes/class-admin.php:1796
 msgid "Emailit, sent directly"
 msgstr "Emailit, direkt verschickt"
 
-#: includes/class-admin.php:1795
+#: includes/class-admin.php:1798
 msgid "In Emailit, verify your sending domain."
 msgstr "In Emailit die Absenderdomain bestätigen."
 
-#: includes/class-admin.php:1796
+#: includes/class-admin.php:1799
 msgid "Create an audience for the newsletter and note its ID (starts with <code>aud_</code>)."
 msgstr "Eine Audience für den Newsletter anlegen und ihre ID notieren (beginnt mit <code>aud_</code>)."
 
-#: includes/class-admin.php:1797
+#: includes/class-admin.php:1800
 msgid "Create an API key with full access (scope \"full\"); campaigns need it."
 msgstr "Einen API-Schlüssel mit vollem Zugriff anlegen (Scope „full“), den brauchen Kampagnen."
 
-#: includes/class-admin.php:1798
+#: includes/class-admin.php:1801
 msgid "Enter everything below, choose \"Emailit\", send a test mail and switch on sending."
 msgstr "Alles unten eintragen, „Emailit“ wählen, eine Testmail schicken und den Versand einschalten."
 
-#: includes/class-admin.php:1800
+#: includes/class-admin.php:1803
 msgid "Emailit documentation: campaigns"
 msgstr "Emailit-Dokumentation: Kampagnen"
 
-#: includes/class-admin.php:1805
+#: includes/class-admin.php:1808
 msgid "Automations, Classic automations, \"Share blog updates\"."
 msgstr "Automatisierungen, klassische Automatisierungen, „Blog-Updates teilen“."
 
-#: includes/class-admin.php:1806
+#: includes/class-admin.php:1809
 msgid "Enter the feed address and choose weekly sending on the day of the weekly preview."
 msgstr "Feed-Adresse eintragen und wöchentlichen Versand am Tag der Wochenvorschau wählen."
 
-#: includes/class-admin.php:1807
+#: includes/class-admin.php:1810
 msgid "In the content, use <code>*|RSSITEMS:|*</code> <code>*|RSSITEM:CONTENT_FULL|*</code> <code>*|END:RSSITEMS|*</code> for the whole preview."
 msgstr "Im Inhalt <code>*|RSSITEMS:|*</code> <code>*|RSSITEM:CONTENT_FULL|*</code> <code>*|END:RSSITEMS|*</code> für die ganze Vorschau verwenden."
 
-#: includes/class-admin.php:1809
+#: includes/class-admin.php:1812
 msgid "Mailchimp help: RSS merge tags"
 msgstr "Mailchimp-Hilfe: RSS-Merge-Tags"
 
-#: includes/class-admin.php:1814
+#: includes/class-admin.php:1817
 msgid "Create a campaign of the type \"RSS campaign\" (only in paid plans)."
 msgstr "Eine Kampagne vom Typ „RSS-Kampagne“ anlegen (nur in bezahlten Tarifen)."
 
-#: includes/class-admin.php:1815
+#: includes/class-admin.php:1818
 msgid "Enter the feed address, choose weekly sending and \"only new posts\"."
 msgstr "Feed-Adresse eintragen, wöchentlichen Versand und „nur neue Beiträge“ wählen."
 
-#: includes/class-admin.php:1816
+#: includes/class-admin.php:1819
 msgid "In the design, add an RSS block and choose the full content."
 msgstr "Im Design einen RSS-Block einfügen und den ganzen Inhalt wählen."
 
-#: includes/class-admin.php:1818
+#: includes/class-admin.php:1821
 msgid "MailerLite help: RSS campaign"
 msgstr "MailerLite-Hilfe: RSS-Kampagne"
 
-#: includes/class-admin.php:1821
+#: includes/class-admin.php:1824
 msgid "Other services"
 msgstr "Andere Dienste"
 
-#: includes/class-admin.php:1823
+#: includes/class-admin.php:1826
 msgid "Look for \"RSS-to-email\" or \"RSS campaign\"."
 msgstr "Nach „RSS-zu-E-Mail“ oder „RSS-Kampagne“ suchen."
 
-#: includes/class-admin.php:1824
+#: includes/class-admin.php:1827
 msgid "Send weekly, only new entries, with the full content of the entry (field content:encoded), not just the description."
 msgstr "Wöchentlich verschicken, nur neue Einträge, mit dem ganzen Inhalt des Eintrags (Feld content:encoded), nicht nur der Beschreibung."
 
-#: includes/class-admin.php:1841
+#: includes/class-admin.php:1844
 msgid "In the EU, newsletters need a double opt-in and the legal notice of the sender. Signup forms come from your newsletter service."
 msgstr "In der EU brauchen Newsletter ein Double-Opt-in und das Impressum des Absenders. Anmeldeformulare kommen von deinem Newsletter-Dienst."
 
-#: includes/class-admin.php:1862
+#: includes/class-admin.php:1865
 msgid "Send directly"
 msgstr "Direkt verschicken"
 
-#: includes/class-admin.php:1866
+#: includes/class-admin.php:1869
 msgid "Sending"
 msgstr "Versand"
 
-#: includes/class-admin.php:1866
+#: includes/class-admin.php:1869
 msgid "Send the weekly preview to the list at its time"
 msgstr "Wochenvorschau zu ihrer Zeit an die Liste schicken"
 
-#: includes/class-admin.php:1866
+#: includes/class-admin.php:1869
 msgid "Leave this off if your service already uses the RSS feed, or subscribers get two mails."
 msgstr "Lass das aus, wenn dein Dienst schon den RSS-Feed nutzt, sonst bekommen Abonnent:innen zwei Mails."
 
-#: includes/class-admin.php:1867
+#: includes/class-admin.php:1870
 msgid "Service"
 msgstr "Dienst"
 
-#: includes/class-admin.php:1867
+#: includes/class-admin.php:1870
 msgid "Choose …"
 msgstr "Auswählen …"
 
-#: includes/class-admin.php:1868
+#: includes/class-admin.php:1871
 msgid "API key"
 msgstr "API-Schlüssel"
 
-#: includes/class-admin.php:1873
+#: includes/class-admin.php:1877
 msgid "List or audience"
 msgstr "Liste oder Audience"
 
-#: includes/class-admin.php:1873
+#: includes/class-admin.php:1877
 msgid "Brevo: number of the contact list, e.g. <code>3</code>. Emailit: audience ID, e.g. <code>aud_…</code>."
 msgstr "Brevo: Nummer der Kontaktliste, z. B. <code>3</code>. Emailit: Audience-ID, z. B. <code>aud_…</code>."
 
-#: includes/class-admin.php:1874
+#: includes/class-admin.php:1878
 msgid "Sender name"
 msgstr "Absendername"
 
-#: includes/class-admin.php:1875
+#: includes/class-admin.php:1879
 msgid "Sender address"
 msgstr "Absenderadresse"
 
-#: includes/class-admin.php:1875
+#: includes/class-admin.php:1879
 msgid "Must be verified with the service."
 msgstr "Muss beim Dienst bestätigt sein."
 
-#: includes/class-admin.php:1876
+#: includes/class-admin.php:1880
 msgid "Subject"
 msgstr "Betreff"
 
-#: includes/class-admin.php:1876
+#: includes/class-admin.php:1880
 msgid "Empty = \"Weekly preview\" with the date."
 msgstr "Leer = „Wochenvorschau“ mit Datum."
 
-#: includes/class-admin.php:1856
-#: includes/class-admin.php:1877
+#: includes/class-admin.php:1859
+#: includes/class-admin.php:1881
 msgid "Footer"
 msgstr "Fußzeile"
 
-#: includes/class-admin.php:1877
+#: includes/class-admin.php:1881
 msgid "Name and postal address of the sender (legal notice). The unsubscribe link is added automatically."
 msgstr "Name und Postanschrift des Absenders (Impressum). Der Abmeldelink kommt automatisch dazu."
 
-#: includes/class-admin.php:1878
+#: includes/class-admin.php:1882
 msgid "Test address"
 msgstr "Testadresse"
 
-#: includes/class-admin.php:1885
+#: includes/class-admin.php:1889
 msgid "Send a test mail"
 msgstr "Testmail schicken"
 
-#: includes/class-admin.php:1891
+#: includes/class-admin.php:1895
 msgid "The test mail goes only to the test address, not to the list."
 msgstr "Die Testmail geht nur an die Testadresse, nicht an die Liste."
 
-#: includes/class-admin.php:1959
+#: includes/class-admin.php:2047
 msgid "Nothing to send: no events in the coming days and nothing new."
 msgstr "Nichts zu verschicken: keine Termine in den nächsten Tagen und nichts Neues."
 
 #. translators: %s: e-mail address
-#: includes/class-admin.php:1964
+#: includes/class-admin.php:2052
 #, php-format
 msgid "Test mail sent to %s."
 msgstr "Testmail an %s geschickt."
@@ -1487,60 +1489,60 @@ msgid "Upcoming events and new additions to the programme, once a week."
 msgstr "Anstehende Termine und Neues im Programm, einmal pro Woche."
 
 #. translators: date format for the issue title, see https://www.php.net/manual/datetime.format.php
-#: includes/class-digest.php:122
+#: includes/class-digest.php:125
 msgid "F j"
 msgstr "j. F"
 
 #. translators: %s: date of the issue
-#: includes/class-digest.php:124
+#: includes/class-digest.php:127
 #, php-format
 msgid "Weekly preview, %s"
 msgstr "Wochenvorschau vom %s"
 
 #. translators: date format for the event date in the weekly preview, see https://www.php.net/manual/datetime.format.php
-#: includes/class-digest.php:130
+#: includes/class-digest.php:133
 msgid "D, F j"
 msgstr "D, j. F"
 
-#: includes/class-digest.php:137
-#: includes/class-sharepic.php:847
+#: includes/class-digest.php:140
+#: includes/class-sharepic.php:950
 msgid "all day"
 msgstr "ganztägig"
 
 #. translators: 1: doors time, 2: start time
-#: includes/class-digest.php:145
+#: includes/class-digest.php:148
 #, php-format
 msgid "doors %1$s, start %2$s"
 msgstr "Einlass %1$s Uhr, Beginn %2$s Uhr"
 
 #. translators: %s: start time
-#: includes/class-digest.php:151
-#: includes/class-sharepic.php:851
+#: includes/class-digest.php:154
+#: includes/class-sharepic.php:954
 #, php-format
 msgid "at %s"
 msgstr "%s Uhr"
 
 #. translators: 1: "Cancelled" or "Postponed", 2: event title
-#: includes/class-digest.php:170
+#: includes/class-digest.php:173
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
 
 #. translators: %s: link to the programme page
-#: includes/class-digest.php:182
+#: includes/class-digest.php:185
 #, php-format
 msgid "Full programme and calendar subscription: %s"
 msgstr "Das ganze Programm und das Kalender-Abo: %s"
 
-#: includes/class-endpoints.php:76
+#: includes/class-endpoints.php:78
 msgid "Event not found."
 msgstr "Termin nicht gefunden."
 
-#: includes/class-event.php:192
+#: includes/class-event.php:372
 msgid "Cancelled"
 msgstr "Abgesagt"
 
-#: includes/class-event.php:195
+#: includes/class-event.php:375
 msgid "Postponed"
 msgstr "Verschoben"
 
@@ -1548,7 +1550,7 @@ msgstr "Verschoben"
 msgid "Copy text and link"
 msgstr "Text und Link kopieren"
 
-#: includes/class-admin.php:1845
+#: includes/class-admin.php:1848
 #: includes/class-front.php:64
 #: includes/class-share-kit.php:173
 msgid "Copied"
@@ -1596,13 +1598,13 @@ msgid "QR code of the event page (PNG)"
 msgstr "QR-Code der Terminseite (PNG)"
 
 #: includes/class-qr.php:125
-#: includes/class-sharepic.php:156
-#: includes/class-sharepic.php:383
+#: includes/class-sharepic.php:171
+#: includes/class-sharepic.php:398
 msgid "The event was not found or has no valid date."
 msgstr "Der Termin wurde nicht gefunden oder hat kein gültiges Datum."
 
 #: includes/class-qr.php:135
-#: includes/class-sharepic.php:167
+#: includes/class-sharepic.php:182
 msgid "The uploads folder is not writable."
 msgstr "In den Uploads-Ordner kann nicht geschrieben werden."
 
@@ -1610,39 +1612,39 @@ msgstr "In den Uploads-Ordner kann nicht geschrieben werden."
 msgid "The QR code could not be saved."
 msgstr "Der QR-Code konnte nicht gespeichert werden."
 
-#: includes/class-settings.php:278
+#: includes/class-settings.php:280
 msgid "Fonts of the website"
 msgstr "Schriften der Webseite"
 
-#: includes/class-settings.php:279
+#: includes/class-settings.php:281
 msgid "Neutral standard font (from WordPress or the server)"
 msgstr "Neutrale Standardschrift (aus WordPress oder vom Server)"
 
-#: includes/class-settings.php:282
+#: includes/class-settings.php:284
 msgid "As on the website"
 msgstr "Wie auf der Website"
 
-#: includes/class-settings.php:283
+#: includes/class-settings.php:285
 msgid "Regular (400)"
 msgstr "Normal (400)"
 
-#: includes/class-settings.php:284
+#: includes/class-settings.php:286
 msgid "Medium (500)"
 msgstr "Medium (500)"
 
-#: includes/class-settings.php:285
+#: includes/class-settings.php:287
 msgid "Semibold (600)"
 msgstr "Halbfett (600)"
 
-#: includes/class-settings.php:286
+#: includes/class-settings.php:288
 msgid "Bold (700)"
 msgstr "Fett (700)"
 
-#: includes/class-settings.php:287
+#: includes/class-settings.php:289
 msgid "Extra bold (800)"
 msgstr "Extrafett (800)"
 
-#: includes/class-settings.php:288
+#: includes/class-settings.php:290
 msgid "Black (900)"
 msgstr "Schwarz (900)"
 
@@ -1682,7 +1684,7 @@ msgstr "Keine weiteren Termine in den nächsten 14 Tagen."
 msgid "The day before"
 msgstr "Am Vortag"
 
-#: includes/class-admin.php:1255
+#: includes/class-admin.php:1258
 #: includes/class-share-kit.php:92
 msgid "On the day"
 msgstr "Am Tag selbst"
@@ -1732,19 +1734,19 @@ msgstr "Heute: %s"
 msgid "Tomorrow: %s"
 msgstr "Morgen: %s"
 
-#: includes/class-admin.php:1283
+#: includes/class-admin.php:1286
 #: includes/class-share.php:151
-#: includes/class-sharepic.php:149
-#: includes/class-sharepic.php:379
+#: includes/class-sharepic.php:164
+#: includes/class-sharepic.php:394
 msgid "Unknown image."
 msgstr "Unbekanntes Bild."
 
-#: includes/class-share.php:276
+#: includes/class-share.php:277
 msgid "The weekly preview is out. To share it in WhatsApp or Signal, copy the text below, or open the share page for the story images and the announcements of the single events:"
 msgstr "Die Wochenvorschau ist raus. Zum Teilen in WhatsApp oder Signal kopierst du den Text unten. Story-Bilder und die Ankündigungen der einzelnen Termine findest du auf der Teilen-Seite:"
 
 #. translators: %s: site name
-#: includes/class-share.php:284
+#: includes/class-share.php:285
 #, php-format
 msgid "[%s] Weekly preview to share"
 msgstr "[%s] Wochenvorschau zum Teilen"
@@ -1757,17 +1759,17 @@ msgstr "Für Story-Bilder braucht der Server die PHP-Erweiterung GD mit FreeType
 msgid "Story images need a font file (.ttf or .otf), and none was found: neither the fonts of the website nor a standard font of the server. Enter a Google font under Story images."
 msgstr "Story-Bilder brauchen eine Schriftdatei (.ttf oder .otf), und es wurde keine gefunden: weder die Schriften der Website noch eine Standardschrift des Servers. Trage unter „Story-Bilder“ eine Google-Schrift ein."
 
-#: includes/class-sharepic.php:173
+#: includes/class-sharepic.php:188
 msgid "The image could not be saved."
 msgstr "Das Bild konnte nicht gespeichert werden."
 
 #. translators: long date on story images, see https://www.php.net/manual/datetime.format.php
-#: includes/class-sharepic.php:833
+#: includes/class-sharepic.php:936
 msgid "l, F j"
 msgstr "l, j. F"
 
 #. translators: short date on story images, see https://www.php.net/manual/datetime.format.php
-#: includes/class-sharepic.php:840
+#: includes/class-sharepic.php:943
 msgid "D, n/j"
 msgstr "D, j.n."
 
@@ -1827,67 +1829,68 @@ msgstr "Instagram hat die Story nicht angelegt."
 msgid "Instagram could not process the image (%s)."
 msgstr "Instagram konnte das Bild nicht verarbeiten (%s)."
 
-#: includes/newsletter/class-newsletter.php:197
+#: includes/newsletter/class-newsletter.php:209
 msgid "Nothing sent: no events in the coming days, or nothing new."
 msgstr "Nichts verschickt: keine Termine in den nächsten Tagen oder nichts Neues."
 
 #. translators: 1: service name, 2: error message
-#: includes/newsletter/class-newsletter.php:206
+#: includes/newsletter/class-newsletter.php:218
 #, php-format
 msgid "%1$s – not sent: %2$s"
 msgstr "%1$s: nicht verschickt (%2$s)"
 
 #. translators: 1: service name, 2: subject
-#: includes/newsletter/class-newsletter.php:210
+#: includes/newsletter/class-newsletter.php:222
 #, php-format
 msgid "%1$s – sent: %2$s"
 msgstr "%1$s: verschickt (%2$s)"
 
 #. translators: link text in the newsletter footer
 #: includes/newsletter/class-brevo-template.php:182
-#: includes/newsletter/class-newsletter.php:384
+#: includes/newsletter/class-newsletter.php:396
+#: includes/newsletter/class-optin-mails.php:120
 msgid "Unsubscribe"
 msgstr "Abmelden"
 
 #. translators: %s: unsubscribe link
-#: includes/newsletter/class-newsletter.php:432
+#: includes/newsletter/class-newsletter.php:444
 #, php-format
 msgid "Unsubscribe: %s"
 msgstr "Abmelden: %s"
 
 #. translators: 1: HTTP status code, 2: error message
-#: includes/newsletter/class-newsletter.php:454
+#: includes/newsletter/class-newsletter.php:466
 #: includes/social/class-social.php:395
 #, php-format
 msgid "HTTP %1$d %2$s"
 msgstr "HTTP %1$d %2$s"
 
-#: includes/newsletter/class-newsletter.php:483
+#: includes/newsletter/class-newsletter.php:495
 msgid "Brevo did not create the campaign."
 msgstr "Brevo hat die Kampagne nicht angelegt."
 
-#: includes/newsletter/class-newsletter.php:505
+#: includes/newsletter/class-newsletter.php:517
 msgid "Emailit did not create the campaign."
 msgstr "Emailit hat die Kampagne nicht angelegt."
 
 #. translators: %s: name of the audience
-#: includes/newsletter/class-newsletter.php:531
+#: includes/newsletter/class-newsletter.php:543
 #, php-format
 msgid "Emailit: audience \"%s\" found."
 msgstr "Emailit: Audience „%s“ gefunden."
 
 #. translators: 1: list name, 2: number of subscribers
-#: includes/newsletter/class-newsletter.php:538
+#: includes/newsletter/class-newsletter.php:550
 #, php-format
 msgid "Brevo: list \"%1$s\" with %2$d contacts found."
 msgstr "Brevo: Liste „%1$s“ mit %2$d Kontakten gefunden."
 
-#: includes/newsletter/class-newsletter.php:550
+#: includes/newsletter/class-newsletter.php:562
 msgid "Enter a valid test address first."
 msgstr "Trag zuerst eine gültige Testadresse ein."
 
 #. translators: %s: subject
-#: includes/newsletter/class-newsletter.php:556
+#: includes/newsletter/class-newsletter.php:568
 #, php-format
 msgid "[Test] %s"
 msgstr "[Test] %s"
@@ -1943,53 +1946,53 @@ msgstr "Telegram meldet: %s"
 msgid "The token works, but the plugin could not find the Instagram account. Enter the account ID below (in the Meta app under \"Generate access tokens\", below the account name) and save again. (Token belongs to: %s)"
 msgstr "Der Token funktioniert, aber das Plugin hat das Instagram-Konto nicht gefunden. Trag unten die Konto-ID ein (in der Meta-App unter „Zugriffstokens generieren“ unter dem Kontonamen) und speichere noch einmal. (Token gehört zu: %s)"
 
-#: includes/class-admin.php:1369
+#: includes/class-admin.php:1372
 msgid "Instagram account ID"
 msgstr "Instagram-Konto-ID"
 
-#: includes/class-admin.php:1372
+#: includes/class-admin.php:1375
 msgid "Filled in automatically. Only needed if the plugin cannot find the account: in the Meta app under \"Generate access tokens\", the number below the account name."
 msgstr "Wird automatisch ausgefüllt. Nur nötig, wenn das Plugin das Konto nicht findet: in der Meta-App unter „Zugriffstokens generieren“ die Zahl unter dem Kontonamen."
 
-#: includes/class-admin.php:1439
+#: includes/class-admin.php:1442
 msgid "In the Instagram app, switch the account to a business account (Settings → Account type and tools; free of charge) and link it to the Facebook Page of your organisation."
 msgstr "Stell das Konto in der Instagram-App auf ein Unternehmenskonto um (Einstellungen → Kontoart und Tools; kostenlos) und verknüpf es mit der Facebook-Seite deines Vereins oder Unternehmens."
 
-#: includes/class-admin.php:1440
+#: includes/class-admin.php:1443
 msgid "Your Facebook account needs access to that Page and full access to the Instagram account. In a business portfolio, check this under Settings → Instagram accounts → People."
 msgstr "Dein Facebook-Konto braucht Zugriff auf diese Seite und vollen Zugriff auf das Instagram-Konto. In einem Business-Portfolio prüfst du das unter Einstellungen → Instagram-Konten → Personen."
 
-#: includes/class-admin.php:1441
+#: includes/class-admin.php:1444
 msgid "On <a href=\"https://developers.facebook.com/apps/\" target=\"_blank\" rel=\"noopener\">developers.facebook.com</a>, create an app with the use case \"Manage messaging & content on Instagram\". In the app, open Use cases → Customize → \"API setup with Facebook login\" and click \"Add required content permissions\". The app can stay in development mode; it only posts to your own account, so Meta does not need to review it."
 msgstr "Leg auf <a href=\"https://developers.facebook.com/apps/\" target=\"_blank\" rel=\"noopener\">developers.facebook.com</a> eine App mit dem Anwendungsfall „Messaging und Content auf Instagram verwalten“ an. Öffne in der App Anwendungsfälle → Anpassen → „API-Einrichtung mit Facebook-Login“ und klick auf „Add required content permissions“. Die App kann im Entwicklungsmodus bleiben; sie postet nur auf dein eigenes Konto, deshalb muss Meta sie nicht prüfen."
 
-#: includes/class-admin.php:1442
+#: includes/class-admin.php:1445
 msgid "Open the <a href=\"https://developers.facebook.com/tools/explorer/\" target=\"_blank\" rel=\"noopener\">Graph API Explorer</a>, select your app and add the permissions instagram_basic, instagram_content_publish, pages_show_list, pages_read_engagement and business_management. Click \"Generate Access Token\" and select your Page and your Instagram account."
 msgstr "Öffne den <a href=\"https://developers.facebook.com/tools/explorer/\" target=\"_blank\" rel=\"noopener\">Graph API Explorer</a>, wähl deine App aus und füg die Berechtigungen instagram_basic, instagram_content_publish, pages_show_list, pages_read_engagement und business_management hinzu. Klick auf „Generate Access Token“ und wähl deine Seite und dein Instagram-Konto aus."
 
-#: includes/class-admin.php:1443
+#: includes/class-admin.php:1446
 msgid "Make the token long-lived: click the (i) next to the token, then \"Open in Access Token Tool\", then \"Extend Access Token\" at the bottom. Copy the extended token."
 msgstr "Mach den Token langlebig: Klick auf das (i) neben dem Token, dann auf „Im Zugriffsschlüssel-Tool öffnen“ und dort unten auf „Zugriffsschlüssel verlängern“. Kopier den verlängerten Token."
 
-#: includes/class-admin.php:1446
+#: includes/class-admin.php:1449
 msgid "Other tokens work as well: those of older apps with \"API setup with Instagram login\" (starting with IGAA, renewed every week) and system user tokens from \"API setup with Unified login\". With the latter, Meta did not always give access to the Instagram account in our tests."
 msgstr "Andere Tokens funktionieren auch: die älterer Apps mit „API-Einrichtung mit Instagram-Login“ (beginnen mit IGAA, werden jede Woche verlängert) und Systemnutzer-Tokens aus „API setup with Unified login“. Bei Letzteren hat Meta in unseren Tests nicht immer Zugriff auf das Instagram-Konto gegeben."
 
-#: includes/class-admin.php:1444
+#: includes/class-admin.php:1447
 msgid "Paste the token above and save. The plugin finds the Instagram account and keeps the token of your Page instead. The Access Token Tool says your extended token expires after 60 days; the Page token does not. It only stops working in certain cases, for example when you change your Facebook password or lose access to the Page. Then a notice appears in the admin area."
 msgstr "Füg den Token oben ein und speichere. Das Plugin findet das Instagram-Konto und speichert stattdessen den Token deiner Seite. Das Zugriffsschlüssel-Tool zeigt für deinen verlängerten Token ein Ablaufdatum in 60 Tagen; der Token der Seite läuft dagegen nicht ab. Er wird nur in bestimmten Fällen ungültig, etwa wenn du dein Facebook-Passwort änderst oder den Zugriff auf die Seite verlierst. Dann erscheint ein Hinweis im Adminbereich."
 
-#: includes/class-admin.php:147
+#: includes/class-admin.php:149
 msgid "Instagram no longer accepts the access token, so no stories are posted."
 msgstr "Instagram akzeptiert den Zugangstoken nicht mehr, deshalb werden keine Storys gepostet."
 
 #. translators: %s: error message from Meta
-#: includes/class-admin.php:149
+#: includes/class-admin.php:151
 #, php-format
 msgid "Meta reports: %s"
 msgstr "Meta meldet: %s"
 
-#: includes/class-admin.php:151
+#: includes/class-admin.php:153
 msgid "Connect Instagram again"
 msgstr "Instagram neu verbinden"
 
@@ -2073,12 +2076,12 @@ msgstr "Du hast die höchste Auszeichnung. Vielen Dank!"
 msgid "Donate again"
 msgstr "Noch einmal spenden"
 
-#: includes/class-admin.php:230
+#: includes/class-admin.php:232
 #: includes/class-donation.php:262
 msgid "Donate"
 msgstr "Spenden"
 
-#: includes/class-admin.php:249
+#: includes/class-admin.php:251
 msgid "The plugin is free. If you like, you can support its development with a donation."
 msgstr "Das Plugin ist kostenlos. Wenn du magst, kannst du die Weiterentwicklung mit einer Spende unterstützen."
 
@@ -2098,15 +2101,15 @@ msgstr "Jeder Betrag hilft. Alle Funktionen bleiben verfügbar, ob mit oder ohne
 msgid "As a thank-you there is a badge here in the admin area: a bronze heart after the first donation, a silver one after the second, a gold one from the third."
 msgstr "Als Dankeschön gibt es eine Auszeichnung hier im Adminbereich: ein bronzenes Herz nach der ersten Spende, ein silbernes nach der zweiten, ein goldenes ab der dritten."
 
-#: includes/class-admin.php:992
+#: includes/class-admin.php:995
 msgid "One message per day with all events of the day. Not on the day of the weekly preview, which already lists them."
 msgstr "Eine Nachricht pro Tag mit allen Terminen des Tages. Am Tag der Wochenvorschau entfällt sie, weil die Vorschau die Termine schon nennt."
 
-#: includes/class-admin.php:993
+#: includes/class-admin.php:996
 msgid "Silent: members see the message in the chat, but their phone does not ring. Fewer notifications mean fewer members who mute the chat."
 msgstr "Lautlos: Die Nachricht steht im Chat, aber das Handy klingelt nicht. Wer seltener benachrichtigt wird, schaltet den Chat seltener stumm."
 
-#: includes/class-admin.php:533
+#: includes/class-admin.php:536
 msgid "\"Today\" message"
 msgstr "„Heute“-Hinweis"
 
@@ -2130,212 +2133,212 @@ msgstr "i-make.media"
 msgid "https://i-make.media/"
 msgstr "https://i-make.media/"
 
-#: includes/class-admin.php:80
-#: includes/class-admin.php:740
+#: includes/class-admin.php:82
+#: includes/class-admin.php:743
 msgid "Choose picture"
 msgstr "Bild auswählen"
 
-#: includes/class-admin.php:81
+#: includes/class-admin.php:83
 msgid "Use as background"
 msgstr "Als Hintergrund verwenden"
 
-#: includes/class-admin.php:83
+#: includes/class-admin.php:85
 msgid "\"Today\" images"
 msgstr "„Heute“-Bilder"
 
-#: includes/class-admin.php:85
+#: includes/class-admin.php:87
 msgid "Info lines"
 msgstr "Infozeilen"
 
-#: includes/class-admin.php:86
+#: includes/class-admin.php:88
 msgid "Web address"
 msgstr "Web-Adresse"
 
-#: includes/class-admin.php:87
+#: includes/class-admin.php:89
 msgid "Contrast checked: all texts are easy to read."
 msgstr "Kontrast geprüft: Alle Texte sind gut lesbar."
 
 #. translators: %s: contrast ratio that should be reached, e.g. "4.5 : 1"
-#: includes/class-admin.php:89
+#: includes/class-admin.php:91
 #, php-format
 msgid "hard to read in places, aim for %s"
 msgstr "stellenweise schwer lesbar, Ziel: %s"
 
-#: includes/class-admin.php:90
+#: includes/class-admin.php:92
 msgid "Increase the veil, choose a calmer picture or colours with more contrast."
 msgstr "Erhöhe den Schleier, wähle ein ruhigeres Bild oder Farben mit mehr Kontrast."
 
-#: includes/class-admin.php:91
+#: includes/class-admin.php:93
 msgid "The preview could not be rendered."
 msgstr "Die Vorschau konnte nicht erstellt werden."
 
-#: includes/class-admin.php:275
+#: includes/class-admin.php:277
 msgid "Colours and background"
 msgstr "Farben und Hintergrund"
 
-#: includes/class-admin.php:275
+#: includes/class-admin.php:277
 msgid "Start from a look and change what you like. The preview shows your changes before you save them."
 msgstr "Starte mit einem Look und ändere, was du magst. Die Vorschau zeigt deine Änderungen schon vor dem Speichern."
 
-#: includes/class-admin.php:327
+#: includes/class-admin.php:330
 msgid "Background colour"
 msgstr "Hintergrundfarbe"
 
-#: includes/class-admin.php:327
+#: includes/class-admin.php:330
 msgid "\"Today\" images swap background and text colour, so they look different from the others."
 msgstr "„Heute“-Bilder tauschen Hintergrund- und Schriftfarbe, damit sie sich von den anderen abheben."
 
-#: includes/class-admin.php:328
+#: includes/class-admin.php:331
 msgid "Second colour"
 msgstr "Zweite Farbe"
 
-#: includes/class-admin.php:328
+#: includes/class-admin.php:331
 msgid "The gradient runs from the background colour at the top to this colour at the bottom."
 msgstr "Der Verlauf geht oben von der Hintergrundfarbe zu dieser Farbe unten."
 
-#: includes/class-admin.php:329
-#: includes/class-settings.php:275
+#: includes/class-admin.php:332
+#: includes/class-settings.php:277
 msgid "Picture"
 msgstr "Bild"
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:332
 msgid "Calm pictures work best: a texture, paper, a blurred photo of your venue. Portrait format, at least 1080 × 1920 pixels."
 msgstr "Am besten wirken ruhige Bilder: eine Struktur, Papier, ein unscharfes Foto deines Veranstaltungsorts. Hochformat, mindestens 1080 × 1920 Pixel."
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:333
 msgid "Veil"
 msgstr "Schleier"
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:333
 msgid "How much of the background colour lies over the picture. More veil, easier to read."
 msgstr "Wie viel Hintergrundfarbe über dem Bild liegt. Mehr Schleier, besser lesbar."
 
-#: includes/class-admin.php:337
-#: includes/class-settings.php:296
+#: includes/class-admin.php:340
+#: includes/class-settings.php:298
 msgid "Capitals"
 msgstr "Versalien"
 
-#: includes/class-admin.php:741
+#: includes/class-admin.php:744
 msgid "Remove"
 msgstr "Entfernen"
 
-#: includes/class-admin.php:1197
+#: includes/class-admin.php:1200
 msgid "Looks"
 msgstr "Looks"
 
-#: includes/class-admin.php:1206
+#: includes/class-admin.php:1209
 msgid "A look sets colours, background and capitals. Your picture, fonts and bottom line stay."
 msgstr "Ein Look setzt Farben, Hintergrund und Versalien. Dein Bild, die Schriften und die Zeile unten bleiben."
 
-#: includes/class-admin.php:1249
+#: includes/class-admin.php:1252
 msgid "The preview needs an upcoming event."
 msgstr "Für die Vorschau braucht es eine kommende Veranstaltung."
 
-#: includes/class-admin.php:1254
+#: includes/class-admin.php:1257
 msgid "One event"
 msgstr "Eine Veranstaltung"
 
-#: includes/class-admin.php:1263
+#: includes/class-admin.php:1266
 msgid "Preview of unsaved changes. Save to use them."
 msgstr "Vorschau ungespeicherter Änderungen. Speichere, um sie zu übernehmen."
 
-#: includes/class-settings.php:273
+#: includes/class-settings.php:275
 msgid "One colour"
 msgstr "Eine Farbe"
 
-#: includes/class-settings.php:274
+#: includes/class-settings.php:276
 msgid "Gradient"
 msgstr "Verlauf"
 
-#: includes/class-sharepic.php:299
+#: includes/class-sharepic.php:314
 msgid "Website"
 msgstr "Website"
 
-#: includes/class-sharepic.php:302
+#: includes/class-sharepic.php:317
 msgid "Classic"
 msgstr "Klassisch"
 
-#: includes/class-sharepic.php:303
+#: includes/class-sharepic.php:318
 msgid "Paper"
 msgstr "Papier"
 
-#: includes/class-sharepic.php:304
+#: includes/class-sharepic.php:319
 msgid "Night"
 msgstr "Nacht"
 
-#: includes/class-sharepic.php:305
+#: includes/class-sharepic.php:320
 msgid "Sunset"
 msgstr "Abendrot"
 
-#: includes/class-sharepic.php:306
+#: includes/class-sharepic.php:321
 msgid "Mint"
 msgstr "Minze"
 
-#: includes/class-sharepic.php:307
+#: includes/class-sharepic.php:322
 msgid "Poster"
 msgstr "Plakat"
 
-#: includes/class-admin.php:338
+#: includes/class-admin.php:341
 msgid "Letter spacing of headings"
 msgstr "Buchstabenabstand der Überschriften"
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:340
 msgid "Headings and titles of events."
 msgstr "Überschriften und Titel der Termine."
 
-#: includes/class-admin.php:338
+#: includes/class-admin.php:341
 msgid "Taken from the headings of your website (Breakdance or theme). Large headings often look better a little tighter; capitals in some fonts need a little more air."
 msgstr "Übernommen von den Überschriften deiner Website (Breakdance oder Theme). Große Überschriften wirken oft etwas enger gesetzt besser, Versalien brauchen in manchen Schriften etwas mehr Luft."
 
 #. translators: %s: what was found on the website, e.g. "capitals"
 #. translators: %s: letter spacing found on the website, e.g. "0 %"
-#: includes/class-settings.php:293
-#: includes/class-settings.php:302
+#: includes/class-settings.php:295
+#: includes/class-settings.php:304
 #, php-format
 msgid "As on the website (%s)"
 msgstr "Wie auf der Website (%s)"
 
-#: includes/class-settings.php:294
+#: includes/class-settings.php:296
 msgid "capitals"
 msgstr "Versalien"
 
-#: includes/class-settings.php:294
+#: includes/class-settings.php:296
 msgid "upper and lower case"
 msgstr "Groß- und Kleinschreibung"
 
-#: includes/class-settings.php:297
+#: includes/class-settings.php:299
 msgid "Upper and lower case"
 msgstr "Groß- und Kleinschreibung"
 
 #. translators: %s: resulting letter spacing, e.g. "−1.5 %"
-#: includes/class-settings.php:307
+#: includes/class-settings.php:309
 #, php-format
 msgid "Tighter than the website (%s)"
 msgstr "Enger als auf der Website (%s)"
 
 #. translators: %s: resulting letter spacing, e.g. "+4 %"
-#: includes/class-settings.php:312
+#: includes/class-settings.php:314
 #, php-format
 msgid "Wider than the website (%s)"
 msgstr "Weiter als auf der Website (%s)"
 
-#: includes/class-settings.php:315
+#: includes/class-settings.php:317
 msgid "No letter spacing (0 %)"
 msgstr "Ohne Buchstabenabstand (0 %)"
 
-#: includes/class-admin.php:961
+#: includes/class-admin.php:964
 msgid "Second chat (optional)"
 msgstr "Zweiter Chat (optional)"
 
-#: includes/class-admin.php:964
+#: includes/class-admin.php:967
 msgid "Topic ID"
 msgstr "Themen-ID"
 
-#: includes/class-admin.php:1012
+#: includes/class-admin.php:1015
 msgid "The preview was posted to both chats."
 msgstr "Die Vorschau wurde in beide Chats gepostet."
 
-#: includes/class-admin.php:1128
+#: includes/class-admin.php:1131
 msgid "Goes to the chats and topics above. Does not change the weekly schedule."
 msgstr "Geht an die Chats und Themen oben. Ändert den Wochenplan nicht."
 
@@ -2349,11 +2352,11 @@ msgstr "Gepostet, aber nicht in jeden Chat: %s"
 msgid "No chat ID saved."
 msgstr "Keine Chat-ID gespeichert."
 
-#: includes/class-admin.php:950
+#: includes/class-admin.php:953
 msgid "Link, @name or ID of the group or channel, e.g. https://t.me/yourgroup or -1001234567890. Copy the link in Telegram (group or channel info, or \"Copy link\" on a message in the topic) or use \"Find chats\" below."
 msgstr "Link, @name oder ID der Gruppe oder des Kanals, z. B. https://t.me/deinegruppe oder -1001234567890. Kopiere den Link in Telegram (Info der Gruppe oder des Kanals, oder „Link kopieren“ an einer Nachricht im Thema) oder nutze „Chats finden“ weiter unten."
 
-#: includes/class-admin.php:966
+#: includes/class-admin.php:969
 msgid "Every post goes here too, e.g. to a public announcement channel next to your group. The same bot works: add it to the channel as administrator with the right to post messages. For a public channel, its link (<code>https://t.me/channelname</code>) or <code>@channelname</code> works as well as the numeric ID. Channels have no topics; leave the topic empty."
 msgstr "Jeder Beitrag geht auch hierhin, z. B. in einen öffentlichen Ankündigungskanal neben deiner Gruppe. Derselbe Bot reicht: Füge ihn dem Kanal als Administrator mit dem Recht hinzu, Nachrichten zu posten. Bei einem öffentlichen Kanal funktioniert sein Link (<code>https://t.me/kanalname</code>) oder <code>@kanalname</code> genauso wie die numerische ID. Kanäle haben keine Themen; lass die Themen-ID leer."
 
@@ -2362,42 +2365,42 @@ msgid "Invite links (t.me/+…) do not name the chat. Enter the public link (t.m
 msgstr "Einladungslinks (t.me/+…) verraten den Chat nicht. Gib stattdessen den öffentlichen Link (t.me/name), @name oder die Chat-ID ein. Der Chat wurde nicht geändert."
 
 #. translators: %s: link to the page "Story images"
-#: includes/class-admin.php:899
+#: includes/class-admin.php:902
 #, php-format
 msgid "Colours and fonts come from the %s. The newsletter feed carries them along."
 msgstr "Farben und Schriften kommen von den %s. Der Newsletter-Feed bringt sie mit."
 
-#: includes/class-admin.php:900
+#: includes/class-admin.php:903
 msgid "story images"
 msgstr "Story-Bildern"
 
-#: includes/class-admin.php:1771
+#: includes/class-admin.php:1774
 msgid "Design: open the RSS default template, switch to the developer mode, select all, paste the template from the box \"Brevo template\" below and save. It has the colours and fonts of the website and shows the whole preview."
 msgstr "Design: Öffne das RSS-Standard-Template, wechsle in den Entwicklermodus, markiere alles, füge die Vorlage aus dem Kasten „Brevo-Vorlage“ unten ein und speichere. Sie hat die Farben und Schriften der Website und zeigt die ganze Vorschau."
 
-#: includes/class-admin.php:1772
+#: includes/class-admin.php:1775
 msgid "Or by hand: in the repeated block, replace the description with <code>{{ item.CONTENT_ENCODED | safe }}</code>. Without it, the mail only shows the title and the list of event names, not the whole preview."
 msgstr "Oder von Hand: Ersetze im wiederholten Block die Beschreibung durch <code>{{ item.CONTENT_ENCODED | safe }}</code>. Ohne das zeigt die Mail nur den Titel und die Liste der Terminnamen, nicht die ganze Vorschau."
 
-#: includes/class-admin.php:1846
-#: includes/class-admin.php:1848
+#: includes/class-admin.php:1849
+#: includes/class-admin.php:1851
 msgid "Brevo template"
 msgstr "Brevo-Vorlage"
 
-#: includes/class-admin.php:1847
+#: includes/class-admin.php:1850
 msgid "The design for the RSS campaign in Brevo, in the colours and fonts of the website: logo or name, the whole weekly preview, a button to the programme, and the footer with legal notice and unsubscribe link. Paste it in the developer mode of the Brevo editor."
 msgstr "Das Design für die RSS-Kampagne in Brevo, in den Farben und Schriften der Website: Logo oder Name, die ganze Wochenvorschau, ein Button zum Programm und die Fußzeile mit Impressum und Abmeldelink. Füge sie im Entwicklermodus des Brevo-Editors ein."
 
-#: includes/class-admin.php:1849
+#: includes/class-admin.php:1852
 msgid "Copy template"
 msgstr "Vorlage kopieren"
 
-#: includes/class-admin.php:1850
+#: includes/class-admin.php:1853
 msgid "Download as file"
 msgstr "Als Datei herunterladen"
 
 #. translators: 1: link to the page "Story images", 2: field "Footer"
-#: includes/class-admin.php:1854
+#: includes/class-admin.php:1857
 #, php-format
 msgid "Colours and fonts are set on the page %1$s, the legal notice in the field %2$s below. Copy the template again after changing them. Subject, sender and list are set in the campaign, not here."
 msgstr "Farben und Schriften stellst du auf der Seite %1$s ein, das Impressum im Feld %2$s weiter unten. Kopiere die Vorlage nach Änderungen neu. Betreff, Absender und Liste legst du in der Kampagne fest, nicht hier."
@@ -2410,63 +2413,63 @@ msgstr "Zum Programm"
 msgid "View in browser"
 msgstr "Im Browser ansehen"
 
-#: includes/class-admin.php:1773
+#: includes/class-admin.php:1776
 msgid "The preview of the editor shows placeholders like <code>{{ item.TITLE }}</code> unfilled. Brevo fills them only when it creates a campaign from the feed."
 msgstr "Die Vorschau im Editor zeigt Platzhalter wie <code>{{ item.TITLE }}</code> unausgefüllt. Brevo füllt sie erst, wenn es aus dem Feed eine Kampagne erstellt."
 
-#: includes/class-admin.php:1774
+#: includes/class-admin.php:1777
 msgid "Choose the contact list and sender. Subject: <code>{item.TITLE}</code> – with single braces – gives the title of the issue, e.g. \"Weekly preview, November 23\". Filters like <code>time_parse</code> do not work in the subject."
 msgstr "Kontaktliste und Absender wählen. Betreff: <code>{item.TITLE}</code> – mit einfachen Klammern – ergibt den Titel der Ausgabe, z. B. „Wochenvorschau vom 23. November“. Filter wie <code>time_parse</code> funktionieren im Betreff nicht."
 
-#: includes/class-admin.php:1775
+#: includes/class-admin.php:1778
 msgid "Schedule: weekly, on the day of the weekly preview, at least one hour after its time. Brevo creates no campaign when the feed has nothing new, so the first mail usually comes with the next issue."
 msgstr "Zeitplan: wöchentlich, am Tag der Wochenvorschau, mindestens eine Stunde nach ihrer Uhrzeit. Brevo legt keine Kampagne an, wenn im Feed nichts Neues steht – die erste Mail kommt deshalb meist mit der nächsten Ausgabe."
 
-#: includes/class-admin.php:1776
+#: includes/class-admin.php:1779
 msgid "To check the first mails, choose manual sending: Brevo then creates each campaign as a draft that you look at and send yourself."
 msgstr "Um die ersten Mails zu prüfen, wähle den manuellen Versand: Brevo legt jede Kampagne dann als Entwurf an, den du ansiehst und selbst verschickst."
 
 #. translators: %s: date of the current issue
-#: includes/class-admin.php:1711
+#: includes/class-admin.php:1714
 #, php-format
 msgid "Right now the feed contains the issue of %s."
 msgstr "Im Moment enthält der Feed die Ausgabe vom %s."
 
-#: includes/class-admin.php:1712
+#: includes/class-admin.php:1715
 msgid "Right now the feed is empty: nothing to send this week."
 msgstr "Im Moment ist der Feed leer: Diese Woche gibt es nichts zu verschicken."
 
-#: includes/class-admin.php:1713
+#: includes/class-admin.php:1716
 msgid "Recent fetches of the feed"
 msgstr "Letzte Abrufe des Feeds"
 
-#: includes/class-admin.php:1715
+#: includes/class-admin.php:1718
 msgid "Nobody has fetched the feed yet. If an RSS campaign is set up, it is not active, or it has a different address."
 msgstr "Bisher hat niemand den Feed abgerufen. Wenn eine RSS-Kampagne eingerichtet ist, ist sie nicht aktiv oder hat eine andere Adresse."
 
 #. translators: %s: date of the issue
-#: includes/class-admin.php:1722
+#: includes/class-admin.php:1725
 #, php-format
 msgid "got the issue of %s"
 msgstr "hat die Ausgabe vom %s abgeholt"
 
-#: includes/class-admin.php:1723
+#: includes/class-admin.php:1726
 msgid "got an empty feed"
 msgstr "hat einen leeren Feed abgeholt"
 
-#: includes/class-admin.php:1726
+#: includes/class-admin.php:1729
 msgid "Your own visits in the browser are listed too. Each user agent at most every 10 minutes."
 msgstr "Deine eigenen Aufrufe im Browser stehen auch hier. Jeder Abrufer höchstens alle 10 Minuten."
 
-#: includes/class-admin.php:1739
+#: includes/class-admin.php:1742
 msgid "The saved API key does not work:"
 msgstr "Der gespeicherte API-Schlüssel funktioniert nicht:"
 
-#: includes/class-admin.php:1739
+#: includes/class-admin.php:1742
 msgid "Delete it below, or enter the right key."
 msgstr "Lösche ihn unten oder trag den richtigen Schlüssel ein."
 
-#: includes/class-admin.php:1787
+#: includes/class-admin.php:1790
 msgid "If the check answers \"unrecognised IP address\": in Brevo, allow the address of your web server under Security, \"Authorised IPs\", or switch the IP blocking off there."
 msgstr "Wenn die Prüfung „unrecognised IP address“ meldet: Erlaube in Brevo unter Sicherheit, „Autorisierte IPs“ die Adresse deines Webservers oder schalte die IP-Sperre dort aus."
 
@@ -2486,33 +2489,207 @@ msgstr "Das ist ein SMTP-Schlüssel von Brevo. Zum Versand braucht es einen API-
 msgid "This is no Brevo API key (they start with xkeysib-). Perhaps the browser filled in a saved password."
 msgstr "Das ist kein API-Schlüssel von Brevo (die beginnen mit xkeysib-). Vermutlich hat der Browser ein gespeichertes Passwort eingetragen."
 
-#: includes/class-admin.php
+#: includes/class-admin.php:292
 msgid "Dates field for several dates (optional)"
 msgstr "Terminfeld für mehrere Termine (optional)"
 
-#: includes/class-admin.php
+#: includes/class-admin.php:292
 msgid "A repeater field (ACPT, ACF Pro) for events with several dates, e.g. a workshop offered on three days. Each row is a date of its own in calendars, feeds and previews. Inside the rows, the date, time and end fields are read by the field names set above. Posts without rows keep using the fields above."
 msgstr "Ein Wiederholfeld (ACPT, ACF Pro) für Veranstaltungen mit mehreren Terminen, z. B. einen Workshop, der an drei Tagen stattfindet. Jede Zeile ist in Kalendern, Feeds und Vorschauen ein eigener Termin. In den Zeilen werden Datum, Uhrzeit und Ende unter den oben eingetragenen Feldnamen gelesen. Beiträge ohne Zeilen nutzen weiter die Felder oben."
 
 #. translators: date in the list of dates, see https://www.php.net/manual/datetime.format.php
-#: includes/class-dates.php
+#: includes/class-dates.php:88
 msgid "l, F j, Y"
 msgstr "l, j. F Y"
 
 #. translators: 1: date, 2: start time, 3: end time
-#: includes/class-dates.php
+#: includes/class-dates.php:96
 #, php-format
 msgid "%1$s, %2$s – %3$s"
 msgstr "%1$s, %2$s – %3$s Uhr"
 
-#: includes/breakdance-dates-field.php
+#: includes/breakdance-dates-field.php:22
 msgid "Next date"
 msgstr "Nächster Termin"
 
-#: includes/breakdance-dates-field.php
+#: includes/breakdance-dates-field.php:23
 msgid "Upcoming dates (list)"
 msgstr "Kommende Termine (Liste)"
 
-#: includes/breakdance-dates-field.php
+#: includes/breakdance-dates-field.php:28
 msgid "Event dates"
 msgstr "Termine"
+
+#: includes/class-abilities.php:129
+msgid "Get the signup mails"
+msgstr "Anmeldemails abrufen"
+
+#: includes/class-abilities.php:130
+msgid "Returns the double opt-in mail and the welcome mail for newsletter subscribers in the look of the weekly preview: subject, preheader and HTML for Brevo templates. The confirmation link is {{ params.DOIurl }} (\"api\", signup through the Brevo interface) or {{ doubleoptin }} (\"form\", Brevo signup form); the welcome mail contains {{ unsubscribe }}."
+msgstr "Gibt die Bestätigungsmail (Double-Opt-in) und die Willkommensmail für Newsletter-Abonnenten im Stil der Wochenvorschau zurück: Betreff, Vorschautext und HTML für Brevo-Vorlagen. Der Bestätigungslink ist {{ params.DOIurl }} (\"api\", Anmeldung über die Brevo-Schnittstelle) oder {{ doubleoptin }} (\"form\", Brevo-Anmeldeformular); die Willkommensmail enthält {{ unsubscribe }}."
+
+#: includes/class-admin.php:1875
+msgid "A Brevo key is also used by the newsletter signup (Brevo double opt-in) and for the signup mails below, even when sending is off. The RSS campaign does not need it."
+msgstr "Ein Brevo-Schlüssel wird auch von der Newsletter-Anmeldung (Brevo Double-Opt-in) und für die Anmeldemails weiter unten genutzt, auch wenn der Versand aus ist. Die RSS-Kampagne braucht ihn nicht."
+
+#: includes/class-admin.php:1934
+msgid "Signup mails"
+msgstr "Anmeldemails"
+
+#: includes/class-admin.php:1936
+msgid "The confirmation mail (double opt-in) and the welcome mail for new subscribers, in the look of the weekly preview: logo or name, colours, fonts and footer. As HTML for templates in Brevo. The confirmation mail links to <code>{{ params.DOIurl }}</code> (signup through the Brevo interface) or to <code>{{ doubleoptin }}</code> (Brevo signup form); the welcome mail has the unsubscribe link <code>{{ unsubscribe }}</code>."
+msgstr "Die Bestätigungsmail (Double-Opt-in) und die Willkommensmail für neue Abonnenten, im Stil der Wochenvorschau: Logo oder Name, Farben, Schriften und Fußzeile. Als HTML für Vorlagen in Brevo. Die Bestätigungsmail verlinkt auf <code>{{ params.DOIurl }}</code> (Anmeldung über die Brevo-Schnittstelle) oder auf <code>{{ doubleoptin }}</code> (Brevo-Anmeldeformular); die Willkommensmail hat den Abmeldelink <code>{{ unsubscribe }}</code>."
+
+#: includes/class-admin.php:1937
+msgid "Confirmation mail"
+msgstr "Bestätigungsmail"
+
+#: includes/class-admin.php:1937
+msgid "Welcome mail"
+msgstr "Willkommensmail"
+
+#: includes/class-admin.php:1941
+msgid "Subject:"
+msgstr "Betreff:"
+
+#: includes/class-admin.php:1941
+msgid "Preheader:"
+msgstr "Vorschautext:"
+
+#: includes/class-admin.php:1945
+msgid "Download (Brevo interface)"
+msgstr "Herunterladen (Brevo-Schnittstelle)"
+
+#: includes/class-admin.php:1946
+msgid "Download (Brevo form)"
+msgstr "Herunterladen (Brevo-Formular)"
+
+#: includes/class-admin.php:1948
+msgid "Download as HTML"
+msgstr "Als HTML herunterladen"
+
+#: includes/class-admin.php:1959
+msgid "Confirmation link"
+msgstr "Bestätigungslink"
+
+#: includes/class-admin.php:1959
+msgid "Signup through the Brevo interface ({{ params.DOIurl }})"
+msgstr "Anmeldung über die Brevo-Schnittstelle ({{ params.DOIurl }})"
+
+#: includes/class-admin.php:1959
+msgid "Brevo signup form ({{ doubleoptin }})"
+msgstr "Brevo-Anmeldeformular ({{ doubleoptin }})"
+
+#: includes/class-admin.php:1960
+msgid "Update in Brevo"
+msgstr "In Brevo aktualisieren"
+
+#: includes/class-admin.php:1960
+msgid "Create in Brevo"
+msgstr "In Brevo anlegen"
+
+#. translators: %s: list like "Confirmation mail: 12, Welcome mail: 13"
+#: includes/class-admin.php:1968
+#, php-format
+msgid "Template IDs in Brevo: %s. Use the ID of the confirmation mail in the signup form, the welcome mail in a Brevo automation."
+msgstr "Vorlagen-IDs in Brevo: %s. Die ID der Bestätigungsmail gehört ins Anmeldeformular, die Willkommensmail in eine Brevo-Automation."
+
+#: includes/class-admin.php:1970
+msgid "Creates both mails as templates in Brevo, with the sender of the settings above. Clicking again later updates them."
+msgstr "Legt beide Mails als Vorlagen in Brevo an, mit dem Absender aus den Einstellungen oben. Ein späterer Klick aktualisiert sie."
+
+#: includes/class-admin.php:1973
+msgid "With a saved Brevo API key, the plugin can also create both templates in Brevo for you."
+msgstr "Mit einem gespeicherten Brevo-API-Schlüssel legt das Plugin beide Vorlagen auch direkt in Brevo an."
+
+#. translators: %s: error message
+#: includes/class-admin.php:2004
+#, php-format
+msgid "Brevo – templates not saved: %s"
+msgstr "Brevo – Vorlagen nicht gespeichert: %s"
+
+#. translators: 1: ID of the confirmation template, 2: ID of the welcome template
+#: includes/class-admin.php:2006
+#, php-format
+msgid "Brevo – templates saved: confirmation mail %1$d, welcome mail %2$d."
+msgstr "Brevo – Vorlagen gespeichert: Bestätigungsmail %1$d, Willkommensmail %2$d."
+
+#. translators: %s: site name
+#: includes/newsletter/class-optin-mails.php:44
+#, php-format
+msgid "Welcome to the newsletter of %s"
+msgstr "Willkommen beim Newsletter von %s"
+
+#: includes/newsletter/class-optin-mails.php:45
+msgid "Your subscription is confirmed. Here is what comes next."
+msgstr "Deine Anmeldung ist bestätigt. Das erwartet dich."
+
+#: includes/newsletter/class-optin-mails.php:46
+msgid "Welcome!"
+msgstr "Willkommen!"
+
+#: includes/newsletter/class-optin-mails.php:48
+msgid "Thank you for confirming. You are now on the list."
+msgstr "Danke für deine Bestätigung. Du bist jetzt dabei."
+
+#. translators: %s: weekday, e.g. "Monday"
+#: includes/newsletter/class-optin-mails.php:50
+#, php-format
+msgid "Every %s we send you the events of the coming days and what is new in the programme."
+msgstr "Jeden %s schicken wir dir die Termine der kommenden Tage und was neu im Programm ist."
+
+#: includes/newsletter/class-optin-mails.php:52
+msgid "To the programme"
+msgstr "Zum Programm"
+
+#: includes/newsletter/class-optin-mails.php:57
+msgid "Please confirm your subscription"
+msgstr "Bitte bestätige deine Anmeldung"
+
+#. translators: %s: site name
+#: includes/newsletter/class-optin-mails.php:59
+#, php-format
+msgid "One click, and you get the newsletter of %s."
+msgstr "Ein Klick, und du bekommst den Newsletter von %s."
+
+#: includes/newsletter/class-optin-mails.php:60
+msgid "Almost done"
+msgstr "Fast geschafft"
+
+#. translators: %s: site name
+#: includes/newsletter/class-optin-mails.php:63
+#, php-format
+msgid "You signed up for the newsletter of %s. Please confirm that this address is yours."
+msgstr "Du hast dich für den Newsletter von %s angemeldet. Bitte bestätige, dass diese Adresse dir gehört."
+
+#: includes/newsletter/class-optin-mails.php:65
+msgid "Confirm subscription"
+msgstr "Anmeldung bestätigen"
+
+#: includes/newsletter/class-optin-mails.php:66
+msgid "If you did not sign up, just ignore this e-mail."
+msgstr "Wenn du dich nicht angemeldet hast, ignorier diese E-Mail einfach."
+
+#: includes/newsletter/class-optin-mails.php:202
+msgid "Save a Brevo API key first."
+msgstr "Speichere zuerst einen Brevo-API-Schlüssel."
+
+#: includes/newsletter/class-optin-mails.php:206
+msgid "Enter a sender address that is verified in Brevo first (field \"Sender address\")."
+msgstr "Trag zuerst eine in Brevo bestätigte Absenderadresse ein (Feld \"Absenderadresse\")."
+
+#. translators: %s: site name
+#: includes/newsletter/class-optin-mails.php:212
+#, php-format
+msgid "Newsletter: confirm subscription (%s)"
+msgstr "Newsletter: Anmeldung bestätigen (%s)"
+
+#. translators: %s: site name
+#: includes/newsletter/class-optin-mails.php:214
+#, php-format
+msgid "Newsletter: welcome (%s)"
+msgstr "Newsletter: Willkommen (%s)"
+
+#: includes/newsletter/class-optin-mails.php:240
+msgid "Brevo did not create the template."
+msgstr "Brevo hat die Vorlage nicht angelegt."

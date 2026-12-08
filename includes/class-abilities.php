@@ -117,6 +117,36 @@ class ETCF_Abilities
             'meta'                => $read,
         ]);
 
+        $mail = [
+            'type'       => 'object',
+            'properties' => [
+                'subject'   => ['type' => 'string'],
+                'preheader' => ['type' => 'string'],
+                'html'      => ['type' => 'string', 'description' => 'Complete HTML document for a Brevo transactional template (htmlContent).'],
+            ],
+        ];
+        wp_register_ability('etcf/get-optin-mails', [
+            'label'               => __('Get the signup mails', 'event-toolkit-for-custom-fields'),
+            'description'         => __('Returns the double opt-in mail and the welcome mail for newsletter subscribers in the look of the weekly preview: subject, preheader and HTML for Brevo templates. The confirmation link is {{ params.DOIurl }} ("api", signup through the Brevo interface) or {{ doubleoptin }} ("form", Brevo signup form); the welcome mail contains {{ unsubscribe }}.', 'event-toolkit-for-custom-fields'),
+            'category'            => self::CATEGORY,
+            'input_schema'        => [
+                'type'                 => 'object',
+                'properties'           => [
+                    'doi_link' => ['type' => 'string', 'enum' => ['api', 'form'], 'default' => 'api'],
+                ],
+                'additionalProperties' => false,
+            ],
+            'output_schema'       => [
+                'type'       => 'object',
+                'properties' => ['doi' => $mail, 'welcome' => $mail],
+            ],
+            'execute_callback'    => [self::class, 'get_optin_mails'],
+            'permission_callback' => function (): bool {
+                return current_user_can('manage_options');
+            },
+            'meta'                => $read,
+        ]);
+
         wp_register_ability('etcf/post-weekly-preview-to-telegram', [
             'label'               => __('Post the weekly preview to Telegram', 'event-toolkit-for-custom-fields'),
             'description'         => __('Posts the weekly preview, as it would look now, to the configured Telegram chat. Visible to all members of that chat. Does not change the weekly schedule. Ask the person before using it.', 'event-toolkit-for-custom-fields'),
@@ -218,6 +248,13 @@ class ETCF_Abilities
             'feed_url'      => ETCF_Settings::get('digest_feed_enabled') ? ETCF_Digest_Feed::url() : '',
             'program_url'   => ETCF_Digest::program_url(),
         ];
+    }
+
+    /** @param array|null $input */
+    public static function get_optin_mails($input = null): array
+    {
+        $input = is_array($input) ? $input : [];
+        return ETCF_Optin_Mails::all(($input['doi_link'] ?? 'api') === 'form' ? 'form' : 'api');
     }
 
     /**

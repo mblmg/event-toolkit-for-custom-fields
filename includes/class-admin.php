@@ -56,6 +56,8 @@ class ETCF_Admin
         add_action('admin_post_etcf_nl_check', [self::class, 'handle_nl_check']);
         add_action('admin_post_etcf_nl_test', [self::class, 'handle_nl_test']);
         add_action('admin_post_etcf_nl_brevo_yaml', [self::class, 'handle_nl_brevo_yaml']);
+        add_action('admin_post_etcf_nl_optin_html', [self::class, 'handle_nl_optin_html']);
+        add_action('admin_post_etcf_nl_optin_brevo', [self::class, 'handle_nl_optin_brevo']);
         add_action('admin_post_etcf_so_post_now', [self::class, 'handle_so_post_now']);
         add_action('admin_post_etcf_sharepic_preview', [self::class, 'handle_story_preview']);
         add_action('admin_enqueue_scripts', function () {
@@ -1870,6 +1872,7 @@ class ETCF_Admin
         if ($s['api_key'] !== '') {
             echo ' <label><input type="checkbox" name="' . esc_attr($field('delete_api_key')) . '" value="1"> ' . esc_html__('Delete', 'event-toolkit-for-custom-fields') . '</label>';
         }
+        echo '<p class="description">' . esc_html__('A Brevo key is also used by the newsletter signup (Brevo double opt-in) and for the signup mails below, even when sending is off. The RSS campaign does not need it.', 'event-toolkit-for-custom-fields') . '</p>';
         echo '</td></tr>';
         echo '<tr><th scope="row"><label for="etcf-nl-list">' . esc_html__('List or audience', 'event-toolkit-for-custom-fields') . '</label></th><td><input type="text" class="regular-text" id="etcf-nl-list" name="' . esc_attr($field('list_id')) . '" value="' . esc_attr($s['list_id']) . '"><p class="description">' . wp_kses(__('Brevo: number of the contact list, e.g. <code>3</code>. Emailit: audience ID, e.g. <code>aud_…</code>.', 'event-toolkit-for-custom-fields'), $code) . '</p></td></tr>';
         echo '<tr><th scope="row"><label for="etcf-nl-from-name">' . esc_html__('Sender name', 'event-toolkit-for-custom-fields') . '</label></th><td><input type="text" class="regular-text" id="etcf-nl-from-name" name="' . esc_attr($field('from_name')) . '" value="' . esc_attr($s['from_name']) . '"></td></tr>';
@@ -1891,6 +1894,8 @@ class ETCF_Admin
             }
             echo '</div><p class="description">' . esc_html__('The test mail goes only to the test address, not to the list.', 'event-toolkit-for-custom-fields') . '</p>';
         }
+
+        self::render_optin_mails();
 
         echo '</div><aside class="etcf-aside">';
         self::panel(function () {
@@ -1920,6 +1925,88 @@ class ETCF_Admin
             });
         }
         echo '</aside></div>';
+    }
+
+    /** The signup mails (double opt-in and welcome): preview, download, create in Brevo. */
+    private static function render_optin_mails(): void
+    {
+        $code = ['code' => []];
+        echo '<h2 class="etcf-section-title" id="etcf-optin">' . esc_html__('Signup mails', 'event-toolkit-for-custom-fields') . '</h2>';
+        echo '<section class="etcf-panel etcf-optin">';
+        echo '<p>' . wp_kses(__('The confirmation mail (double opt-in) and the welcome mail for new subscribers, in the look of the weekly preview: logo or name, colours, fonts and footer. As HTML for templates in Brevo. The confirmation mail links to <code>{{ params.DOIurl }}</code> (signup through the Brevo interface) or to <code>{{ doubleoptin }}</code> (Brevo signup form); the welcome mail has the unsubscribe link <code>{{ unsubscribe }}</code>.', 'event-toolkit-for-custom-fields'), $code) . '</p>';
+        $labels = ['doi' => __('Confirmation mail', 'event-toolkit-for-custom-fields'), 'welcome' => __('Welcome mail', 'event-toolkit-for-custom-fields')];
+        echo '<div class="etcf-optin-mails">';
+        foreach (ETCF_Optin_Mails::TYPES as $type) {
+            echo '<div class="etcf-optin-mail"><h3>' . esc_html($labels[$type]) . '</h3>';
+            echo '<p class="etcf-panel-note"><strong>' . esc_html__('Subject:', 'event-toolkit-for-custom-fields') . '</strong> ' . esc_html(ETCF_Optin_Mails::subject($type)) . '<br><strong>' . esc_html__('Preheader:', 'event-toolkit-for-custom-fields') . '</strong> ' . esc_html(ETCF_Optin_Mails::preheader($type)) . '</p>';
+            echo '<iframe class="etcf-mail-frame etcf-optin-frame" title="' . esc_attr($labels[$type]) . '" sandbox="" srcdoc="' . esc_attr(ETCF_Optin_Mails::html($type)) . '"></iframe>';
+            echo '<p class="etcf-share-buttons">';
+            if ($type === 'doi') {
+                echo '<a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=etcf_nl_optin_html&type=doi&link=api'), 'etcf_nl_optin_html')) . '">' . esc_html__('Download (Brevo interface)', 'event-toolkit-for-custom-fields') . '</a> ';
+                echo '<a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=etcf_nl_optin_html&type=doi&link=form'), 'etcf_nl_optin_html')) . '">' . esc_html__('Download (Brevo form)', 'event-toolkit-for-custom-fields') . '</a>';
+            } else {
+                echo '<a class="button" href="' . esc_url(wp_nonce_url(admin_url('admin-post.php?action=etcf_nl_optin_html&type=welcome'), 'etcf_nl_optin_html')) . '">' . esc_html__('Download as HTML', 'event-toolkit-for-custom-fields') . '</a>';
+            }
+            echo '</p></div>';
+        }
+        echo '</div>';
+
+        // Second step: create or update the templates in Brevo with the saved key.
+        if (etcf_brevo_api_key() !== '') {
+            $ids = ETCF_Optin_Mails::brevo_ids();
+            echo '<form method="post" action="' . esc_url(admin_url('admin-post.php')) . '" class="etcf-optin-brevo"><input type="hidden" name="action" value="etcf_nl_optin_brevo">';
+            wp_nonce_field('etcf_nl_optin_brevo');
+            echo '<p><label for="etcf-optin-link">' . esc_html__('Confirmation link', 'event-toolkit-for-custom-fields') . '</label> <select id="etcf-optin-link" name="link"><option value="api">' . esc_html__('Signup through the Brevo interface ({{ params.DOIurl }})', 'event-toolkit-for-custom-fields') . '</option><option value="form">' . esc_html__('Brevo signup form ({{ doubleoptin }})', 'event-toolkit-for-custom-fields') . '</option></select></p>';
+            submit_button($ids ? __('Update in Brevo', 'event-toolkit-for-custom-fields') : __('Create in Brevo', 'event-toolkit-for-custom-fields'), 'secondary', 'submit', false);
+            echo '</form>';
+            if ($ids) {
+                $parts = [];
+                foreach ($ids as $type => $id) {
+                    $parts[] = $labels[$type] . ': ' . $id;
+                }
+                /* translators: %s: list like "Confirmation mail: 12, Welcome mail: 13" */
+                echo '<p class="etcf-panel-note">' . esc_html(sprintf(__('Template IDs in Brevo: %s. Use the ID of the confirmation mail in the signup form, the welcome mail in a Brevo automation.', 'event-toolkit-for-custom-fields'), implode(', ', $parts))) . '</p>';
+            } else {
+                echo '<p class="etcf-panel-note">' . esc_html__('Creates both mails as templates in Brevo, with the sender of the settings above. Clicking again later updates them.', 'event-toolkit-for-custom-fields') . '</p>';
+            }
+        } else {
+            echo '<p class="etcf-panel-note">' . esc_html__('With a saved Brevo API key, the plugin can also create both templates in Brevo for you.', 'event-toolkit-for-custom-fields') . '</p>';
+        }
+        echo '</section>';
+    }
+
+    /** One signup mail as HTML file download. */
+    public static function handle_nl_optin_html(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Not allowed.', 'event-toolkit-for-custom-fields'));
+        }
+        check_admin_referer('etcf_nl_optin_html');
+        $type = sanitize_key(wp_unslash($_GET['type'] ?? '')) === 'welcome' ? 'welcome' : 'doi';
+        $link = sanitize_key(wp_unslash($_GET['link'] ?? '')) === 'form' ? 'form' : 'api';
+        nocache_headers();
+        header('Content-Type: text/html; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . ETCF_Optin_Mails::filename($type) . '"');
+        echo ETCF_Optin_Mails::html($type, $link); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped while building, file download.
+        exit;
+    }
+
+    public static function handle_nl_optin_brevo(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Not allowed.', 'event-toolkit-for-custom-fields'));
+        }
+        check_admin_referer('etcf_nl_optin_brevo');
+        $link   = sanitize_key(wp_unslash($_POST['link'] ?? '')) === 'form' ? 'form' : 'api';
+        $result = ETCF_Optin_Mails::upload_to_brevo($link);
+        $notice = is_wp_error($result)
+            /* translators: %s: error message */
+            ? ['error', sprintf(__('Brevo – templates not saved: %s', 'event-toolkit-for-custom-fields'), $result->get_error_message())]
+            /* translators: 1: ID of the confirmation template, 2: ID of the welcome template */
+            : ['success', sprintf(__('Brevo – templates saved: confirmation mail %1$d, welcome mail %2$d.', 'event-toolkit-for-custom-fields'), $result['doi'], $result['welcome'])];
+        set_transient('etcf_nl_notice_' . get_current_user_id(), $notice, 5 * MINUTE_IN_SECONDS);
+        wp_safe_redirect(self::url('newsletter') . '#etcf-optin');
+        exit;
     }
 
     /** Brevo template as file download. */

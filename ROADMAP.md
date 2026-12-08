@@ -8,11 +8,18 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 ## Status
 
-- Current version: **2.13.1** (on GitHub; not yet submitted to WordPress.org).
+- Current version: **2.14.0** (on GitHub; not yet submitted to WordPress.org).
 - Development happens on `main`: one fully featured plugin, no long-lived feature branches or separate editions (decision 2026-12-03).
 - Releases: see [README.md](README.md#releasing). Deployment to WordPress.org runs from the Release workflow once the plugin is approved.
 
 ## Shipped
+
+**2.14.0**
+- Request from setting up the newsletter signup on schreiauf.de (2026-12-08): signups go through a Breakdance form action "Brevo Double-Opt-in" (own mu-plugin/plugin, not part of the toolkit) that calls `POST /v3/contacts/doubleOptinConfirmation`.
+- `etcf_brevo_api_key()` / `ETCF_Newsletter::brevo_key()` + filter `etcf_brevo_api_key`: the saved key whenever it is a Brevo API key (`xkeysib-`), regardless of `enabled`/`provider`; an Emailit key gives ''. The option is not `show_in_rest`; the admin field stays a password field with empty value. Hint at the field: also used by the DOI signup, not needed by the RSS campaign.
+- `ETCF_Optin_Mails` (`includes/newsletter/class-optin-mails.php`): `html('doi'|'welcome', 'api'|'form')`, `subject()`, `preheader()`, `texts()` (filter `etcf_optin_mail_texts`), filter `etcf_optin_mail_html`. Full document, 600 px table, inline styles, hidden preheader, logo from `ETCF_Brevo_Template::logo()` only if JPG/PNG/GIF (else site name), button as bgcolor cell for Outlook, footer on the outer colour like the Brevo template; DOI without unsubscribe, welcome with `{{ unsubscribe }}`. DOI link `{{ params.DOIurl }}` (API) or `{{ doubleoptin }}` (Brevo form).
+- Page "Newsletter" → "Signup mails": both previews, downloads, button "Create in Brevo" / "Update in Brevo" (`POST`/`PUT /v3/smtp/templates`, DOI with `tag: "optin"`, IDs in `etcf_nl_state['optin_templates']`, a template deleted in Brevo is created again). Ability `etcf/get-optin-mails` (manage_options).
+- Open: whether Brevo's DOI API needs the tag `optin` on the template could not be checked without a real signup on a customer account; the tag is set anyway.
 
 **2.13.1**
 - 2.13.0 plus the newsletter spacing of 2.12.2. (2.12.2 was tagged from 2.12.1 because 2.13.0 had not been noticed as released; schreiauf.de went from 2.12.1 straight to 2.13.1.)

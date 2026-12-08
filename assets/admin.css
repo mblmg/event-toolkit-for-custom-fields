@@ -1213,3 +1213,19 @@
 	white-space: pre;
 	overflow: auto;
 }
+
+/* Signup mails: two previews side by side on wide screens. */
+.etcf-optin-mails {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+	gap: 16px;
+}
+.etcf-optin-mail h3 {
+	margin: 0 0 4px;
+}
+.etcf-optin-frame {
+	height: 560px;
+}
+.etcf-optin-brevo {
+	margin-top: 16px;
+}

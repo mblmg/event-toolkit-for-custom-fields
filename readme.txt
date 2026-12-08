@@ -5,7 +5,7 @@ Tags: events, calendar, newsletter, instagram, telegram
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.13.1
+Stable tag: 2.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,7 @@ Once a week, a preview of what is coming up: the events of the next days, plus t
 * Or sent directly as campaign through the API of Brevo or Emailit, at the time of the weekly preview
 * In the colours and fonts of the website (as set for the story images), in the feed, the direct mails and the previews
 * A ready Brevo template (YAML for the developer mode of the Brevo editor) with logo, the whole preview, a button to the programme and footer – copy or download
+* Signup mails in the same look: the confirmation mail (double opt-in) and the welcome mail as HTML for Brevo templates – preview, download, or create them in Brevo with one click
 * Optionally only in weeks in which something was added
 
 **Mastodon and Bluesky**
@@ -177,6 +178,10 @@ Add a repeater field to your events (ACPT or ACF Pro) with sub fields named like
 
 Add `[etcf_share_button]` to the event template (in Breakdance with the element "Shortcode"). Attributes: `label` (default "Share"), `copy_label` (default "Copy text and link"), `class` for your theme's button class, `image="no"` to share the text only, and `id` for a specific event. After the event the button disappears.
 
+= Where do the signup mails come from? =
+
+Under Event Toolkit → Newsletter, "Signup mails" shows the confirmation mail (double opt-in) and the welcome mail in the look of the weekly preview. Download them as HTML for templates in Brevo, or – with a saved Brevo API key – let the plugin create and later update both templates in Brevo. Use the confirmation template in your signup form and the welcome template in a Brevo automation. The confirmation link is `{{ params.DOIurl }}` when your signup form calls the Brevo interface, `{{ doubleoptin }}` with a Brevo signup form.
+
 = How do I use the newsletter feed? =
 
 Create an RSS campaign in your newsletter service and enter the feed address shown on the page "Weekly preview". The feed has one entry per week with the whole preview as HTML, so the service sends one mail per week. In weeks without upcoming or new events the feed stays empty, and no mail is sent.
@@ -191,8 +196,9 @@ WordPress runs scheduled tasks when someone visits the site. On sites with few v
 * `etcf/get-event`: one event by post ID or URL
 * `etcf/get-weekly-preview`: the weekly preview as data, as Telegram text and as e-mail HTML
 * `etcf/post-weekly-preview-to-telegram`: posts the weekly preview to the configured chat
+* `etcf/get-optin-mails`: the confirmation mail (double opt-in) and the welcome mail for newsletter subscribers, with subject, preheader and HTML for Brevo
 
-The first three only return what visitors can see on the website anyway. Posting to Telegram is limited to administrators. The abilities appear for AI agents once an MCP adapter is installed (for example the MCP Adapter plugin).
+The first three only return what visitors can see on the website anyway. Posting to Telegram and the signup mails are limited to administrators. The abilities appear for AI agents once an MCP adapter is installed (for example the MCP Adapter plugin).
 
 = Developer hooks =
 
@@ -204,7 +210,10 @@ The first three only return what visitors can see on the website anyway. Posting
 * Filter `etcf_newsletter_content` ($html, $selection): change the styled newsletter HTML.
 * Filter `etcf_newsletter_palette` ($palette, $style): change the colours of the mails and the Brevo template.
 * Filter `etcf_brevo_template` ($document): change the Brevo template before it is written as YAML.
-* Filter `etcf_newsletter_logo` ($attachment_id): logo in the Brevo template (default: custom logo, else site icon).
+* Filter `etcf_newsletter_logo` ($attachment_id): logo in the Brevo template and the signup mails (default: custom logo, else site icon).
+* Filter `etcf_optin_mail_texts` ($texts, $type): texts of the signup mails (`doi` or `welcome`): `subject`, `preheader`, `heading`, `paragraphs`, `button`, `note`.
+* Filter `etcf_optin_mail_html` ($html, $type, $doi_link): the finished HTML of a signup mail.
+* Function `etcf_brevo_api_key()` and filter `etcf_brevo_api_key` ($key): the Brevo API key saved on the page "Newsletter", for other plugins such as a signup form with double opt-in. Empty if none is saved or the key is no Brevo API key.
 * Filter `etcf_tg_message` ($message, $selection): change the Telegram message (Telegram HTML).
 * Filter `etcf_tg_today_message` ($message, $events): change the "Today" message.
 * Filter `etcf_share_text` ($text): change the texts on the page "Share".
@@ -246,7 +255,7 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 
 **Bluesky (optional).** Only when you enter a handle and an app password and switch it on, the plugin connects to bsky.social (or the server you enter), provided by Bluesky Social PBC, at the same occasions as for Mastodon. It sends handle and app password to log in, then the post text and the story images. [Terms of Service](https://bsky.social/about/support/tos), [Privacy Policy](https://bsky.social/about/support/privacy-policy)
 
-**Brevo (optional).** Only when you choose Brevo for direct sending and enter an API key, the plugin connects to api.brevo.com, provided by Sendinblue SAS (Brevo): at the time of the weekly preview it creates and sends a campaign with the newsletter (event titles, dates, times, venues, images and links to your site) to the list you entered; "Check connection" reads the name of the list, "Send a test mail" sends one mail to the test address. [Terms of Use](https://www.brevo.com/legal/termsofuse/), [Privacy Policy](https://www.brevo.com/legal/privacypolicy/)
+**Brevo (optional).** Only when you choose Brevo for direct sending and enter an API key, the plugin connects to api.brevo.com, provided by Sendinblue SAS (Brevo): at the time of the weekly preview it creates and sends a campaign with the newsletter (event titles, dates, times, venues, images and links to your site) to the list you entered; "Check connection" reads the name of the list, "Send a test mail" sends one mail to the test address. "Create in Brevo" under "Signup mails" sends the two signup mails (texts, colours, logo address, sender) to Brevo as templates; no subscriber data. [Terms of Use](https://www.brevo.com/legal/termsofuse/), [Privacy Policy](https://www.brevo.com/legal/privacypolicy/)
 
 **Emailit (optional).** Only when you choose Emailit for direct sending and enter an API key, the plugin connects to api.emailit.com, provided by Emailit, at the same occasions as for Brevo, with the same content. [Terms](https://emailit.com/terms/), [Privacy Policy](https://emailit.com/privacy/)
 
@@ -255,6 +264,10 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 **PayPal (donations).** The admin pages contain a donation link to PayPal (paypal.com), provided by PayPal (Europe) S.à r.l. et Cie, S.C.A. It only opens when an administrator clicks it; the plugin sends no data to PayPal and PayPal does not report back to your site. [User Agreement](https://www.paypal.com/legalhub/paypal/useragreement-full), [Privacy Statement](https://www.paypal.com/myaccount/privacy/privacyhub)
 
 == Changelog ==
+
+= 2.14.0 =
+* New: signup mails in the look of the weekly preview. Page "Newsletter" shows the confirmation mail (double opt-in) and the welcome mail with logo, colours, fonts and footer of the newsletter; download them as HTML for Brevo, or create and update both templates in Brevo with one click. Also available to AI agents as ability `etcf/get-optin-mails`.
+* New: other plugins can use the Brevo API key saved in Event Toolkit through `etcf_brevo_api_key()`, e.g. a signup form with double opt-in. The key can be saved when direct sending is off; it never appears in the page source, REST answers or abilities.
 
 = 2.13.1 =
 * Newsletter: in the weekly preview (feed, Brevo, own mail) image and title of an event sit close together and there is a clear gap before the next event, so you see at once which title belongs to which image (same fix as 2.12.2).

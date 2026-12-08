@@ -106,6 +106,18 @@ class ETCF_Newsletter
         return self::brevo_key_problem($key);
     }
 
+    /**
+     * The saved Brevo API key, for other parts and other plugins (e.g. a signup form with double
+     * opt-in): independent of whether direct sending is on or which service is chosen. Empty if
+     * none is saved or the saved key is no Brevo API key (e.g. an Emailit key).
+     */
+    public static function brevo_key(): string
+    {
+        $key = (string) self::get('api_key');
+        $key = ($key !== '' && self::brevo_key_problem($key) === '') ? $key : '';
+        return (string) apply_filters('etcf_brevo_api_key', $key);
+    }
+
     public static function is_ready(): bool
     {
         $s = self::all();
@@ -435,7 +447,7 @@ class ETCF_Newsletter
     /* ------------------------------------------------------------ API */
 
     /** @return array|WP_Error */
-    private static function request(string $method, string $url, array $headers, ?array $body = null)
+    public static function request(string $method, string $url, array $headers, ?array $body = null)
     {
         $args = ['method' => $method, 'timeout' => 30, 'headers' => $headers + ['Accept' => 'application/json']];
         if ($body !== null) {
@@ -574,5 +586,18 @@ class ETCF_Newsletter
             ]);
         }
         return is_wp_error($result) ? $result : true;
+    }
+}
+
+if (!function_exists('etcf_brevo_api_key')) {
+    /**
+     * The Brevo API key saved in Event Toolkit (page "Newsletter"), or '' if there is none.
+     * For other plugins, e.g. a signup form with double opt-in:
+     *     $key = function_exists('etcf_brevo_api_key') ? etcf_brevo_api_key() : '';
+     * Filter: etcf_brevo_api_key.
+     */
+    function etcf_brevo_api_key(): string
+    {
+        return ETCF_Newsletter::brevo_key();
     }
 }
