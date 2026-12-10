@@ -445,8 +445,53 @@
         el('button', { type: 'button', class: 'button button-primary button-large', onclick: function (e) { copyText(mailHtml(), e.currentTarget); } }, [t('copyHtml')]),
         el('button', { type: 'button', class: 'button button-large', onclick: download }, [t('download')])
       ]),
-      el('p', { class: 'description', text: t('howTo') })
+      el('p', { class: 'description', text: t('howTo') }),
+      brevoBox()
     ]);
+  }
+
+  /* ---------- Brevo draft ---------- */
+  function brevoBox() {
+    var B = CFG.brevo;
+    if (!B) return null;
+    var box = el('div', { class: 'etcf-ml-brevo' });
+    var status = el('p', { class: 'etcf-ml-brevostatus', role: 'status', 'aria-live': 'polite', text: B.last || '' });
+    if (B.problem) {
+      box.appendChild(el('p', { class: 'etcf-ml-note' }, [B.problem + ' ', B.settings ? el('a', { href: B.settings, text: B.toSettings }) : null]));
+      return box;
+    }
+    var btn = el('button', { type: 'button', class: 'button button-large etcf-ml-brevobtn', onclick: send }, [B.label]);
+    function send() {
+      // Brevo needs its own unsubscribe placeholder, whatever is chosen for copying.
+      var mail = R.render(Object.assign({}, state, { unsubscribe: 'brevo' }), CFG);
+      var body = new URLSearchParams();
+      body.append('action', 'etcf_mailing_brevo');
+      body.append('nonce', B.nonce);
+      body.append('post_id', B.postId);
+      body.append('name', (document.getElementById('title') || {}).value || '');
+      body.append('subject', state.subject || '');
+      body.append('preheader', state.preheader || '');
+      body.append('data', serialize());
+      body.append('html', mail.html);
+      btn.disabled = true;
+      status.className = 'etcf-ml-brevostatus';
+      status.textContent = B.working;
+      fetch(B.ajax, { method: 'POST', credentials: 'same-origin', body: body }).then(function (r) {
+        return r.json().catch(function () { return { success: false, data: { message: B.failed + ' (HTTP ' + r.status + ')' } }; });
+      }).then(function (res) {
+        var ok = res && res.success;
+        status.className = 'etcf-ml-brevostatus ' + (ok ? 'is-ok' : 'is-error');
+        status.textContent = (res && res.data && res.data.message) || B.failed;
+        if (ok) { B.campaign = res.data.id; btn.textContent = res.data.label; }
+      }, function () {
+        status.className = 'etcf-ml-brevostatus is-error';
+        status.textContent = B.failed;
+      }).then(function () { btn.disabled = false; });
+    }
+    box.appendChild(btn);
+    box.appendChild(el('p', { class: 'description', text: B.hint }));
+    box.appendChild(status);
+    return box;
   }
   function download() {
     var title = (document.getElementById('title') || {}).value || 'newsletter';

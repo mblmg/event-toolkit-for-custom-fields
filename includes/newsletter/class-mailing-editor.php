@@ -19,6 +19,10 @@ class ETCF_Mailing_Editor
     const TYPE = 'etcf_mailing';
     const META = '_etcf_mailing';
     const NONCE = 'etcf_mailing_save';
+    /** Post meta with the Brevo campaign of a newsletter: ['id' => int, 'time' => int]. */
+    const BREVO_META = '_etcf_mailing_brevo';
+    /** Largest HTML accepted for Brevo (bytes). */
+    const MAX_HTML = 1048576;
 
     /** Placeholders for the unsubscribe link of common services. */
     const UNSUBSCRIBE = [
@@ -50,6 +54,7 @@ class ETCF_Mailing_Editor
         add_filter('post_row_actions', [self::class, 'row_actions'], 10, 2);
         add_action('admin_post_etcf_mailing_duplicate', [self::class, 'handle_duplicate']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue']);
+        add_action('wp_ajax_etcf_mailing_brevo', [self::class, 'handle_brevo']);
     }
 
     public static function register(): void
@@ -301,6 +306,153 @@ class ETCF_Mailing_Editor
         exit;
     }
 
+    /* ------------------------------------------------------------ Brevo draft */
+
+    /**
+     * Who may create Brevo drafts: by default editors and administrators (the draft lands in
+     * the organisation's Brevo account, even if nothing is sent). Filter etcf_mailing_brevo_cap.
+     */
+    public static function brevo_cap(): string
+    {
+        return (string) apply_filters('etcf_mailing_brevo_cap', 'edit_others_posts');
+    }
+
+    /** Why no Brevo draft can be made, or '' when it can. */
+    public static function brevo_problem(): string
+    {
+        if (etcf_brevo_api_key() === '') {
+            return __('Save a Brevo API key on the page "Newsletter" first.', 'event-toolkit-for-custom-fields');
+        }
+        if (!is_email((string) ETCF_Newsletter::get('from_email'))) {
+            return __('Enter a sender address that is verified in Brevo on the page "Newsletter" first (field "Sender address").', 'event-toolkit-for-custom-fields');
+        }
+        return '';
+    }
+
+    /** @return array{id: int, time: int}|null The Brevo campaign of a newsletter. */
+    public static function brevo_campaign(int $post_id): ?array
+    {
+        $meta = get_post_meta($post_id, self::BREVO_META, true);
+        return is_array($meta) && !empty($meta['id']) ? ['id' => (int) $meta['id'], 'time' => (int) ($meta['time'] ?? 0)] : null;
+    }
+
+    /**
+     * Creates the newsletter as campaign draft in Brevo, or updates the draft made before.
+     * A campaign that is no draft any more (sent, scheduled) or was deleted in Brevo is left
+     * alone, and a new draft is made. Nothing is ever sent.
+     *
+     * @return array{id: int, created: bool, replaced: bool}|WP_Error
+     */
+    public static function to_brevo(int $post_id, string $name, string $subject, string $preheader, string $html)
+    {
+        $problem = self::brevo_problem();
+        if ($problem !== '') {
+            return new WP_Error('etcf_mailing_brevo_setup', $problem);
+        }
+        $subject = trim($subject);
+        if ($subject === '') {
+            return new WP_Error('etcf_mailing_brevo_subject', __('Enter a subject first.', 'event-toolkit-for-custom-fields'));
+        }
+        if (trim($html) === '' || strlen($html) > self::MAX_HTML) {
+            return new WP_Error('etcf_mailing_brevo_html', __('The newsletter could not be built.', 'event-toolkit-for-custom-fields'));
+        }
+        $headers = ['api-key' => etcf_brevo_api_key()];
+        $data    = [
+            'name'        => trim($name) !== '' ? trim($name) : $subject,
+            'subject'     => $subject,
+            'sender'      => ['name' => (string) ETCF_Newsletter::get('from_name'), 'email' => (string) ETCF_Newsletter::get('from_email')],
+            'htmlContent' => $html,
+        ];
+        if (trim($preheader) !== '') {
+            $data['previewText'] = trim($preheader);
+        }
+        // The list of the weekly newsletter, if one is set (a Brevo list ID is a number).
+        $list = (string) ETCF_Newsletter::get('list_id');
+        if (ctype_digit($list) && (int) $list > 0) {
+            $data['recipients'] = ['listIds' => [(int) $list]];
+        }
+        $data = (array) apply_filters('etcf_mailing_brevo_campaign', $data, $post_id);
+
+        $old      = self::brevo_campaign($post_id);
+        $replaced = false;
+        if ($old) {
+            $current = ETCF_Newsletter::request('GET', ETCF_Newsletter::BREVO . '/emailCampaigns/' . $old['id'], $headers);
+            if (!is_wp_error($current) && ($current['status'] ?? '') === 'draft') {
+                $result = ETCF_Newsletter::request('PUT', ETCF_Newsletter::BREVO . '/emailCampaigns/' . $old['id'], $headers, $data);
+                if (is_wp_error($result)) {
+                    return $result;
+                }
+                update_post_meta($post_id, self::BREVO_META, ['id' => $old['id'], 'time' => time()]);
+                return ['id' => $old['id'], 'created' => false, 'replaced' => false];
+            }
+            // Deleted, sent or scheduled: keep it as it is and make a new draft.
+            if (is_wp_error($current) && strpos($current->get_error_message(), 'HTTP 404') !== 0) {
+                return $current;
+            }
+            $replaced = true;
+        }
+        $result = ETCF_Newsletter::request('POST', ETCF_Newsletter::BREVO . '/emailCampaigns', $headers, $data);
+        if (is_wp_error($result)) {
+            return $result;
+        }
+        if (empty($result['id'])) {
+            return new WP_Error('etcf_mailing_brevo', __('Brevo did not create the campaign.', 'event-toolkit-for-custom-fields'));
+        }
+        update_post_meta($post_id, self::BREVO_META, ['id' => (int) $result['id'], 'time' => time()]);
+        return ['id' => (int) $result['id'], 'created' => true, 'replaced' => $replaced];
+    }
+
+    /** AJAX: save the newsletter and create / update its Brevo draft. */
+    public static function handle_brevo(): void
+    {
+        check_ajax_referer('etcf_mailing_brevo', 'nonce');
+        $post_id = isset($_POST['post_id']) ? absint($_POST['post_id']) : 0;
+        $post    = get_post($post_id);
+        if (!$post || $post->post_type !== self::TYPE || !current_user_can('edit_post', $post_id) || !current_user_can(self::brevo_cap())) {
+            wp_send_json_error(['message' => __('Not allowed.', 'event-toolkit-for-custom-fields')], 403);
+        }
+        // Save the current state first, so the newsletter and the draft in Brevo match.
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- JSON, cleaned key by key in sanitize().
+        $data = isset($_POST['data']) ? json_decode(wp_unslash($_POST['data']), true) : null;
+        if (is_array($data)) {
+            update_post_meta($post_id, self::META, wp_slash((string) wp_json_encode(self::sanitize($data), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)));
+        }
+        $name   = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
+        $update = [];
+        if ($name !== '' && $name !== $post->post_title) {
+            $update['post_title'] = $name;
+        }
+        // A new newsletter is still an auto-draft, which WordPress deletes after a week.
+        if ($post->post_status === 'auto-draft') {
+            $update['post_status'] = 'draft';
+        }
+        if ($update) {
+            wp_update_post(['ID' => $post_id] + $update);
+        }
+        $result = self::to_brevo(
+            $post_id,
+            $name,
+            isset($_POST['subject']) ? sanitize_text_field(wp_unslash($_POST['subject'])) : '',
+            isset($_POST['preheader']) ? sanitize_text_field(wp_unslash($_POST['preheader'])) : '',
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- complete mail document for Brevo; only users with brevo_cap() get here, nothing is shown on the site.
+            isset($_POST['html']) ? (string) wp_unslash($_POST['html']) : ''
+        );
+        if (is_wp_error($result)) {
+            wp_send_json_error(['message' => $result->get_error_message()]);
+        }
+        if ($result['replaced']) {
+            /* translators: %d: campaign ID in Brevo */
+            $message = sprintf(__('The earlier campaign is no draft any more (sent, scheduled or deleted). New draft created in Brevo (campaign %d).', 'event-toolkit-for-custom-fields'), $result['id']);
+        } elseif ($result['created']) {
+            /* translators: %d: campaign ID in Brevo */
+            $message = sprintf(__('Draft created in Brevo (campaign %d). Check it there, choose the recipients and send it.', 'event-toolkit-for-custom-fields'), $result['id']);
+        } else {
+            /* translators: %d: campaign ID in Brevo */
+            $message = sprintf(__('Draft updated in Brevo (campaign %d).', 'event-toolkit-for-custom-fields'), $result['id']);
+        }
+        wp_send_json_success(['id' => $result['id'], 'message' => $message, 'label' => __('Update draft in Brevo', 'event-toolkit-for-custom-fields')]);
+    }
+
     /* ------------------------------------------------------------ style */
 
     /**
@@ -393,8 +545,37 @@ class ETCF_Mailing_Editor
             'events'      => self::events(),
             'unsubscribe' => self::UNSUBSCRIBE,
             'programUrl'  => ETCF_Digest::program_url(),
+            'brevo'       => self::brevo_config(),
             'i18n'        => self::strings(),
         ]);
+    }
+
+    /** Settings of the Brevo button; null hides it (no right to use it). */
+    private static function brevo_config(): ?array
+    {
+        $post = get_post();
+        if (!$post || !current_user_can(self::brevo_cap())) {
+            return null;
+        }
+        $campaign = self::brevo_campaign($post->ID);
+        $problem  = self::brevo_problem();
+        return [
+            'postId'   => $post->ID,
+            'ajax'     => admin_url('admin-ajax.php'),
+            'nonce'    => wp_create_nonce('etcf_mailing_brevo'),
+            'problem'  => $problem,
+            'settings' => $problem !== '' && current_user_can('manage_options') ? ETCF_Admin::url('newsletter') : '',
+            'campaign' => $campaign ? $campaign['id'] : 0,
+            'label'    => $campaign ? __('Update draft in Brevo', 'event-toolkit-for-custom-fields') : __('Create draft in Brevo', 'event-toolkit-for-custom-fields'),
+            'working'  => __('Sending to Brevo …', 'event-toolkit-for-custom-fields'),
+            'failed'   => __('Brevo could not be reached.', 'event-toolkit-for-custom-fields'),
+            'toSettings' => __('To the newsletter settings', 'event-toolkit-for-custom-fields'),
+            'hint'     => __('Creates a campaign draft in Brevo with subject, preview text and this newsletter (unsubscribe link of Brevo). Nothing is sent: check the draft in Brevo, choose the recipients and send it there.', 'event-toolkit-for-custom-fields'),
+            'last'     => $campaign && $campaign['time']
+                /* translators: 1: campaign ID, 2: date and time */
+                ? sprintf(__('In Brevo as campaign %1$d, last transferred %2$s.', 'event-toolkit-for-custom-fields'), $campaign['id'], wp_date(get_option('date_format') . ' ' . get_option('time_format'), $campaign['time']))
+                : '',
+        ];
     }
 
     /** All texts of the editor and the mail, translated here (the scripts have no text domain). */

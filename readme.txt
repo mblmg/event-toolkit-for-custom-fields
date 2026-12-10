@@ -5,7 +5,7 @@ Tags: events, calendar, newsletter, instagram, telegram
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.15.0
+Stable tag: 2.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,7 +47,7 @@ Once a week, a preview of what is coming up: the events of the next days, plus t
 * A ready Brevo template (YAML for the developer mode of the Brevo editor) with logo, the whole preview, a button to the programme and footer – copy or download
 * Signup mails in the same look: the confirmation mail (double opt-in) and the welcome mail as HTML for Brevo templates – preview, download, or create them in Brevo with one click
 * Optionally only in weeks in which something was added
-* Newsletter editor for everything beyond the weekly preview: put a newsletter together from blocks (header, topic with picture, event from the programme, event list, text, highlight, check list, steps, link list, notice) with a live preview for phone and desktop, in the colours, fonts and logo of the website. Copy the finished HTML into Brevo, Mailchimp, MailerLite, CleverReach or any other service, with the right unsubscribe placeholder. Saved newsletters serve as templates for the next one
+* Newsletter editor for everything beyond the weekly preview: put a newsletter together from blocks (header, topic with picture, event from the programme, event list, text, highlight, check list, steps, link list, notice) with a live preview for phone and desktop, in the colours, fonts and logo of the website. Copy the finished HTML into Brevo, Mailchimp, MailerLite, CleverReach or any other service, with the right unsubscribe placeholder. Saved newsletters serve as templates for the next one. With a Brevo API key, one click creates the newsletter as campaign draft in Brevo (and updates it later); you send it from Brevo
 
 **Mastodon and Bluesky**
 
@@ -187,6 +187,8 @@ Under Event Toolkit → Newsletter, "Signup mails" shows the confirmation mail (
 
 Under Share → Newsletters, create a new newsletter. Add blocks on the left – "Event" takes picture, title, date and link of an event from the programme, "Event list" adds the next dates – and watch the preview on the right, in the look of your website (colours and fonts as set for the story images, logo of the site). "Still empty" lists required fields that are missing. Choose your service under "Footer and unsubscribe link", then click "Copy HTML" and paste it into the HTML or code editor of your service. "Use as template for a new newsletter" in the list copies a newsletter with all blocks. Newsletters are not shown on the website.
 
+With a Brevo API key and a sender address saved on the page "Newsletter", editors and administrators also see "Create draft in Brevo": it creates a campaign draft with name, subject, preview text and the newsletter (with Brevo's unsubscribe link), for the list of the weekly newsletter if one is set. Clicking again updates the same draft. Nothing is sent: check the draft in Brevo, choose the recipients and send it there. If the campaign was sent or deleted in the meantime, a new draft is made.
+
 = How do I use the newsletter feed? =
 
 Create an RSS campaign in your newsletter service and enter the feed address shown on the page "Weekly preview". The feed has one entry per week with the whole preview as HTML, so the service sends one mail per week. In weeks without upcoming or new events the feed stays empty, and no mail is sent.
@@ -220,6 +222,8 @@ The first three only return what visitors can see on the website anyway. Posting
 * Filter `etcf_optin_mail_html` ($html, $type, $doi_link): the finished HTML of a signup mail.
 * Function `etcf_brevo_api_key()` and filter `etcf_brevo_api_key` ($key): the Brevo API key saved on the page "Newsletter", for other plugins such as a signup form with double opt-in. Empty if none is saved or the key is no Brevo API key.
 * Filter `etcf_mailing_style` ($style): colours (`colors`), fonts (`fonts`), `logo`, `notice` and `privacy` link of the newsletter editor.
+* Filter `etcf_mailing_brevo_campaign` ($data, $post_id): the campaign data sent to Brevo (`name`, `subject`, `previewText`, `sender`, `htmlContent`, `recipients`).
+* Filter `etcf_mailing_brevo_cap` ($capability): who may create Brevo drafts from the newsletter editor (default `edit_others_posts`).
 * Filter `etcf_tg_message` ($message, $selection): change the Telegram message (Telegram HTML).
 * Filter `etcf_tg_today_message` ($message, $events): change the "Today" message.
 * Filter `etcf_share_text` ($text): change the texts on the page "Share".
@@ -261,7 +265,7 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 
 **Bluesky (optional).** Only when you enter a handle and an app password and switch it on, the plugin connects to bsky.social (or the server you enter), provided by Bluesky Social PBC, at the same occasions as for Mastodon. It sends handle and app password to log in, then the post text and the story images. [Terms of Service](https://bsky.social/about/support/tos), [Privacy Policy](https://bsky.social/about/support/privacy-policy)
 
-**Brevo (optional).** Only when you choose Brevo for direct sending and enter an API key, the plugin connects to api.brevo.com, provided by Sendinblue SAS (Brevo): at the time of the weekly preview it creates and sends a campaign with the newsletter (event titles, dates, times, venues, images and links to your site) to the list you entered; "Check connection" reads the name of the list, "Send a test mail" sends one mail to the test address. "Create in Brevo" under "Signup mails" sends the two signup mails (texts, colours, logo address, sender) to Brevo as templates; no subscriber data. [Terms of Use](https://www.brevo.com/legal/termsofuse/), [Privacy Policy](https://www.brevo.com/legal/privacypolicy/)
+**Brevo (optional).** Only when you choose Brevo for direct sending and enter an API key, the plugin connects to api.brevo.com, provided by Sendinblue SAS (Brevo): at the time of the weekly preview it creates and sends a campaign with the newsletter (event titles, dates, times, venues, images and links to your site) to the list you entered; "Check connection" reads the name of the list, "Send a test mail" sends one mail to the test address. "Create in Brevo" under "Signup mails" sends the two signup mails (texts, colours, logo address, sender) to Brevo as templates; no subscriber data. "Create draft in Brevo" in the newsletter editor sends the newsletter (name, subject, preview text, HTML with the texts, images and links you entered, sender, list ID) to Brevo as campaign draft; nothing is sent to subscribers. [Terms of Use](https://www.brevo.com/legal/termsofuse/), [Privacy Policy](https://www.brevo.com/legal/privacypolicy/)
 
 **Emailit (optional).** Only when you choose Emailit for direct sending and enter an API key, the plugin connects to api.emailit.com, provided by Emailit, at the same occasions as for Brevo, with the same content. [Terms](https://emailit.com/terms/), [Privacy Policy](https://emailit.com/privacy/)
 
@@ -270,6 +274,9 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 **PayPal (donations).** The admin pages contain a donation link to PayPal (paypal.com), provided by PayPal (Europe) S.à r.l. et Cie, S.C.A. It only opens when an administrator clicks it; the plugin sends no data to PayPal and PayPal does not report back to your site. [User Agreement](https://www.paypal.com/legalhub/paypal/useragreement-full), [Privacy Statement](https://www.paypal.com/myaccount/privacy/privacyhub)
 
 == Changelog ==
+
+= 2.16.0 =
+* New: newsletter editor – "Create draft in Brevo". With the Brevo API key of the page "Newsletter", the newsletter becomes a campaign draft in Brevo (subject, preview text, sender, list of the weekly newsletter, Brevo's unsubscribe link); clicking again updates the draft. Nothing is sent. For editors and administrators.
 
 = 2.15.0 =
 * New: newsletter editor (Share → Newsletters). Put a newsletter together from blocks – header, topic with picture, event from the programme, event list, text, highlight, check list, steps, link list, notice – with a live preview in the colours, fonts and logo of the website, and copy the HTML into any newsletter service. Saved newsletters can be used as templates.

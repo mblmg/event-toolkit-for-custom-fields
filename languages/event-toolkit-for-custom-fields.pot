@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Event Toolkit for Custom Fields 2.14.0\n"
+"Project-Id-Version: Event Toolkit for Custom Fields 2.15.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/event-toolkit-for-custom-fields\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T10:46:43+00:00\n"
+"POT-Creation-Date: 2026-12-10T13:55:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: event-toolkit-for-custom-fields\n"
@@ -123,7 +123,7 @@ msgstr ""
 
 #: includes/class-admin.php:82
 #: includes/class-admin.php:749
-#: includes/newsletter/class-mailing-editor.php:489
+#: includes/newsletter/class-mailing-editor.php:670
 msgid "Choose picture"
 msgstr ""
 
@@ -142,7 +142,7 @@ msgstr ""
 
 #: includes/class-admin.php:86
 #: includes/class-admin.php:340
-#: includes/newsletter/class-mailing-editor.php:414
+#: includes/newsletter/class-mailing-editor.php:595
 msgid "Text"
 msgstr ""
 
@@ -173,7 +173,7 @@ msgid "The preview could not be rendered."
 msgstr ""
 
 #: includes/class-admin.php:106
-#: includes/newsletter/class-mailing-editor.php:518
+#: includes/newsletter/class-mailing-editor.php:699
 msgid "Settings"
 msgstr ""
 
@@ -260,7 +260,7 @@ msgid "Weekly preview"
 msgstr ""
 
 #: includes/class-admin.php:233
-#: includes/newsletter/class-mailing-editor.php:60
+#: includes/newsletter/class-mailing-editor.php:65
 msgid "Newsletter"
 msgstr ""
 
@@ -936,7 +936,7 @@ msgstr ""
 #: includes/class-admin.php:1637
 #: includes/class-admin.php:1915
 #: includes/class-admin.php:1923
-#: includes/newsletter/class-mailing-editor.php:510
+#: includes/newsletter/class-mailing-editor.php:691
 msgid "Preview"
 msgstr ""
 
@@ -977,7 +977,7 @@ msgid "Without \"text\" only the URL is returned."
 msgstr ""
 
 #: includes/class-admin.php:831
-#: includes/newsletter/class-mailing-editor.php:482
+#: includes/newsletter/class-mailing-editor.php:663
 msgid "Link"
 msgstr ""
 
@@ -1228,6 +1228,7 @@ msgstr ""
 #: includes/class-donation.php:219
 #: includes/class-donation.php:234
 #: includes/class-share.php:145
+#: includes/newsletter/class-mailing-editor.php:412
 msgid "Not allowed."
 msgstr ""
 
@@ -1467,7 +1468,7 @@ msgstr ""
 
 #: includes/class-admin.php:1566
 #: includes/class-admin.php:1879
-#: includes/newsletter/class-mailing-editor.php:502
+#: includes/newsletter/class-mailing-editor.php:683
 msgid "Delete"
 msgstr ""
 
@@ -1840,7 +1841,7 @@ msgid "Must be verified with the service."
 msgstr ""
 
 #: includes/class-admin.php:1886
-#: includes/newsletter/class-mailing-editor.php:461
+#: includes/newsletter/class-mailing-editor.php:642
 msgid "Subject"
 msgstr ""
 
@@ -1873,9 +1874,9 @@ msgid "For newsletters beyond the weekly preview: put one together from blocks (
 msgstr ""
 
 #: includes/class-admin.php:1909
-#: includes/newsletter/class-mailing-editor.php:62
-#: includes/newsletter/class-mailing-editor.php:63
-#: includes/newsletter/class-mailing-editor.php:65
+#: includes/newsletter/class-mailing-editor.php:67
+#: includes/newsletter/class-mailing-editor.php:68
+#: includes/newsletter/class-mailing-editor.php:70
 msgid "New newsletter"
 msgstr ""
 
@@ -2512,511 +2513,581 @@ msgstr ""
 msgid "Unsubscribe"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:59
-#: includes/newsletter/class-mailing-editor.php:61
+#: includes/newsletter/class-mailing-editor.php:64
 #: includes/newsletter/class-mailing-editor.php:66
-#: includes/newsletter/class-mailing-editor.php:90
-#: includes/newsletter/class-mailing-editor.php:91
+#: includes/newsletter/class-mailing-editor.php:71
+#: includes/newsletter/class-mailing-editor.php:95
+#: includes/newsletter/class-mailing-editor.php:96
 msgid "Newsletters"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:64
+#: includes/newsletter/class-mailing-editor.php:69
 msgid "Edit newsletter"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:67
+#: includes/newsletter/class-mailing-editor.php:72
 msgid "Search newsletters"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:68
+#: includes/newsletter/class-mailing-editor.php:73
 msgid "No newsletters yet."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:69
+#: includes/newsletter/class-mailing-editor.php:74
 msgid "No newsletters in the trash."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:117
+#: includes/newsletter/class-mailing-editor.php:122
 msgid "Internal name, e.g. \"Newsletter January\""
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:133
+#: includes/newsletter/class-mailing-editor.php:138
 msgid "Mark as done"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:134
+#: includes/newsletter/class-mailing-editor.php:139
 msgid "Save"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:135
+#: includes/newsletter/class-mailing-editor.php:140
 msgid "Done"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/newsletter/class-mailing-editor.php:153
+#: includes/newsletter/class-mailing-editor.php:158
 #, php-format
 msgid "You receive this e-mail because you subscribed to the newsletter of %s."
 msgstr ""
 
 #. translators: %s: month and year, e.g. "January 2027"
-#: includes/newsletter/class-mailing-editor.php:156
+#: includes/newsletter/class-mailing-editor.php:161
 #, php-format
 msgid "Newsletter · %s"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:261
+#: includes/newsletter/class-mailing-editor.php:266
 msgid "Content"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:269
+#: includes/newsletter/class-mailing-editor.php:274
 msgid "Loading the editor …"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:270
+#: includes/newsletter/class-mailing-editor.php:275
 msgid "The newsletter editor needs JavaScript."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:277
+#: includes/newsletter/class-mailing-editor.php:282
 msgid "Use as template for a new newsletter"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:288
+#: includes/newsletter/class-mailing-editor.php:293
 msgid "Newsletter not found."
 msgstr ""
 
 #. translators: %s: name of the copied newsletter
-#: includes/newsletter/class-mailing-editor.php:294
+#: includes/newsletter/class-mailing-editor.php:299
 #, php-format
 msgid "%s (copy)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:406
-msgid "Header"
+#: includes/newsletter/class-mailing-editor.php:324
+msgid "Save a Brevo API key on the page \"Newsletter\" first."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:407
-msgid "Issue line and headline at the top"
+#: includes/newsletter/class-mailing-editor.php:327
+msgid "Enter a sender address that is verified in Brevo on the page \"Newsletter\" first (field \"Sender address\")."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:408
-msgid "Topic with picture"
+#: includes/newsletter/class-mailing-editor.php:354
+msgid "Enter a subject first."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:409
-msgid "Picture, title, text and button"
+#: includes/newsletter/class-mailing-editor.php:357
+msgid "The newsletter could not be built."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:410
-msgid "Event"
+#: includes/newsletter/class-mailing-editor.php:399
+#: includes/newsletter/class-newsletter.php:506
+msgid "Brevo did not create the campaign."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:411
-msgid "One event from the programme, with picture and date"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:412
-msgid "Event list"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:413
-msgid "Several dates, each with a link"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:415
-msgid "Free text, optionally with a button"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:416
-msgid "Highlight"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:417
-msgid "A word, number or quote large in the middle"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:418
-msgid "Check list"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:419
-msgid "Short points with check marks"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:420
-#: includes/newsletter/class-mailing-editor.php:449
-msgid "Steps"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:421
-msgid "Numbered instructions"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:422
-msgid "Link list"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:423
-msgid "Rows with an arrow"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:424
-#: includes/newsletter/class-mailing-editor.php:452
-msgid "Notice"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:425
-msgid "Tinted box with a side line"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:427
-msgid "Line above the headline"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:428
-msgid "Small line above the title (optional)"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:429
-msgid "e.g. New in the programme"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:430
-msgid "Headline"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:431
-msgid "Headline (optional)"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:432
-msgid "Introduction (optional)"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:433
-msgid "Title"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:434
-msgid "Text (optional)"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:435
-msgid "Picture (optional)"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:436
-msgid "Button text (optional)"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:437
-msgid "e.g. Read more"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:438
-msgid "Button link"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:439
-msgid "Date, time, place"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:440
-msgid "Take from the programme"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:441
-msgid "More information"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:442
-msgid "— choose an event —"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:443
-msgid "No upcoming events found."
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:444
-msgid "Add the next events"
-msgstr ""
-
+#. translators: %d: campaign ID in Brevo
 #: includes/newsletter/class-mailing-editor.php:445
-msgid "Large text"
+#, php-format
+msgid "The earlier campaign is no draft any more (sent, scheduled or deleted). New draft created in Brevo (campaign %d)."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:446
-msgid "Small line above (optional)"
-msgstr ""
-
-#: includes/newsletter/class-mailing-editor.php:447
-msgid "Line below (optional)"
-msgstr ""
-
+#. translators: %d: campaign ID in Brevo
 #: includes/newsletter/class-mailing-editor.php:448
-msgid "Points"
+#, php-format
+msgid "Draft created in Brevo (campaign %d). Check it there, choose the recipients and send it."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:450
-msgid "Links"
-msgstr ""
-
+#. translators: %d: campaign ID in Brevo
 #: includes/newsletter/class-mailing-editor.php:451
-msgid "Dates"
+#, php-format
+msgid "Draft updated in Brevo (campaign %d)."
 msgstr ""
 
 #: includes/newsletter/class-mailing-editor.php:453
+#: includes/newsletter/class-mailing-editor.php:569
+msgid "Update draft in Brevo"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:569
+msgid "Create draft in Brevo"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:570
+msgid "Sending to Brevo …"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:571
+msgid "Brevo could not be reached."
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:572
+msgid "To the newsletter settings"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:573
+msgid "Creates a campaign draft in Brevo with subject, preview text and this newsletter (unsubscribe link of Brevo). Nothing is sent: check the draft in Brevo, choose the recipients and send it there."
+msgstr ""
+
+#. translators: 1: campaign ID, 2: date and time
+#: includes/newsletter/class-mailing-editor.php:576
+#, php-format
+msgid "In Brevo as campaign %1$d, last transferred %2$s."
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:587
+msgid "Header"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:588
+msgid "Issue line and headline at the top"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:589
+msgid "Topic with picture"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:590
+msgid "Picture, title, text and button"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:591
+msgid "Event"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:592
+msgid "One event from the programme, with picture and date"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:593
+msgid "Event list"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:594
+msgid "Several dates, each with a link"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:596
+msgid "Free text, optionally with a button"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:597
+msgid "Highlight"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:598
+msgid "A word, number or quote large in the middle"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:599
+msgid "Check list"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:600
+msgid "Short points with check marks"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:601
+#: includes/newsletter/class-mailing-editor.php:630
+msgid "Steps"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:602
+msgid "Numbered instructions"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:603
+msgid "Link list"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:604
+msgid "Rows with an arrow"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:605
+#: includes/newsletter/class-mailing-editor.php:633
+msgid "Notice"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:606
+msgid "Tinted box with a side line"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:608
+msgid "Line above the headline"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:609
+msgid "Small line above the title (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:610
+msgid "e.g. New in the programme"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:611
+msgid "Headline"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:612
+msgid "Headline (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:613
+msgid "Introduction (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:614
+msgid "Title"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:615
+msgid "Text (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:616
+msgid "Picture (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:617
+msgid "Button text (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:618
+msgid "e.g. Read more"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:619
+msgid "Button link"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:620
+msgid "Date, time, place"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:621
+msgid "Take from the programme"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:622
+msgid "More information"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:623
+msgid "— choose an event —"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:624
+msgid "No upcoming events found."
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:625
+msgid "Add the next events"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:626
+msgid "Large text"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:627
+msgid "Small line above (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:628
+msgid "Line below (optional)"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:629
+msgid "Points"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:631
+msgid "Links"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:632
+msgid "Dates"
+msgstr ""
+
+#: includes/newsletter/class-mailing-editor.php:634
 msgid "Link text"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:454
+#: includes/newsletter/class-mailing-editor.php:635
 msgid "Date line (optional)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:455
+#: includes/newsletter/class-mailing-editor.php:636
 msgid "Address"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:456
+#: includes/newsletter/class-mailing-editor.php:637
 msgid "Row"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:457
+#: includes/newsletter/class-mailing-editor.php:638
 msgid "+ Row"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:458
+#: includes/newsletter/class-mailing-editor.php:639
 msgid "+ Link"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:459
+#: includes/newsletter/class-mailing-editor.php:640
 msgid "Remove row"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:462
+#: includes/newsletter/class-mailing-editor.php:643
 msgid "Subject line of the e-mail"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:463
+#: includes/newsletter/class-mailing-editor.php:644
 msgid "Preview text"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:464
+#: includes/newsletter/class-mailing-editor.php:645
 msgid "Short sentence that mail programs show next to the subject"
 msgstr ""
 
 #. translators: %d: number of characters
-#: includes/newsletter/class-mailing-editor.php:466
+#: includes/newsletter/class-mailing-editor.php:647
 #, php-format
 msgid "%d characters"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:467
+#: includes/newsletter/class-mailing-editor.php:648
 msgid "often cut off"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:468
-#: includes/newsletter/class-mailing-editor.php:500
+#: includes/newsletter/class-mailing-editor.php:649
+#: includes/newsletter/class-mailing-editor.php:681
 msgid "Copy"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:469
+#: includes/newsletter/class-mailing-editor.php:650
 msgid "Copied ✓"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:470
+#: includes/newsletter/class-mailing-editor.php:651
 msgid "Please copy:"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:471
+#: includes/newsletter/class-mailing-editor.php:652
 msgid "Footer and unsubscribe link"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:472
+#: includes/newsletter/class-mailing-editor.php:653
 msgid "Note in the footer"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:473
+#: includes/newsletter/class-mailing-editor.php:654
 msgid "Unsubscribe link for"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:474
+#: includes/newsletter/class-mailing-editor.php:655
 msgid "Other service: enter its placeholder"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:475
+#: includes/newsletter/class-mailing-editor.php:656
 msgid "Unsubscribe placeholder of the service"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:476
+#: includes/newsletter/class-mailing-editor.php:657
 msgid "e.g. {unsubscribe_link}"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:478
+#: includes/newsletter/class-mailing-editor.php:659
 msgid "Bold (Ctrl+B)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:479
+#: includes/newsletter/class-mailing-editor.php:660
 msgctxt "button for bold text"
 msgid "B"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:480
+#: includes/newsletter/class-mailing-editor.php:661
 msgid "Italic (Ctrl+I)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:481
+#: includes/newsletter/class-mailing-editor.php:662
 msgctxt "button for italic text"
 msgid "I"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:483
+#: includes/newsletter/class-mailing-editor.php:664
 msgid "Link the selected text (Ctrl+K)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:484
+#: includes/newsletter/class-mailing-editor.php:665
 msgid "Remove link"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:485
+#: includes/newsletter/class-mailing-editor.php:666
 msgid "Remove link (Ctrl+Shift+K)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:486
+#: includes/newsletter/class-mailing-editor.php:667
 msgid "Please select the text to be linked first."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:487
+#: includes/newsletter/class-mailing-editor.php:668
 msgid "Link address:"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:490
+#: includes/newsletter/class-mailing-editor.php:671
 msgid "Change picture"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:491
+#: includes/newsletter/class-mailing-editor.php:672
 msgid "Remove picture"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:492
+#: includes/newsletter/class-mailing-editor.php:673
 msgid "Picture for the newsletter"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:493
+#: includes/newsletter/class-mailing-editor.php:674
 msgid "Use"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:494
+#: includes/newsletter/class-mailing-editor.php:675
 msgid "Alternative text"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:495
+#: includes/newsletter/class-mailing-editor.php:676
 msgid "What does the picture show?"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:496
+#: includes/newsletter/class-mailing-editor.php:677
 msgid "Many mail programs do not show WebP or AVIF. Please choose a JPG or PNG."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:498
+#: includes/newsletter/class-mailing-editor.php:679
 msgid "Move up (Alt+↑)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:499
+#: includes/newsletter/class-mailing-editor.php:680
 msgid "Move down (Alt+↓)"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:501
+#: includes/newsletter/class-mailing-editor.php:682
 msgid "Duplicate block"
 msgstr ""
 
 #. translators: %s: name of the block
-#: includes/newsletter/class-mailing-editor.php:504
+#: includes/newsletter/class-mailing-editor.php:685
 #, php-format
 msgid "Delete the block \"%s\"?"
 msgstr ""
 
 #. translators: 1: number, 2: name of the block
-#: includes/newsletter/class-mailing-editor.php:506
+#: includes/newsletter/class-mailing-editor.php:687
 #, php-format
 msgid "Block %1$d: %2$s"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:507
+#: includes/newsletter/class-mailing-editor.php:688
 msgid "Add block"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:508
+#: includes/newsletter/class-mailing-editor.php:689
 msgid "Keyboard: Ctrl+B bold · Ctrl+I italic · Ctrl+K link · Alt+↑/↓ moves a block or list row"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:511
+#: includes/newsletter/class-mailing-editor.php:692
 msgid "Preview of the newsletter"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:512
+#: includes/newsletter/class-mailing-editor.php:693
 msgid "Phone"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:513
+#: includes/newsletter/class-mailing-editor.php:694
 msgid "Desktop"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:514
+#: includes/newsletter/class-mailing-editor.php:695
 msgid "Still empty:"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:515
+#: includes/newsletter/class-mailing-editor.php:696
 msgid "Copy HTML"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:516
+#: includes/newsletter/class-mailing-editor.php:697
 msgid "As file"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:517
+#: includes/newsletter/class-mailing-editor.php:698
 msgid "In Brevo: create a campaign → design → \"Paste your code\" (or the HTML editor of a template) → select everything (Ctrl+A) and paste the copied HTML (Ctrl+V). Enter subject and preview text in the campaign. Other services work the same way with their HTML or code editor."
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:520
+#: includes/newsletter/class-mailing-editor.php:701
 msgid "No more e-mails?"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:521
+#: includes/newsletter/class-mailing-editor.php:702
 msgid "Unsubscribe here"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:522
+#: includes/newsletter/class-mailing-editor.php:703
 msgid "Privacy policy"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:525
+#: includes/newsletter/class-mailing-editor.php:706
 msgid "Settings: subject"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:526
+#: includes/newsletter/class-mailing-editor.php:707
 msgid "Settings: unsubscribe placeholder"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:527
+#: includes/newsletter/class-mailing-editor.php:708
 msgid "button text"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:528
+#: includes/newsletter/class-mailing-editor.php:709
 msgid "button link"
 msgstr ""
 
-#: includes/newsletter/class-mailing-editor.php:529
+#: includes/newsletter/class-mailing-editor.php:710
 msgid "list rows"
 msgstr ""
 
 #. translators: %d: number of the row
-#: includes/newsletter/class-mailing-editor.php:531
+#: includes/newsletter/class-mailing-editor.php:712
 #, php-format
 msgid "link text %d"
 msgstr ""
 
 #. translators: %d: number of the row
-#: includes/newsletter/class-mailing-editor.php:533
+#: includes/newsletter/class-mailing-editor.php:714
 #, php-format
 msgid "address of link %d"
 msgstr ""
@@ -3060,10 +3131,6 @@ msgstr ""
 #: includes/social/class-social.php:395
 #, php-format
 msgid "HTTP %1$d %2$s"
-msgstr ""
-
-#: includes/newsletter/class-newsletter.php:506
-msgid "Brevo did not create the campaign."
 msgstr ""
 
 #: includes/newsletter/class-newsletter.php:528

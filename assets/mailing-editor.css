@@ -71,3 +71,9 @@
 .etcf-ml-eventpick select { max-width: 100%; flex: 1; min-width: 220px; }
 .etcf-ml-linkitem.has-meta { grid-template-columns: 1.3fr 1fr 1fr; }
 .etcf-ml-note { margin: 0; color: #646970; }
+.etcf-ml-brevo { display: grid; gap: 8px; border-top: 1px solid #dcdcde; padding-top: 10px; }
+.etcf-ml-brevobtn { justify-self: start; }
+.etcf-ml-brevostatus { margin: 0; }
+.etcf-ml-brevostatus:empty { display: none; }
+.etcf-ml-brevostatus.is-ok { color: #007017; font-weight: 600; }
+.etcf-ml-brevostatus.is-error { color: #b32d2e; font-weight: 600; }
