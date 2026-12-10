@@ -8,11 +8,14 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 ## Status
 
-- Current version: **2.16.0** (on GitHub; not yet submitted to WordPress.org).
+- Current version: **2.16.1** (on GitHub; not yet submitted to WordPress.org).
 - Development happens on `main`: one fully featured plugin, no long-lived feature branches or separate editions (decision 2026-12-03).
 - Releases: see [README.md](README.md#releasing). Deployment to WordPress.org runs from the Release workflow once the plugin is approved.
 
 ## Shipped
+
+**2.16.1**
+- Brevo shows three kinds of keys (user, 2026-12-10): SMTP key (`xsmtpsib-`), API key (`xkeysib-`) and MCP server API key (a tick box when generating an API key; format not documented by Brevo). Only the API key works for the v3 API. The field description and the guide say so, with the path in Brevo; the refusal message for keys without `xkeysib-` names the MCP key. No detection of MCP keys (format unknown) – everything that does not start with `xkeysib-` is refused as before.
 
 **2.16.0**
 - Newsletter editor → Brevo campaign draft (request 2026-12-10). Button "Create draft in Brevo" / "Update draft in Brevo" in the preview panel; AJAX `etcf_mailing_brevo` (nonce, `edit_post` + `etcf_mailing_brevo_cap`, default `edit_others_posts`). The request also saves the newsletter (JSON through `sanitize()`, title, auto-draft → draft), so post and draft match.

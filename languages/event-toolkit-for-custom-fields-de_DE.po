@@ -712,7 +712,7 @@ msgstr "Adresse zum Abonnieren des Kalenders"
 #: includes/class-admin.php:1007
 #: includes/class-admin.php:1402
 #: includes/class-admin.php:1597
-#: includes/class-admin.php:1890
+#: includes/class-admin.php:1891
 msgid "Save settings"
 msgstr "Einstellungen speichern"
 
@@ -751,8 +751,8 @@ msgstr "Wert"
 #: includes/class-admin.php:1103
 #: includes/class-admin.php:1256
 #: includes/class-admin.php:1637
-#: includes/class-admin.php:1915
-#: includes/class-admin.php:1923
+#: includes/class-admin.php:1916
+#: includes/class-admin.php:1924
 #: includes/newsletter/class-mailing-editor.php:691
 msgid "Preview"
 msgstr "Vorschau"
@@ -821,7 +821,7 @@ msgstr "Trag diese Adresse in einer RSS-Kampagne deines Newsletter-Dienstes ein 
 #: includes/class-admin.php:901
 #: includes/class-admin.php:1108
 #: includes/class-admin.php:1640
-#: includes/class-admin.php:1918
+#: includes/class-admin.php:1919
 #: includes/class-share-kit.php:74
 msgid "Right now there would be nothing in it: no events in the coming days and nothing new."
 msgstr "Im Moment stünde nichts darin: keine Termine in den nächsten Tagen und nichts Neues."
@@ -995,11 +995,11 @@ msgstr "Diese Vorschau jetzt in den Chat posten"
 #: includes/class-admin.php:1536
 #: includes/class-admin.php:1665
 #: includes/class-admin.php:1688
-#: includes/class-admin.php:1991
-#: includes/class-admin.php:2006
-#: includes/class-admin.php:2025
-#: includes/class-admin.php:2038
-#: includes/class-admin.php:2050
+#: includes/class-admin.php:1992
+#: includes/class-admin.php:2007
+#: includes/class-admin.php:2026
+#: includes/class-admin.php:2039
+#: includes/class-admin.php:2051
 #: includes/class-donation.php:219
 #: includes/class-donation.php:234
 #: includes/class-share.php:145
@@ -1109,7 +1109,7 @@ msgstr "Damit Follower denselben Termin nicht zu oft sehen: Am Tag der Wochenüb
 
 #: includes/class-admin.php:1410
 #: includes/class-admin.php:1604
-#: includes/class-admin.php:1895
+#: includes/class-admin.php:1896
 msgid "Check connection"
 msgstr "Verbindung prüfen"
 
@@ -1128,7 +1128,7 @@ msgstr "Instagram verbinden"
 
 #: includes/class-admin.php:1434
 #: includes/class-admin.php:1621
-#: includes/class-admin.php:1929
+#: includes/class-admin.php:1930
 msgid "Recent activity"
 msgstr "Letzte Aktivitäten"
 
@@ -1310,10 +1310,6 @@ msgstr "Brevo-Hilfe: RSS-Kampagne"
 msgid "Brevo, sent directly"
 msgstr "Brevo, direkt verschickt"
 
-#: includes/class-admin.php:1793
-msgid "In Brevo, create an API key (account menu, \"SMTP & API\", tab \"API keys\")."
-msgstr "In Brevo einen API-Schlüssel anlegen (Kontomenü, „SMTP & API“, Reiter „API-Schlüssel“)."
-
 #: includes/class-admin.php:1794
 msgid "Note the ID of the contact list (Contacts, Lists)."
 msgstr "Die ID der Kontaktliste notieren (Kontakte, Listen)."
@@ -1426,62 +1422,62 @@ msgstr "Auswählen …"
 msgid "API key"
 msgstr "API-Schlüssel"
 
-#: includes/class-admin.php:1883
+#: includes/class-admin.php:1884
 msgid "List or audience"
 msgstr "Liste oder Audience"
 
-#: includes/class-admin.php:1883
+#: includes/class-admin.php:1884
 msgid "Brevo: number of the contact list, e.g. <code>3</code>. Emailit: audience ID, e.g. <code>aud_…</code>."
 msgstr "Brevo: Nummer der Kontaktliste, z. B. <code>3</code>. Emailit: Audience-ID, z. B. <code>aud_…</code>."
 
-#: includes/class-admin.php:1884
+#: includes/class-admin.php:1885
 msgid "Sender name"
 msgstr "Absendername"
 
-#: includes/class-admin.php:1885
+#: includes/class-admin.php:1886
 msgid "Sender address"
 msgstr "Absenderadresse"
 
-#: includes/class-admin.php:1885
+#: includes/class-admin.php:1886
 msgid "Must be verified with the service."
 msgstr "Muss beim Dienst bestätigt sein."
 
-#: includes/class-admin.php:1886
+#: includes/class-admin.php:1887
 #: includes/newsletter/class-mailing-editor.php:642
 msgid "Subject"
 msgstr "Betreff"
 
-#: includes/class-admin.php:1886
+#: includes/class-admin.php:1887
 msgid "Empty = \"Weekly preview\" with the date."
 msgstr "Leer = „Wochenvorschau“ mit Datum."
 
 #: includes/class-admin.php:1865
-#: includes/class-admin.php:1887
+#: includes/class-admin.php:1888
 msgid "Footer"
 msgstr "Fußzeile"
 
-#: includes/class-admin.php:1887
+#: includes/class-admin.php:1888
 msgid "Name and postal address of the sender (legal notice). The unsubscribe link is added automatically."
 msgstr "Name und Postanschrift des Absenders (Impressum). Der Abmeldelink kommt automatisch dazu."
 
-#: includes/class-admin.php:1888
+#: includes/class-admin.php:1889
 msgid "Test address"
 msgstr "Testadresse"
 
-#: includes/class-admin.php:1895
+#: includes/class-admin.php:1896
 msgid "Send a test mail"
 msgstr "Testmail schicken"
 
-#: includes/class-admin.php:1901
+#: includes/class-admin.php:1902
 msgid "The test mail goes only to the test address, not to the list."
 msgstr "Die Testmail geht nur an die Testadresse, nicht an die Liste."
 
-#: includes/class-admin.php:2056
+#: includes/class-admin.php:2057
 msgid "Nothing to send: no events in the coming days and nothing new."
 msgstr "Nichts zu verschicken: keine Termine in den nächsten Tagen und nichts Neues."
 
 #. translators: %s: e-mail address
-#: includes/class-admin.php:2061
+#: includes/class-admin.php:2062
 #, php-format
 msgid "Test mail sent to %s."
 msgstr "Testmail an %s geschickt."
@@ -2495,10 +2491,6 @@ msgstr "Der Schlüssel wurde nicht gespeichert."
 msgid "This is a Brevo SMTP key. Sending needs an API key: in Brevo, \"SMTP & API\", tab \"API keys\" (starts with xkeysib-)."
 msgstr "Das ist ein SMTP-Schlüssel von Brevo. Zum Versand braucht es einen API-Schlüssel: in Brevo unter „SMTP & API“, Reiter „API-Schlüssel“ (beginnt mit xkeysib-)."
 
-#: includes/newsletter/class-newsletter.php:96
-msgid "This is no Brevo API key (they start with xkeysib-). Perhaps the browser filled in a saved password."
-msgstr "Das ist kein API-Schlüssel von Brevo (die beginnen mit xkeysib-). Vermutlich hat der Browser ein gespeichertes Passwort eingetragen."
-
 #: includes/class-admin.php:298
 msgid "Dates field for several dates (optional)"
 msgstr "Terminfeld für mehrere Termine (optional)"
@@ -2538,88 +2530,88 @@ msgstr "Anmeldemails abrufen"
 msgid "Returns the double opt-in mail and the welcome mail for newsletter subscribers in the look of the weekly preview: subject, preheader and HTML for Brevo templates. The confirmation link is {{ params.DOIurl }} (\"api\", signup through the Brevo interface) or {{ doubleoptin }} (\"form\", Brevo signup form); the welcome mail contains {{ unsubscribe }}."
 msgstr "Gibt die Bestätigungsmail (Double-Opt-in) und die Willkommensmail für Newsletter-Abonnenten im Stil der Wochenvorschau zurück: Betreff, Vorschautext und HTML für Brevo-Vorlagen. Der Bestätigungslink ist {{ params.DOIurl }} (\"api\", Anmeldung über die Brevo-Schnittstelle) oder {{ doubleoptin }} (\"form\", Brevo-Anmeldeformular); die Willkommensmail enthält {{ unsubscribe }}."
 
-#: includes/class-admin.php:1881
+#: includes/class-admin.php:1882
 msgid "A Brevo key is also used by the newsletter signup (Brevo double opt-in) and for the signup mails below, even when sending is off. The RSS campaign does not need it."
 msgstr "Ein Brevo-Schlüssel wird auch von der Newsletter-Anmeldung (Brevo Double-Opt-in) und für die Anmeldemails weiter unten genutzt, auch wenn der Versand aus ist. Die RSS-Kampagne braucht ihn nicht."
 
-#: includes/class-admin.php:1943
+#: includes/class-admin.php:1944
 msgid "Signup mails"
 msgstr "Anmeldemails"
 
-#: includes/class-admin.php:1945
+#: includes/class-admin.php:1946
 msgid "The confirmation mail (double opt-in) and the welcome mail for new subscribers, in the look of the weekly preview: logo or name, colours, fonts and footer. As HTML for templates in Brevo. The confirmation mail links to <code>{{ params.DOIurl }}</code> (signup through the Brevo interface) or to <code>{{ doubleoptin }}</code> (Brevo signup form); the welcome mail has the unsubscribe link <code>{{ unsubscribe }}</code>."
 msgstr "Die Bestätigungsmail (Double-Opt-in) und die Willkommensmail für neue Abonnenten, im Stil der Wochenvorschau: Logo oder Name, Farben, Schriften und Fußzeile. Als HTML für Vorlagen in Brevo. Die Bestätigungsmail verlinkt auf <code>{{ params.DOIurl }}</code> (Anmeldung über die Brevo-Schnittstelle) oder auf <code>{{ doubleoptin }}</code> (Brevo-Anmeldeformular); die Willkommensmail hat den Abmeldelink <code>{{ unsubscribe }}</code>."
 
-#: includes/class-admin.php:1946
+#: includes/class-admin.php:1947
 msgid "Confirmation mail"
 msgstr "Bestätigungsmail"
 
-#: includes/class-admin.php:1946
+#: includes/class-admin.php:1947
 msgid "Welcome mail"
 msgstr "Willkommensmail"
 
-#: includes/class-admin.php:1950
+#: includes/class-admin.php:1951
 msgid "Subject:"
 msgstr "Betreff:"
 
-#: includes/class-admin.php:1950
+#: includes/class-admin.php:1951
 msgid "Preheader:"
 msgstr "Vorschautext:"
 
-#: includes/class-admin.php:1954
+#: includes/class-admin.php:1955
 msgid "Download (Brevo interface)"
 msgstr "Herunterladen (Brevo-Schnittstelle)"
 
-#: includes/class-admin.php:1955
+#: includes/class-admin.php:1956
 msgid "Download (Brevo form)"
 msgstr "Herunterladen (Brevo-Formular)"
 
-#: includes/class-admin.php:1957
+#: includes/class-admin.php:1958
 msgid "Download as HTML"
 msgstr "Als HTML herunterladen"
 
-#: includes/class-admin.php:1968
+#: includes/class-admin.php:1969
 msgid "Confirmation link"
 msgstr "Bestätigungslink"
 
-#: includes/class-admin.php:1968
+#: includes/class-admin.php:1969
 msgid "Signup through the Brevo interface ({{ params.DOIurl }})"
 msgstr "Anmeldung über die Brevo-Schnittstelle ({{ params.DOIurl }})"
 
-#: includes/class-admin.php:1968
+#: includes/class-admin.php:1969
 msgid "Brevo signup form ({{ doubleoptin }})"
 msgstr "Brevo-Anmeldeformular ({{ doubleoptin }})"
 
-#: includes/class-admin.php:1969
+#: includes/class-admin.php:1970
 msgid "Update in Brevo"
 msgstr "In Brevo aktualisieren"
 
-#: includes/class-admin.php:1969
+#: includes/class-admin.php:1970
 msgid "Create in Brevo"
 msgstr "In Brevo anlegen"
 
 #. translators: %s: list like "Confirmation mail: 12, Welcome mail: 13"
-#: includes/class-admin.php:1977
+#: includes/class-admin.php:1978
 #, php-format
 msgid "Template IDs in Brevo: %s. Use the ID of the confirmation mail in the signup form, the welcome mail in a Brevo automation."
 msgstr "Vorlagen-IDs in Brevo: %s. Die ID der Bestätigungsmail gehört ins Anmeldeformular, die Willkommensmail in eine Brevo-Automation."
 
-#: includes/class-admin.php:1979
+#: includes/class-admin.php:1980
 msgid "Creates both mails as templates in Brevo, with the sender of the settings above. Clicking again later updates them."
 msgstr "Legt beide Mails als Vorlagen in Brevo an, mit dem Absender aus den Einstellungen oben. Ein späterer Klick aktualisiert sie."
 
-#: includes/class-admin.php:1982
+#: includes/class-admin.php:1983
 msgid "With a saved Brevo API key, the plugin can also create both templates in Brevo for you."
 msgstr "Mit einem gespeicherten Brevo-API-Schlüssel legt das Plugin beide Vorlagen auch direkt in Brevo an."
 
 #. translators: %s: error message
-#: includes/class-admin.php:2013
+#: includes/class-admin.php:2014
 #, php-format
 msgid "Brevo – templates not saved: %s"
 msgstr "Brevo – Vorlagen nicht gespeichert: %s"
 
 #. translators: 1: ID of the confirmation template, 2: ID of the welcome template
-#: includes/class-admin.php:2015
+#: includes/class-admin.php:2016
 #, php-format
 msgid "Brevo – templates saved: confirmation mail %1$d, welcome mail %2$d."
 msgstr "Brevo – Vorlagen gespeichert: Bestätigungsmail %1$d, Willkommensmail %2$d."
@@ -2704,22 +2696,22 @@ msgstr "Newsletter: Willkommen (%s)"
 msgid "Brevo did not create the template."
 msgstr "Brevo hat die Vorlage nicht angelegt."
 
-#: includes/class-admin.php:1907
+#: includes/class-admin.php:1908
 msgid "Newsletter editor"
 msgstr "Newsletter-Editor"
 
-#: includes/class-admin.php:1908
+#: includes/class-admin.php:1909
 msgid "For newsletters beyond the weekly preview: put one together from blocks (topic, event, text, lists) in the look of the website and copy the HTML into your newsletter service."
 msgstr "Für Newsletter neben der Wochenvorschau: aus Bausteinen (Thema, Veranstaltung, Text, Listen) im Stil der Website zusammenstellen und das HTML in deinen Newsletter-Dienst kopieren."
 
-#: includes/class-admin.php:1909
+#: includes/class-admin.php:1910
 #: includes/newsletter/class-mailing-editor.php:67
 #: includes/newsletter/class-mailing-editor.php:68
 #: includes/newsletter/class-mailing-editor.php:70
 msgid "New newsletter"
 msgstr "Neuer Newsletter"
 
-#: includes/class-admin.php:1909
+#: includes/class-admin.php:1910
 msgid "All newsletters"
 msgstr "Alle Newsletter"
 
@@ -3296,3 +3288,15 @@ msgstr "Legt in Brevo einen Kampagnen-Entwurf mit Betreff, Vorschautext und dies
 #, php-format
 msgid "In Brevo as campaign %1$d, last transferred %2$s."
 msgstr "In Brevo als Kampagne %1$d, zuletzt übertragen am %2$s."
+
+#: includes/class-admin.php:1793
+msgid "In Brevo, create an API key: account menu, \"SMTP & API\", tab \"API keys\", \"Generate a new API key\". Leave \"MCP server API key\" unticked. The key starts with xkeysib-. SMTP keys and MCP server keys do not work here."
+msgstr "In Brevo einen API-Schlüssel erstellen: Kontomenü, „SMTP & API“, Reiter „API-Schlüssel“, „Neuen API-Schlüssel generieren“. „MCP-Server-API-Schlüssel“ dabei nicht anhaken. Der Schlüssel beginnt mit xkeysib-. SMTP-Schlüssel und MCP-Server-Schlüssel funktionieren hier nicht."
+
+#: includes/class-admin.php:1881
+msgid "<strong>Brevo:</strong> the normal API key, starting with <code>xkeysib-</code> (account menu, \"SMTP & API\", tab \"API keys\", \"Generate a new API key\", with \"MCP server API key\" unticked). Not the SMTP key (<code>xsmtpsib-</code>) and not an MCP server key. <strong>Emailit:</strong> an API key with full access."
+msgstr "<strong>Brevo:</strong> der normale API-Schlüssel, er beginnt mit <code>xkeysib-</code> (Kontomenü, „SMTP & API“, Reiter „API-Schlüssel“, „Neuen API-Schlüssel generieren“, „MCP-Server-API-Schlüssel“ nicht angehakt). Nicht der SMTP-Schlüssel (<code>xsmtpsib-</code>) und kein MCP-Server-Schlüssel. <strong>Emailit:</strong> ein API-Schlüssel mit vollem Zugriff."
+
+#: includes/newsletter/class-newsletter.php:96
+msgid "This is no Brevo API key (they start with xkeysib-). An MCP server key does not work here either: create a key in Brevo under \"SMTP & API\", tab \"API keys\", with \"MCP server API key\" unticked. Or the browser filled in a saved password."
+msgstr "Das ist kein Brevo-API-Schlüssel (diese beginnen mit xkeysib-). Ein MCP-Server-Schlüssel funktioniert hier auch nicht: In Brevo unter „SMTP & API“, Reiter „API-Schlüssel“, einen Schlüssel erstellen und „MCP-Server-API-Schlüssel“ nicht anhaken. Oder der Browser hat ein gespeichertes Passwort eingetragen."

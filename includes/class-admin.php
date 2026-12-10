@@ -1790,7 +1790,7 @@ class ETCF_Admin
             'brevo-api' => [
                 __('Brevo, sent directly', 'event-toolkit-for-custom-fields'),
                 [
-                    __('In Brevo, create an API key (account menu, "SMTP & API", tab "API keys").', 'event-toolkit-for-custom-fields'),
+                    __('In Brevo, create an API key: account menu, "SMTP & API", tab "API keys", "Generate a new API key". Leave "MCP server API key" unticked. The key starts with xkeysib-. SMTP keys and MCP server keys do not work here.', 'event-toolkit-for-custom-fields'),
                     __('Note the ID of the contact list (Contacts, Lists).', 'event-toolkit-for-custom-fields'),
                     __('Use a sender address that is verified in Brevo (Senders, domains).', 'event-toolkit-for-custom-fields'),
                     __('If the check answers "unrecognised IP address": in Brevo, allow the address of your web server under Security, "Authorised IPs", or switch the IP blocking off there.', 'event-toolkit-for-custom-fields'),
@@ -1878,6 +1878,7 @@ class ETCF_Admin
         if ($s['api_key'] !== '') {
             echo ' <label><input type="checkbox" name="' . esc_attr($field('delete_api_key')) . '" value="1"> ' . esc_html__('Delete', 'event-toolkit-for-custom-fields') . '</label>';
         }
+        echo '<p class="description">' . wp_kses(__('<strong>Brevo:</strong> the normal API key, starting with <code>xkeysib-</code> (account menu, "SMTP & API", tab "API keys", "Generate a new API key", with "MCP server API key" unticked). Not the SMTP key (<code>xsmtpsib-</code>) and not an MCP server key. <strong>Emailit:</strong> an API key with full access.', 'event-toolkit-for-custom-fields'), ['strong' => [], 'code' => []]) . '</p>';
         echo '<p class="description">' . esc_html__('A Brevo key is also used by the newsletter signup (Brevo double opt-in) and for the signup mails below, even when sending is off. The RSS campaign does not need it.', 'event-toolkit-for-custom-fields') . '</p>';
         echo '</td></tr>';
         echo '<tr><th scope="row"><label for="etcf-nl-list">' . esc_html__('List or audience', 'event-toolkit-for-custom-fields') . '</label></th><td><input type="text" class="regular-text" id="etcf-nl-list" name="' . esc_attr($field('list_id')) . '" value="' . esc_attr($s['list_id']) . '"><p class="description">' . wp_kses(__('Brevo: number of the contact list, e.g. <code>3</code>. Emailit: audience ID, e.g. <code>aud_…</code>.', 'event-toolkit-for-custom-fields'), $code) . '</p></td></tr>';

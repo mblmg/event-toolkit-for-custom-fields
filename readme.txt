@@ -5,7 +5,7 @@ Tags: events, calendar, newsletter, instagram, telegram
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.16.0
+Stable tag: 2.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -274,6 +274,9 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 **PayPal (donations).** The admin pages contain a donation link to PayPal (paypal.com), provided by PayPal (Europe) S.à r.l. et Cie, S.C.A. It only opens when an administrator clicks it; the plugin sends no data to PayPal and PayPal does not report back to your site. [User Agreement](https://www.paypal.com/legalhub/paypal/useragreement-full), [Privacy Statement](https://www.paypal.com/myaccount/privacy/privacyhub)
 
 == Changelog ==
+
+= 2.16.1 =
+* Newsletter: the API key field says which of Brevo's three keys belongs there – the normal API key (starts with xkeysib-), not the SMTP key and not an MCP server key – and where to create it. A refused key now also names the MCP server key.
 
 = 2.16.0 =
 * New: newsletter editor – "Create draft in Brevo". With the Brevo API key of the page "Newsletter", the newsletter becomes a campaign draft in Brevo (subject, preview text, sender, list of the weekly newsletter, Brevo's unsubscribe link); clicking again updates the draft. Nothing is sent. For editors and administrators.

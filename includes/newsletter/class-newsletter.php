@@ -93,7 +93,7 @@ class ETCF_Newsletter
         if (strpos($key, 'xsmtpsib-') === 0) {
             return __('This is a Brevo SMTP key. Sending needs an API key: in Brevo, "SMTP & API", tab "API keys" (starts with xkeysib-).', 'event-toolkit-for-custom-fields');
         }
-        return __('This is no Brevo API key (they start with xkeysib-). Perhaps the browser filled in a saved password.', 'event-toolkit-for-custom-fields');
+        return __('This is no Brevo API key (they start with xkeysib-). An MCP server key does not work here either: create a key in Brevo under "SMTP & API", tab "API keys", with "MCP server API key" unticked. Or the browser filled in a saved password.', 'event-toolkit-for-custom-fields');
     }
 
     /** Problem of the saved key, '' if fine or not checkable (Emailit, none saved). */
