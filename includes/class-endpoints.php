@@ -70,7 +70,7 @@ class ETCF_Endpoints
 
         if ($event_id) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- public calendar file, read only.
-            $date  = isset($_GET['date']) ? preg_replace('/\\D/', '', (string) wp_unslash($_GET['date'])) : '';
+            $date  = isset($_GET['date']) ? preg_replace('/\\D/', '', sanitize_text_field(wp_unslash($_GET['date']))) : '';
             $event = strlen($date) === 12 ? ETCF_Event::from_ref($event_id . '-' . $date) : ETCF_Event::from_post($event_id);
             if (!$event) {
                 status_header(404);
