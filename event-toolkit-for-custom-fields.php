@@ -3,7 +3,7 @@
  * Plugin Name:       Event Toolkit for Custom Fields
  * Plugin URI:        https://github.com/mblmg/event-toolkit-for-custom-fields
  * Description:       Spreads the events you keep in custom fields (ACF, ACPT or plain post meta): add-to-calendar links and .ics files, a subscribable calendar feed, schema.org markup for search engines, a weekly preview for newsletters, Telegram, Mastodon and Bluesky, Instagram stories, story images and QR codes, and cancellations everywhere at once. Extra dynamic data fields for Breakdance and abilities for AI agents.
- * Version:           2.14.0
+ * Version:           2.15.0
  * Requires at least: 6.9
  * Requires PHP:      7.4
  * Author:            i-make.media
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') || exit;
 
-define('ETCF_VERSION', '2.14.0');
+define('ETCF_VERSION', '2.15.0');
 define('ETCF_FILE', __FILE__);
 define('ETCF_DIR', plugin_dir_path(__FILE__));
 
@@ -45,6 +45,7 @@ require_once ETCF_DIR . 'includes/social/class-social.php';
 require_once ETCF_DIR . 'includes/newsletter/class-newsletter.php';
 require_once ETCF_DIR . 'includes/newsletter/class-brevo-template.php';
 require_once ETCF_DIR . 'includes/newsletter/class-optin-mails.php';
+require_once ETCF_DIR . 'includes/newsletter/class-mailing-editor.php';
 require_once ETCF_DIR . 'includes/class-admin.php';
 require_once ETCF_DIR . 'includes/class-donation.php';
 require_once ETCF_DIR . 'includes/class-abilities.php';
@@ -60,6 +61,7 @@ ETCF_Telegram_Scheduler::init();
 ETCF_Instagram_Scheduler::init();
 ETCF_Social::init();
 ETCF_Newsletter::init();
+ETCF_Mailing_Editor::init();
 ETCF_Share::init();
 ETCF_Status::init();
 ETCF_Admin::init();

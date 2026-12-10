@@ -5,7 +5,7 @@ Tags: events, calendar, newsletter, instagram, telegram
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.14.0
+Stable tag: 2.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,7 @@ Once a week, a preview of what is coming up: the events of the next days, plus t
 * A ready Brevo template (YAML for the developer mode of the Brevo editor) with logo, the whole preview, a button to the programme and footer – copy or download
 * Signup mails in the same look: the confirmation mail (double opt-in) and the welcome mail as HTML for Brevo templates – preview, download, or create them in Brevo with one click
 * Optionally only in weeks in which something was added
+* Newsletter editor for everything beyond the weekly preview: put a newsletter together from blocks (header, topic with picture, event from the programme, event list, text, highlight, check list, steps, link list, notice) with a live preview for phone and desktop, in the colours, fonts and logo of the website. Copy the finished HTML into Brevo, Mailchimp, MailerLite, CleverReach or any other service, with the right unsubscribe placeholder. Saved newsletters serve as templates for the next one
 
 **Mastodon and Bluesky**
 
@@ -182,6 +183,10 @@ Add `[etcf_share_button]` to the event template (in Breakdance with the element 
 
 Under Event Toolkit → Newsletter, "Signup mails" shows the confirmation mail (double opt-in) and the welcome mail in the look of the weekly preview. Download them as HTML for templates in Brevo, or – with a saved Brevo API key – let the plugin create and later update both templates in Brevo. Use the confirmation template in your signup form and the welcome template in a Brevo automation. The confirmation link is `{{ params.DOIurl }}` when your signup form calls the Brevo interface, `{{ doubleoptin }}` with a Brevo signup form.
 
+= How do I write a newsletter of my own? =
+
+Under Share → Newsletters, create a new newsletter. Add blocks on the left – "Event" takes picture, title, date and link of an event from the programme, "Event list" adds the next dates – and watch the preview on the right, in the look of your website (colours and fonts as set for the story images, logo of the site). "Still empty" lists required fields that are missing. Choose your service under "Footer and unsubscribe link", then click "Copy HTML" and paste it into the HTML or code editor of your service. "Use as template for a new newsletter" in the list copies a newsletter with all blocks. Newsletters are not shown on the website.
+
 = How do I use the newsletter feed? =
 
 Create an RSS campaign in your newsletter service and enter the feed address shown on the page "Weekly preview". The feed has one entry per week with the whole preview as HTML, so the service sends one mail per week. In weeks without upcoming or new events the feed stays empty, and no mail is sent.
@@ -214,6 +219,7 @@ The first three only return what visitors can see on the website anyway. Posting
 * Filter `etcf_optin_mail_texts` ($texts, $type): texts of the signup mails (`doi` or `welcome`): `subject`, `preheader`, `heading`, `paragraphs`, `button`, `note`.
 * Filter `etcf_optin_mail_html` ($html, $type, $doi_link): the finished HTML of a signup mail.
 * Function `etcf_brevo_api_key()` and filter `etcf_brevo_api_key` ($key): the Brevo API key saved on the page "Newsletter", for other plugins such as a signup form with double opt-in. Empty if none is saved or the key is no Brevo API key.
+* Filter `etcf_mailing_style` ($style): colours (`colors`), fonts (`fonts`), `logo`, `notice` and `privacy` link of the newsletter editor.
 * Filter `etcf_tg_message` ($message, $selection): change the Telegram message (Telegram HTML).
 * Filter `etcf_tg_today_message` ($message, $events): change the "Today" message.
 * Filter `etcf_share_text` ($text): change the texts on the page "Share".
@@ -264,6 +270,9 @@ No data about visitors of your site is sent. [Terms of Use](https://help.instagr
 **PayPal (donations).** The admin pages contain a donation link to PayPal (paypal.com), provided by PayPal (Europe) S.à r.l. et Cie, S.C.A. It only opens when an administrator clicks it; the plugin sends no data to PayPal and PayPal does not report back to your site. [User Agreement](https://www.paypal.com/legalhub/paypal/useragreement-full), [Privacy Statement](https://www.paypal.com/myaccount/privacy/privacyhub)
 
 == Changelog ==
+
+= 2.15.0 =
+* New: newsletter editor (Share → Newsletters). Put a newsletter together from blocks – header, topic with picture, event from the programme, event list, text, highlight, check list, steps, link list, notice – with a live preview in the colours, fonts and logo of the website, and copy the HTML into any newsletter service. Saved newsletters can be used as templates.
 
 = 2.14.0 =
 * New: signup mails in the look of the weekly preview. Page "Newsletter" shows the confirmation mail (double opt-in) and the welcome mail with logo, colours, fonts and footer of the newsletter; download them as HTML for Brevo, or create and update both templates in Brevo with one click. Also available to AI agents as ability `etcf/get-optin-mails`.

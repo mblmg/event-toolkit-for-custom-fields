@@ -422,8 +422,19 @@ class ETCF_Newsletter
         return (max($la, $lb) + 0.05) / (min($la, $lb) + 0.05);
     }
 
+    /** $preferred if it is readable on $bg (4.5 : 1), else the text colour, else black or white. */
+    public static function readable(string $bg, string $preferred): string
+    {
+        foreach ([$preferred, self::palette()['ink']] as $colour) {
+            if (self::contrast($bg, $colour) >= 4.5) {
+                return $colour;
+            }
+        }
+        return self::contrast($bg, '#111111') >= self::contrast($bg, '#ffffff') ? '#111111' : '#ffffff';
+    }
+
     /** Mixes colour $a with $b; $t = share of $b. */
-    private static function mix(string $a, string $b, float $t): string
+    public static function mix(string $a, string $b, float $t): string
     {
         $ca = sscanf($a, '#%02x%02x%02x');
         $cb = sscanf($b, '#%02x%02x%02x');

@@ -197,6 +197,12 @@ class ETCF_Admin
         return $tab === 'overview' ? self::PAGE : self::PAGE . '-' . $tab;
     }
 
+    /** Menu slug of the page "Share" (parent of the newsletter editor). */
+    public static function share_slug(): string
+    {
+        return self::slug('share');
+    }
+
     /** Address of an admin page of the plugin. */
     public static function url(string $tab = 'overview', array $args = []): string
     {
@@ -1898,6 +1904,9 @@ class ETCF_Admin
         self::render_optin_mails();
 
         echo '</div><aside class="etcf-aside">';
+        echo '<section class="etcf-panel"><h2>' . esc_html__('Newsletter editor', 'event-toolkit-for-custom-fields') . '</h2>';
+        echo '<p>' . esc_html__('For newsletters beyond the weekly preview: put one together from blocks (topic, event, text, lists) in the look of the website and copy the HTML into your newsletter service.', 'event-toolkit-for-custom-fields') . '</p>';
+        echo '<p><a class="button" href="' . esc_url(admin_url('post-new.php?post_type=' . ETCF_Mailing_Editor::TYPE)) . '">' . esc_html__('New newsletter', 'event-toolkit-for-custom-fields') . '</a> <a href="' . esc_url(admin_url('edit.php?post_type=' . ETCF_Mailing_Editor::TYPE)) . '">' . esc_html__('All newsletters', 'event-toolkit-for-custom-fields') . '</a></p></section>';
         self::panel(function () {
             if (!ETCF_Settings::is_configured()) {
                 return;

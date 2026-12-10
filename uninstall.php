@@ -1,7 +1,7 @@
 <?php
 /**
  * Removes all settings (including bot token, access tokens, app password and API key),
- * the schedules and the generated story images and fonts when the plugin is deleted.
+ * the newsletters of the newsletter editor, the schedules and the generated story images and fonts when the plugin is deleted.
  */
 
 defined('WP_UNINSTALL_PLUGIN') || exit;
@@ -19,6 +19,10 @@ foreach ((array) _get_cron_array() as $etcf_time => $etcf_hooks) {
     }
 }
 delete_post_meta_by_key('_etcf_status_notified');
+// Newsletters of the newsletter editor.
+foreach (get_posts(['post_type' => 'etcf_mailing', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids']) as $etcf_mailing) {
+    wp_delete_post($etcf_mailing, true);
+}
 delete_metadata('user', 0, 'etcf_donation', '', true);
 
 // Generated files: uploads/event-toolkit/stories, fonts and qr.

@@ -8,11 +8,19 @@ Where the plugin stands and what comes next. Keep this file up to date when a fe
 
 ## Status
 
-- Current version: **2.14.0** (on GitHub; not yet submitted to WordPress.org).
+- Current version: **2.15.0** (on GitHub; not yet submitted to WordPress.org).
 - Development happens on `main`: one fully featured plugin, no long-lived feature branches or separate editions (decision 2026-12-03).
 - Releases: see [README.md](README.md#releasing). Deployment to WordPress.org runs from the Release workflow once the plugin is approved.
 
 ## Shipped
+
+**2.15.0**
+- Newsletter editor (request 2026-12-10): generalised from the newsletter builder made for japanisch-lehrer.de (own plugin "jlde-newsletter", fixed colours and fonts). Post type `etcf_mailing` (not public, classic edit screen, revisions), content as JSON in `_etcf_mailing`, menu Share → Newsletters (`edit_posts`), link on the page "Newsletter". Row action "Use as template" (admin-post `etcf_mailing_duplicate`, nonce).
+- Look from the existing mail style, no new settings: `ETCF_Mailing_Editor::style()` = `ETCF_Newsletter::palette()` + `soft` (button colour 14 % on the card, ≥ 4.5 : 1 with the text, else 7 % text colour) + `accent` + `footer` (readable on the outer colour, new `ETCF_Newsletter::readable()`), `ETCF_Newsletter::type()` with Google Fonts stylesheet, logo of `ETCF_Brevo_Template::logo()` only as JPG/PNG/GIF (else site name), legal notice of the newsletter settings, privacy page. Filter `etcf_mailing_style`.
+- Renderer in JS (`assets/mailing-render.js`, also loadable in Node for tests): one card 600 px like the signup mails, blocks separated by a line, footer on the outer colour, hidden preheader, button as bgcolor cell. Blocks header, topic, event, events, text, highlight (generalised "Vokabel" block), checklist, steps, links, notice. Event blocks copy the data of an upcoming event (`ETCF_Mailing_Editor::events()`, from `feed_events()`) into editable fields, so a saved newsletter does not change when events pass.
+- Unsubscribe placeholder per service (Brevo, Mailchimp, MailerLite, CleverReach, Emailit, own); default from the provider of the newsletter settings.
+- All texts translatable, passed to the scripts by `wp_localize_script` (no JSON translation files needed).
+- Not done: sending or creating a Brevo campaign from the editor (copy/paste for now); a server-side renderer (needed if an ability should return the HTML).
 
 **2.14.0**
 - Request from setting up the newsletter signup on schreiauf.de (2026-12-08): signups go through a Breakdance form action "Brevo Double-Opt-in" (own mu-plugin/plugin, not part of the toolkit) that calls `POST /v3/contacts/doubleOptinConfirmation`.
